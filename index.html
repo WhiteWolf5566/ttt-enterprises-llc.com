@@ -46,6 +46,10 @@
       --star-gold: #fbbf24;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -189,6 +193,8 @@
       transition: all 0.2s ease;
       border: 1px solid rgba(255, 255, 255, 0.15);
       white-space: nowrap;
+      display: inline-block;
+      cursor: pointer;
     }
 
     .btn-cta:hover {
@@ -273,7 +279,7 @@
     .pillars-wrapper {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 0 1.5rem 5rem;
+      padding: 0 1.5rem 4rem;
     }
 
     .section-title {
@@ -329,6 +335,56 @@
     .pillar-card p {
       color: var(--text-muted);
       font-size: 0.92rem;
+    }
+
+    /* COMPACT TTT PAGES CALLOUT BANNER */
+    .ttt-pages-banner-wrapper {
+      max-width: 1200px;
+      margin: 0 auto 5rem;
+      padding: 0 1.5rem;
+    }
+
+    .ttt-pages-banner {
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(17, 34, 64, 0.9) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 18px;
+      padding: 2.25rem 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .ttt-pages-banner-content {
+      max-width: 720px;
+    }
+
+    .ttt-pages-pill {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-blue);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 0.25rem 0.75rem;
+      border-radius: 99px;
+      margin-bottom: 0.65rem;
+    }
+
+    .ttt-pages-banner h3 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 0.5rem;
+    }
+
+    .ttt-pages-banner p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
     }
 
     .contact-section {
@@ -390,20 +446,21 @@
       transform: translateY(-2px);
     }
 
-    /* QUOTE & CONSULTATION FORM SECTION */
+    /* WEB3FORMS QUOTE & CONSULTATION SECTION */
     .quote-section {
       max-width: 1200px;
       margin: 0 auto 5rem;
       padding: 0 1.5rem;
+      scroll-margin-top: 125px;
     }
 
     .quote-card {
-      background: rgba(15, 23, 42, 0.8);
-      border: 1px solid var(--surface-border);
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.3);
       border-radius: 20px;
-      padding: 2.5rem 2rem;
+      padding: 2.75rem 2.25rem;
       backdrop-filter: blur(10px);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
     }
 
     .quote-header {
@@ -412,7 +469,7 @@
     }
 
     .quote-header h2 {
-      font-size: 1.8rem;
+      font-size: 1.85rem;
       font-weight: 800;
       color: #ffffff;
     }
@@ -424,13 +481,52 @@
       margin: 0.5rem auto 0;
     }
 
-    .quote-form-wrapper {
-      background: #ffffff;
-      border-radius: 12px;
-      padding: 2rem;
-      max-width: 750px;
+    .web3-form-box {
+      max-width: 740px;
       margin: 0 auto;
-      min-height: 520px;
+    }
+
+    .web3-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.15rem;
+    }
+
+    .web3-form-group {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 1.15rem;
+    }
+
+    .web3-form-group label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin-bottom: 0.4rem;
+    }
+
+    .web3-req {
+      color: #f43f5e;
+    }
+
+    .web3-input,
+    .web3-select,
+    .web3-textarea {
+      width: 100%;
+      background: #070a12;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      color: #ffffff;
+      font-size: 0.92rem;
+      transition: border-color 0.2s ease;
+    }
+
+    .web3-input:focus,
+    .web3-select:focus,
+    .web3-textarea:focus {
+      outline: none;
+      border-color: var(--accent-blue);
     }
 
     /* REVIEWS SECTION STYLES */
@@ -561,8 +657,8 @@
         font-size: 0.68rem;
       }
 
-      /* Hide extra links on mobile to keep header thin */
-      .utility-links .utility-link:nth-child(n+3) {
+      /* Keep Phone + TTT Pages visible on mobile */
+      .utility-links .utility-link:nth-child(n+4) {
         display: none;
       }
 
@@ -617,8 +713,17 @@
         margin-bottom: 1.5rem;
       }
 
-      .quote-form-wrapper {
-        padding: 1rem;
+      .ttt-pages-banner {
+        padding: 1.75rem 1.35rem;
+      }
+
+      .web3-form-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .quote-card {
+        padding: 1.75rem 1.25rem;
       }
 
       .reviews-header { 
@@ -648,6 +753,7 @@
           <a href="javascript:void(0)" onclick="window.location.href='tel:'+'16788272832';" class="utility-link">
             <span>&#128222;</span> &#43;&#49;&#32;&#40;&#54;&#55;&#56;&#41;&#32;&#56;&#50;&#55;&#45;&#50;&#56;&#51;&#50;
           </a>
+          <a href="ttt-pages.html" class="utility-link" style="color: var(--accent-blue);">TTT Pages</a>
           <a href="https://support.ttthelpdesk.com" target="_blank" class="utility-link">Client Portal Login</a>
           <a href="#quote-form-section" class="utility-link">Request Quote</a>
           <a href="https://billing.ttt-enterprises-llc.com" target="_blank" class="utility-link">Billing</a>
@@ -740,6 +846,22 @@
     </div>
   </section>
 
+  <!-- COMPACT TTT PAGES SECTION -->
+  <section class="ttt-pages-banner-wrapper">
+    <div class="ttt-pages-banner">
+      <div class="ttt-pages-banner-content">
+        <span class="ttt-pages-pill">Web Presence &bull; TTT Pages</span>
+        <h3>Fast, Custom Business Websites — $150 Per Page</h3>
+        <p>Need a clean, mobile-ready website (1 to 3 pages) with direct inbox contact forms and secure links to your client portals—without bloated $50/mo website builders? See live client sites and request yours in minutes.</p>
+      </div>
+      <div>
+        <a href="ttt-pages.html" class="btn-cta" style="padding: 0.85rem 1.75rem; font-size: 0.95rem;">
+          Explore TTT Pages &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- DIRECT CONTACT SECTION -->
   <section class="contact-section">
     <div class="contact-card">
@@ -756,17 +878,78 @@
     </div>
   </section>
 
-  <!-- QUOTE & CONSULTATION REQUEST SECTION -->
+  <!-- WEB3FORMS QUOTE & CONSULTATION REQUEST SECTION -->
   <section class="quote-section" id="quote-form-section">
     <div class="quote-card">
       <div class="quote-header">
-        <h2>Request a Quote & Consultation</h2>
-        <p>Fill out the form below to get in touch with our engineering team for custom pricing or a service audit.</p>
+        <h2>Request a Quote &amp; Consultation</h2>
+        <p>All fields below are required so our engineering team can review your environment and follow up with custom pricing.</p>
       </div>
 
-      <!-- INTUIT FORM SNIPPET CONTAINER -->
-      <div class="quote-form-wrapper">
-        <script id="intuit-form-622876" src="https://form-assets-prod.mcf-prod.a.intuit.com/snippet/account/265075187?formId=622876" async></script>
+      <div class="web3-form-box">
+        <form action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="2d1616ab-75a7-4029-a212-d657b1d3108a">
+          <input type="hidden" name="subject" value="New Managed IT Quote & Consultation — TTT Enterprises LLC">
+          <input type="checkbox" name="botcheck" style="display: none;">
+
+          <div class="web3-form-grid">
+            <div class="web3-form-group">
+              <label for="quote_name">Full Name <span class="web3-req">*</span></label>
+              <input class="web3-input" type="text" id="quote_name" name="name" required placeholder="Jane Smith">
+            </div>
+
+            <div class="web3-form-group">
+              <label for="quote_phone">Phone Number <span class="web3-req">*</span></label>
+              <input class="web3-input" type="tel" id="quote_phone" name="phone" required placeholder="(678) 555-0199">
+            </div>
+          </div>
+
+          <div class="web3-form-grid">
+            <div class="web3-form-group">
+              <label for="quote_email">Email Address <span class="web3-req">*</span></label>
+              <input class="web3-input" type="email" id="quote_email" name="email" required placeholder="jane@company.com">
+            </div>
+
+            <div class="web3-form-group">
+              <label for="quote_business">Business Name <span class="web3-req">*</span></label>
+              <input class="web3-input" type="text" id="quote_business" name="business" required placeholder="Acme Logistics LLC">
+            </div>
+          </div>
+
+          <div class="web3-form-grid">
+            <div class="web3-form-group">
+              <label for="quote_users">Number of Users / Workstations <span class="web3-req">*</span></label>
+              <select class="web3-select" id="quote_users" name="user_count" required>
+                <option value="" disabled selected>Select team size...</option>
+                <option value="1-5 Users">1 – 5 Users</option>
+                <option value="6-15 Users">6 – 15 Users</option>
+                <option value="16-50 Users">16 – 50 Users</option>
+                <option value="50+ Users">50+ Users</option>
+              </select>
+            </div>
+
+            <div class="web3-form-group">
+              <label for="quote_service">Primary Area of Interest <span class="web3-req">*</span></label>
+              <select class="web3-select" id="quote_service" name="service_interest" required>
+                <option value="" disabled selected>Select primary service...</option>
+                <option value="Full Managed IT & Helpdesk">Full Managed IT &amp; Helpdesk</option>
+                <option value="M365 / Google Workspace Admin">M365 / Google Workspace Admin</option>
+                <option value="24/7 Endpoint Protection (PC Matic Pro)">24/7 Endpoint Protection (PC Matic Pro)</option>
+                <option value="Business VoIP / TTT Talk">Business VoIP / TTT Talk</option>
+                <option value="Onboarding Security Audit">Onboarding Security Audit</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="web3-form-group">
+            <label for="quote_message">How Can Our Engineering Team Help? <span class="web3-req">*</span></label>
+            <textarea class="web3-textarea" id="quote_message" name="message" rows="4" required placeholder="Briefly describe your current setup, pain points, or goals..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-cta" style="width: 100%; padding: 0.9rem; font-size: 0.98rem; text-align: center;">
+            Submit Quote Request
+          </button>
+        </form>
       </div>
     </div>
   </section>

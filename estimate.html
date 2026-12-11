@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TTT Enterprises LLC — Instant Service Estimator</title>
+  <style>
+    :root {
+      --primary: #1a365d;
+      --primary-light: #2b6cb0;
+      --accent: #0d9488;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --badge-bg: #e0f2fe;
+      --badge-text: #0369a1;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+      --error-bg: #fee2e2;
+      --error-text: #991b1b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px 16px 64px;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    header h1 {
+      color: var(--primary);
+      font-size: 1.9rem;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .card-header h2 {
+      font-size: 1.2rem;
+      color: var(--primary);
+    }
+
+    .portal-badge {
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .sub-group-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--primary);
+      font-weight: 700;
+      margin-top: 16px;
+      margin-bottom: 4px;
+    }
+
+    .field-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid #f1f5f9;
+      gap: 16px;
+    }
+
+    .field-row:last-child {
+      border-bottom: none;
+    }
+
+    .field-info {
+      flex: 1;
+    }
+
+    .field-title {
+      font-weight: 600;
+      font-size: 0.96rem;
+      display: block;
+    }
+
+    .field-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .field-price-tag {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--primary-light);
+      display: inline-block;
+      margin-top: 3px;
+    }
+
+    input[type="number"],
+    select {
+      width: 96px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      text-align: right;
+      background: #fff;
+    }
+
+    select.wide-select {
+      width: 170px;
+      text-align: left;
+    }
+
+    input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .notice {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      font-size: 0.84rem;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-top: 12px;
+      display: none;
+    }
+
+    .notice.visible {
+      display: block;
+    }
+
+    .info-note {
+      background: #f8fafc;
+      border-left: 3px solid var(--primary-light);
+      color: var(--muted);
+      font-size: 0.83rem;
+      padding: 8px 12px;
+      margin-top: 10px;
+      border-radius: 0 6px 6px 0;
+    }
+
+    /* Sticky Summary Panel */
+    .summary-panel {
+      position: sticky;
+      top: 20px;
+    }
+
+    .summary-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .summary-box h3 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .line-items {
+      list-style: none;
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+    }
+
+    .line-items li {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 0;
+      border-bottom: 1px dashed #e2e8f0;
+      gap: 10px;
+    }
+
+    .line-items li:last-child {
+      border-bottom: none;
+    }
+
+    .empty-state {
+      color: #94a3b8;
+      font-style: italic;
+      font-size: 0.84rem;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-top: 2px solid #cbd5e1;
+      padding-top: 8px;
+      margin-top: 6px;
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 1.05rem;
+    }
+
+    /* Lead Submission Form */
+    .lead-form-section {
+      border-top: 2px solid #e2e8f0;
+      margin-top: 18px;
+      padding-top: 18px;
+    }
+
+    .lead-form-section h3 {
+      font-size: 1.05rem;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .verification-banner {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      font-size: 0.83rem;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 480px) {
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .form-group {
+      margin-bottom: 11px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .form-group label .req {
+      color: #dc2626;
+    }
+
+    .form-group input[type="text"],
+    .form-group input[type="email"],
+    .form-group input[type="tel"],
+    .form-group textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      background: #fff;
+      text-align: left;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(43, 108, 176, 0.12);
+    }
+
+    .consent-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin: 12px 0 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .consent-row input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      margin-top: 2px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    button {
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      transition: background 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-light);
+    }
+
+    .btn-primary:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      background: #f8fafc;
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .status-msg {
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-top: 10px;
+      display: none;
+    }
+
+    .status-msg.success {
+      display: block;
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .status-msg.error {
+      display: block;
+      background: var(--error-bg);
+      color: var(--error-text);
+    }
+
+    .copy-feedback {
+      text-align: center;
+      font-size: 0.83rem;
+      color: var(--accent);
+      font-weight: 600;
+      min-height: 18px;
+      margin-top: 4px;
+    }
+
+    .disclaimer {
+      font-size: 0.77rem;
+      color: var(--muted);
+      margin-top: 14px;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>TTT Enterprises LLC — Instant Service Estimator</h1>
+      <p>Build a custom estimate across Business Voice, Managed IT &amp; Security, and Web Services. Adjust quantities below to see real-time startup, monthly, and annual pricing.</p>
+    </header>
+
+    <div class="grid">
+      <!-- LEFT COLUMN: SERVICE BUILDER -->
+      <div>
+        <!-- 1. TTT TALK BUSINESS VOICE -->
+        <section class="card">
+          <div class="card-header">
+            <h2>1. TTT Talk Business Voice</h2>
+            <span class="portal-badge">ttttalk.com</span>
+          </div>
+
+          <div class="field-row">
+            <div class="field-info">
+              <span class="field-title">TTT Talk UC Extensions</span>
+              <span class="field-desc">Voice, Chat, SMS, Desktop &amp; Mobile Apps + Unlimited US/Canada Usage</span>
+              <span class="field-price-tag">$12.50 / ext / mo</span>
+            </div>
+            <input type="number" id="ucExt" min="0" value="0" aria-label="TTT Talk UC Extensions" />
+          </div>
+
+          <div class="field-row">
+            <div class="field-info">
+              <span class="field-title">TTT Talk UC + Call Recording Extensions</span>
+              <span class="field-desc">Includes all UC features plus automatic cloud call recording</span>
+              <span class="field-price-tag">$22.50 / ext / mo</span>
+            </div>
+            <input type="number" id="ucRecExt" min="0" value="0" aria-label="TTT Talk UC plus Recording Extensions" />
+          </div>
+
+          <div class="field-row">
+            <div class="field-info">
+              <span class="field-title">Local US Phone Numbers (DIDs)</span>
+              <span class="field-desc">Standard local area code phone numbers (requires E911 per DID)</span>
+              <span class="field-price-tag">$2.00 / mo + $3.00 one-time activation</span>
+            </div>
+            <input type="number" id="localDid" min="0" value="0" aria-label="Local US DIDs" />
+          </div>
+
+          <div class="field-row">
+            <div class="field-info">
+              <span class="field-title">Toll-Free Phone Numbers (DIDs)</span>
+              <span class="field-desc">800/888/877/866 toll-free numbers (requires E911 per DID)</span>
+              <span class="field-price-tag">$9.00 / mo + $3.00 one-time activation</span>
+            </div>
+            <input type="number" id="tollFreeDid" min="0" value="0" aria-label="Toll-Free DIDs" />
+          </div>
+
+          <div class="info-note">
+            <strong>Required E911 Compliance:</strong> Every phone number (DID) requires E911 Emergency Service at <strong>$2.50/DID/mo</strong> plus an <strong>$8.00/DID</strong> one-time registration fee so emergency dispatchers automatically receive your verified street address.
+          </div>
+
+          <div class="sub-group-title">Optional Caller ID &amp; Directory Add-Ons</div>
+
+          <div class="field-row">
+            <div class="field-info">
+              <span class="field-title">CNAM Inbound (Incoming Caller ID Name)</span>
+              <span class="field-desc">Looks up and displays the caller's registered business or personal name alongside their phone number when they call you.</span>
+              <span class="field-price-tag">$1.50 / mo + $1.00 one-time setup</span>
+            </div>
+            <input type="checkbox" id="cnamIn" aria-label="CNAM Inbound" />
+          </div>
+
+          <div class="field-row">
+            <div class="field-info">
+              <span class="field-title">CNAM Outbound (Outbound Business Caller ID)</span>
+              <span class="field-desc">Displays your company name (up to 15 characters) on your customers' Caller ID screens when you call them instead of just your phone number.</span>
+              <span class="field-price-tag">$2.00 / mo + $8.00 one-time setup</span>
+            </div>
+            <input type="checkbox" id="cnamOut" aria-label="CNAM Outbound" />
+          </div>
+
+          <div class="field-row">
+            <div class="field-info">
+              <span class="field-title">411 National Directory Listing</span>
+              <span class="field-desc">Publishes your business name, street address, and main phone number in national 411 directory assistance databases.</span>
+              <span class="field-price-tag">$2.00 / mo + $8.00 one-time setup</span>
+            </div>
+            <input type="checkbox" id="dirListing" aria-label="411 National Directory Listing" />
+          </div>
+        </section>
+
+        <!-- 2. MANAGED IT, SECURITY & MICROSOFT 365 -->
+        <section class="card">
+          <div class="card-header">
+            <h2>2. Managed IT, Security &amp; Microsoft 365</h2>
+            <span class="portal-badge">support.ttthelpdesk.com</span>
+          </div>
+
+          <div class="field-row">
+            <div class="field-info">
+              <span class="field-title">Monthly IT Support &amp; Help Desk (Users)</span>
+              <span class="field-desc">Unlimited remote help desk ticketing + $55.00/user one-time onboarding</span>
+              <span class="field-price-tag">$35.00 / user / mo + $55.00 / user startup</span>
+            </div>
+            <input type="number" id="itUsers" min="0" value="0" aria-label="Monthly IT Support Users" />
+          </div>
+
+          <div class="field-row">
+            <div class="field-info">
+              <span class="field-title">PC Matic MSP Endpoint Protection (Devices)</span>
+              <span class="field-desc">Workstations &amp; laptops protected with application whitelisting &amp; EDR</span>
+              <span class="field-price-tag" id="pcmaticRateLabel">$8.00 / device / mo (Standalone) — drops to $5.00/mo with IT Support</span>
+            </div>
+            <input type="number" id="pcmaticDevices" min="0" value="0" aria-label="PC Matic Devices" />
+          </div>
+
+          <div class="field-row">
+            <div class="field-info">
+              <span class="field-title">Microsoft 365 Business Premium (Users)</span>
+              <span class="field-desc">Desktop Office apps, Exchange email, Teams, Intune &amp; Defender security</span>
+              <span class="field-price-tag">Requires Monthly IT Support, PC Matic MSP &amp; Custom Domain DNS</span>
+            </div>
+            <input type="number" id="m365Users" min="0" value="0" aria-label="Microsoft 365 Business Premium Users" />
+          </div>
+
+          <div class="field-row">
+            <div class="field-info">
+              <span class="field-title">Microsoft 365 Billing Term</span>
+              <span class="field-desc">Annual commitment saves ~17% over month-to-month licensing</span>
+            </div>
+            <select id="m365Term" class="wide-select" aria-label="Microsoft 365 Billing Term">
+              <option value="22.00">Annual Commit ($22.00/mo)</option>
+              <option value="26.40">Month-to-Month ($26.40/mo)</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <div class="field-info">
+              <span class="field-title">Custom Domain &amp; Email DNS Configuration</span>
+              <span class="field-desc">Mandatory for M365 (custom domain required); MX, SPF, DKIM, DMARC &amp; routing</span>
+              <span class="field-price-tag">$75.00 one-time per domain</span>
+            </div>
+            <input type="number" id="dnsDomains" min="0" value="0" aria-label="Domains for DNS Setup" />
+          </div>
+
+          <div class="notice" id="complianceNotice"></div>
+        </section>
+
+        <!-- 3. WEB, DOMAINS & GOOGLE BUSINESS PROFILE -->
+        <section class="card">
+          <div class="card-header">
+            <h2>3. Website, Hosting &amp; Google Business Profile</h2>
+            <span class="portal-badge">tttpages.com</span>
+          </div>
+
+          <div class="field-row">
+            <div class="field-info">
+              <span class="field-title">Custom Static Website (1 to 3 Pages)</span>
+              <span class="field-desc">Mobile-responsive HTML site, SSL certificate &amp; contact form</span>
+              <span class="field-price-tag">$150.00 / page (one-time build)</span>
+            </div>
+            <select id="webPages" class="wide-select" aria-label="Website Page Count">
+              <option value="0">None (0 Pages)</option>
+              <option value="1">1 Page ($150.00)</option>
+              <option value="2">2 Pages ($300.00)</option>
+              <option value="3">3 Pages ($450.00)</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <div class="field-info">
+              <span class="field-title">Managed Static Website Hosting</span>
+              <span class="field-desc">Fast GitHub Pages hosting, SSL &amp; uptime ($10/mo equivalent, billed annually)</span>
+              <span class="field-price-tag">$120.00 / year (Non-refundable)</span>
+            </div>
+            <input type="checkbox" id="webHosting" aria-label="Managed Static Website Hosting" />
+          </div>
+
+          <div class="field-row">
+            <div class="field-info">
+              <span class="field-title">Domain Registration / Annual Renewal Management</span>
+              <span class="field-desc">At-cost annual registrar renewal pass-through (optional)</span>
+              <span class="field-price-tag">$20.00 / domain / year (Non-refundable)</span>
+            </div>
+            <input type="number" id="domainRenewals" min="0" value="0" aria-label="Domain Annual Renewals" />
+          </div>
+
+          <div class="field-row">
+            <div class="field-info">
+              <span class="field-title">Google Business Profile Setup &amp; Review Link System</span>
+              <span class="field-desc">Claim/verify profile, categories, hours, photos + direct staff review link/QR</span>
+              <span class="field-price-tag">$100.00 one-time flat</span>
+            </div>
+            <input type="checkbox" id="gbpSetup" aria-label="Google Business Profile Setup" />
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT COLUMN: LIVE ESTIMATE & WEB3FORMS SUBMISSION -->
+      <aside class="summary-panel">
+        <div class="card">
+          <div class="card-header">
+            <h2>Your Estimated Quote</h2>
+          </div>
+
+          <div class="summary-box">
+            <h3>One-Time Startup &amp; Setup</h3>
+            <ul class="line-items" id="startupList">
+              <li class="empty-state">No one-time items selected</li>
+            </ul>
+            <div class="total-row">
+              <span>Due at Startup</span>
+              <span id="startupTotal">$0.00</span>
+            </div>
+          </div>
+
+          <div class="summary-box">
+            <h3>Monthly Recurring</h3>
+            <ul class="line-items" id="monthlyList">
+              <li class="empty-state">No monthly items selected</li>
+            </ul>
+            <div class="total-row">
+              <span>Estimated Monthly</span>
+              <span id="monthlyTotal">$0.00 / mo</span>
+            </div>
+          </div>
+
+          <div class="summary-box">
+            <h3>Annual Recurring (Non-Refundable)</h3>
+            <ul class="line-items" id="annualList">
+              <li class="empty-state">No annual items selected</li>
+            </ul>
+            <div class="total-row">
+              <span>Estimated Annual</span>
+              <span id="annualTotal">$0.00 / yr</span>
+            </div>
+          </div>
+
+          <!-- WEB3FORMS QUOTE SUBMISSION FORM -->
+          <div class="lead-form-section">
+            <h3>Submit Estimate for Review</h3>
+            <div class="verification-banner">
+              <strong>Verification Notice:</strong> All estimate submissions and business details are verified by <strong>TTT Enterprises LLC</strong> prior to any further contact or service provisioning.
+            </div>
+
+            <form id="quoteForm" action="https://api.web3forms.com/submit" method="POST">
+              <input type="hidden" name="access_key" value="a2b6b4a4-a6da-40cc-b2b9-c37f0cbc0a9e" />
+              <input type="hidden" name="subject" id="formSubject" value="New TTT Enterprises Service Estimate Request" />
+              <input type="hidden" name="from_name" value="TTT Enterprises Service Estimator" />
+              <input type="hidden" name="Estimate_Breakdown" id="hiddenEstimateBreakdown" value="" />
+              <input type="checkbox" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off" />
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="firstName">First Name <span class="req">*</span></label>
+                  <input type="text" id="firstName" name="First_Name" required placeholder="Jane" />
+                </div>
+                <div class="form-group">
+                  <label for="lastName">Last Name <span class="req">*</span></label>
+                  <input type="text" id="lastName" name="Last_Name" required placeholder="Doe" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="companyName">Company Name <span class="req">*</span></label>
+                <input type="text" id="companyName" name="Company_Name" required placeholder="Acme Consulting LLC" />
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="phone">Phone Number <span class="req">*</span></label>
+                  <input type="tel" id="phone" name="Phone_Number" required placeholder="(555) 123-4567" />
+                </div>
+                <div class="form-group">
+                  <label for="email">Business Email <span class="req">*</span></label>
+                  <input type="email" id="email" name="email" required placeholder="jane@acme.com" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="notes">Project Notes or Domain Name (Optional)</label>
+                <textarea id="notes" name="Additional_Notes" rows="2" placeholder="Current phone/IT setup, domain name, or target start date..."></textarea>
+              </div>
+
+              <label class="consent-row" for="verifyAck">
+                <input type="checkbox" id="verifyAck" name="Verification_Acknowledged" value="Yes" required />
+                <span>I understand that all submissions will be reviewed and verified by TTT Enterprises LLC prior to any further contact.</span>
+              </label>
+
+              <div class="btn-group">
+                <button type="submit" class="btn-primary" id="submitBtn">Submit Estimate to TTT Enterprises</button>
+                <button type="button" class="btn-outline" id="copyQuoteBtn">Copy Quote Summary to Clipboard</button>
+                <button type="button" class="btn-secondary" id="resetBtn">Reset Estimator</button>
+              </div>
+
+              <div class="status-msg" id="formStatus"></div>
+              <div class="copy-feedback" id="copyFeedback"></div>
+            </form>
+          </div>
+
+          <p class="disclaimer">
+            * Estimates exclude applicable federal, state, or local telecom/sales taxes. Every voice DID requires E911 Emergency Service ($2.50/mo + $8.00 setup). All Microsoft 365 deployments require a custom business domain (no .onmicrosoft.com-only accounts). Standalone PC Matic clients without a monthly per-user support plan are billed $110.00/hr for ad-hoc support requests. Post-launch website text/photo edits are billed at $110.00/hr as requested.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const els = {
+      ucExt: document.getElementById("ucExt"),
+      ucRecExt: document.getElementById("ucRecExt"),
+      localDid: document.getElementById("localDid"),
+      tollFreeDid: document.getElementById("tollFreeDid"),
+      cnamIn: document.getElementById("cnamIn"),
+      cnamOut: document.getElementById("cnamOut"),
+      dirListing: document.getElementById("dirListing"),
+      itUsers: document.getElementById("itUsers"),
+      pcmaticDevices: document.getElementById("pcmaticDevices"),
+      pcmaticRateLabel: document.getElementById("pcmaticRateLabel"),
+      m365Users: document.getElementById("m365Users"),
+      m365Term: document.getElementById("m365Term"),
+      dnsDomains: document.getElementById("dnsDomains"),
+      complianceNotice: document.getElementById("complianceNotice"),
+      webPages: document.getElementById("webPages"),
+      webHosting: document.getElementById("webHosting"),
+      domainRenewals: document.getElementById("domainRenewals"),
+      gbpSetup: document.getElementById("gbpSetup"),
+      startupList: document.getElementById("startupList"),
+      monthlyList: document.getElementById("monthlyList"),
+      annualList: document.getElementById("annualList"),
+      startupTotal: document.getElementById("startupTotal"),
+      monthlyTotal: document.getElementById("monthlyTotal"),
+      annualTotal: document.getElementById("annualTotal"),
+      hiddenEstimateBreakdown: document.getElementById("hiddenEstimateBreakdown"),
+      formSubject: document.getElementById("formSubject"),
+      companyName: document.getElementById("companyName"),
+      quoteForm: document.getElementById("quoteForm"),
+      submitBtn: document.getElementById("submitBtn"),
+      formStatus: document.getElementById("formStatus"),
+      copyQuoteBtn: document.getElementById("copyQuoteBtn"),
+      resetBtn: document.getElementById("resetBtn"),
+      copyFeedback: document.getElementById("copyFeedback")
+    };
+
+    let latestPlainSummary = "";
+
+    function fmt(num) {
+      return "$" + num.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function intVal(el) {
+      const v = parseInt(el.value, 10);
+      return isNaN(v) || v < 0 ? 0 : v;
+    }
+
+    function renderList(listEl, items, emptyText) {
+      listEl.innerHTML = "";
+      if (items.length === 0) {
+        const li = document.createElement("li");
+        li.className = "empty-state";
+        li.textContent = emptyText;
+        listEl.appendChild(li);
+        return;
+      }
+      items.forEach(item => {
+        const li = document.createElement("li");
+        const left = document.createElement("span");
+        left.textContent = item.label;
+        const right = document.createElement("strong");
+        right.textContent = fmt(item.amount);
+        li.appendChild(left);
+        li.appendChild(right);
+        listEl.appendChild(li);
+      });
+    }
+
+    function calculate(event) {
+      const ucExt = intVal(els.ucExt);
+      const ucRecExt = intVal(els.ucRecExt);
+      const localDid = intVal(els.localDid);
+      const tollFreeDid = intVal(els.tollFreeDid);
+      const cnamIn = els.cnamIn.checked;
+      const cnamOut = els.cnamOut.checked;
+      const dirListing = els.dirListing.checked;
+
+      let itUsers = intVal(els.itUsers);
+      let pcmaticDevices = intVal(els.pcmaticDevices);
+      const m365Users = intVal(els.m365Users);
+      const m365Rate = parseFloat(els.m365Term.value);
+      let dnsDomains = intVal(els.dnsDomains);
+
+      const webPages = parseInt(els.webPages.value, 10) || 0;
+      if (event && event.target === els.webPages && webPages > 0) {
+        els.webHosting.checked = true;
+      }
+      const webHosting = els.webHosting.checked;
+      const domainRenewals = intVal(els.domainRenewals);
+      const gbpSetup = els.gbpSetup.checked;
+
+      // Compliance & Custom Domain enforcement for Microsoft 365
+      const notes = [];
+      if (m365Users > 0) {
+        if (itUsers < m365Users) {
+          itUsers = m365Users;
+          els.itUsers.value = itUsers;
+          notes.push(`Monthly IT Support (${m365Users} user${m365Users > 1 ? "s" : ""})`);
+        }
+        if (pcmaticDevices < m365Users) {
+          pcmaticDevices = m365Users;
+          els.pcmaticDevices.value = pcmaticDevices;
+          notes.push(`PC Matic MSP (${m365Users} device${m365Users > 1 ? "s" : ""})`);
+        }
+        if (dnsDomains < 1) {
+          dnsDomains = 1;
+          els.dnsDomains.value = 1;
+          notes.push("Custom Domain & DNS Configuration (min. 1 custom domain required)");
+        }
+      }
+
+      if (notes.length > 0) {
+        els.complianceNotice.textContent = "Microsoft 365 Requirements Applied: " + notes.join(", ") + ".";
+        els.complianceNotice.classList.add("visible");
+      } else {
+        els.complianceNotice.classList.remove("visible");
+      }
+
+      // PC Matic two-tier rate ($5/device with Monthly IT Support, $8/device standalone)
+      const hasItSupport = itUsers > 0;
+      const pcmaticRate = hasItSupport ? 5.00 : 8.00;
+      els.pcmaticRateLabel.textContent = hasItSupport
+        ? "$5.00 / device / mo (Managed Bundle rate active)"
+        : "$8.00 / device / mo (Standalone rate — drops to $5.00/mo with IT Support)";
+
+      const startupItems = [];
+      const monthlyItems = [];
+      const annualItems = [];
+
+      // 1. Voice calculations
+      if (ucExt > 0) {
+        monthlyItems.push({ label: `TTT Talk UC (${ucExt} ext × $12.50)`, amount: ucExt * 12.50 });
+      }
+      if (ucRecExt > 0) {
+        monthlyItems.push({ label: `TTT Talk UC + Recording (${ucRecExt} ext × $22.50)`, amount: ucRecExt * 22.50 });
+      }
+      const totalDids = localDid + tollFreeDid;
+      if (totalDids > 0) {
+        startupItems.push({ label: `DID Number Activation (${totalDids} × $3.00)`, amount: totalDids * 3.00 });
+        startupItems.push({ label: `Required E911 Registration (${totalDids} DID × $8.00)`, amount: totalDids * 8.00 });
+        monthlyItems.push({ label: `Required E911 Service (${totalDids} DID × $2.50)`, amount: totalDids * 2.50 });
+      }
+      if (localDid > 0) {
+        monthlyItems.push({ label: `Local US DIDs (${localDid} × $2.00)`, amount: localDid * 2.00 });
+      }
+      if (tollFreeDid > 0) {
+        monthlyItems.push({ label: `Toll-Free DIDs (${tollFreeDid} × $9.00)`, amount: tollFreeDid * 9.00 });
+      }
+      if (cnamIn) {
+        startupItems.push({ label: "CNAM Inbound Caller ID Setup", amount: 1.00 });
+        monthlyItems.push({ label: "CNAM Inbound Caller ID", amount: 1.50 });
+      }
+      if (cnamOut) {
+        startupItems.push({ label: "CNAM Outbound Caller ID Setup", amount: 8.00 });
+        monthlyItems.push({ label: "CNAM Outbound Caller ID", amount: 2.00 });
+      }
+      if (dirListing) {
+        startupItems.push({ label: "411 Directory Listing Setup", amount: 8.00 });
+        monthlyItems.push({ label: "411 Directory Listing", amount: 2.00 });
+      }
+
+      // 2. Managed IT & Security calculations
+      if (itUsers > 0) {
+        startupItems.push({ label: `User & Device Onboarding (${itUsers} × $55.00)`, amount: itUsers * 55.00 });
+        monthlyItems.push({ label: `Monthly IT Support (${itUsers} users × $35.00)`, amount: itUsers * 35.00 });
+      }
+      if (pcmaticDevices > 0) {
+        const tierName = hasItSupport ? "Bundled" : "Standalone";
+        monthlyItems.push({
+          label: `PC Matic MSP ${tierName} (${pcmaticDevices} devices × ${fmt(pcmaticRate)})`,
+          amount: pcmaticDevices * pcmaticRate
+        });
+      }
+      if (m365Users > 0) {
+        const termTag = m365Rate === 22.00 ? "Annual Term" : "Monthly Term";
+        monthlyItems.push({
+          label: `M365 Business Premium — ${termTag} (${m365Users} × ${fmt(m365Rate)})`,
+          amount: m365Users * m365Rate
+        });
+      }
+      if (dnsDomains > 0) {
+        startupItems.push({ label: `Custom Domain & DNS Configuration (${dnsDomains} × $75.00)`, amount: dnsDomains * 75.00 });
+      }
+
+      // 3. Web, Domains & GBP calculations
+      if (webPages > 0) {
+        startupItems.push({ label: `TTT Pages Static Website (${webPages} pg × $150.00)`, amount: webPages * 150.00 });
+      }
+      if (gbpSetup) {
+        startupItems.push({ label: "Google Business Profile Setup & Review System", amount: 100.00 });
+      }
+      if (webHosting) {
+        annualItems.push({ label: "TTT Pages Managed Static Hosting (Non-refundable)", amount: 120.00 });
+      }
+      if (domainRenewals > 0) {
+        annualItems.push({
+          label: `Domain Registration/Renewal (${domainRenewals} × $20.00, Non-refundable)`,
+          amount: domainRenewals * 20.00
+        });
+      }
+
+      const startupSum = startupItems.reduce((acc, i) => acc + i.amount, 0);
+      const monthlySum = monthlyItems.reduce((acc, i) => acc + i.amount, 0);
+      const annualSum = annualItems.reduce((acc, i) => acc + i.amount, 0);
+
+      renderList(els.startupList, startupItems, "No one-time items selected");
+      renderList(els.monthlyList, monthlyItems, "No monthly items selected");
+      renderList(els.annualList, annualItems, "No annual items selected");
+
+      els.startupTotal.textContent = fmt(startupSum);
+      els.monthlyTotal.textContent = fmt(monthlySum) + " / mo";
+      els.annualTotal.textContent = fmt(annualSum) + " / yr";
+
+      // Build plain-text quote summary for clipboard copy & Web3Forms payload
+      const lines = ["TTT ENTERPRISES LLC — SERVICE ESTIMATE", "========================================"];
+      lines.push("\nONE-TIME STARTUP & SETUP: " + fmt(startupSum));
+      if (startupItems.length === 0) lines.push("  • None");
+      startupItems.forEach(i => lines.push(`  • ${i.label}: ${fmt(i.amount)}`));
+
+      lines.push("\nMONTHLY RECURRING: " + fmt(monthlySum) + "/mo");
+      if (monthlyItems.length === 0) lines.push("  • None");
+      monthlyItems.forEach(i => lines.push(`  • ${i.label}: ${fmt(i.amount)}`));
+
+      lines.push("\nANNUAL RECURRING (NON-REFUNDABLE): " + fmt(annualSum) + "/yr");
+      if (annualItems.length === 0) lines.push("  • None");
+      annualItems.forEach(i => lines.push(`  • ${i.label}: ${fmt(i.amount)}`));
+
+      latestPlainSummary = lines.join("\n");
+      els.hiddenEstimateBreakdown.value = latestPlainSummary;
+    }
+
+    // Attach calculator listeners
+    [
+      els.ucExt, els.ucRecExt, els.localDid, els.tollFreeDid,
+      els.cnamIn, els.cnamOut, els.dirListing,
+      els.itUsers, els.pcmaticDevices, els.m365Users, els.m365Term,
+      els.dnsDomains, els.webPages, els.webHosting, els.domainRenewals, els.gbpSetup
+    ].forEach(el => {
+      el.addEventListener("input", calculate);
+      el.addEventListener("change", calculate);
+    });
+
+    // Submit via AJAX to Web3Forms so the prospect stays on the page with instant confirmation
+    els.quoteForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      calculate();
+
+      const company = els.companyName.value.trim();
+      els.formSubject.value = company
+        ? `TTT Enterprises Estimate Request — ${company}`
+        : "New TTT Enterprises Service Estimate Request";
+
+      els.submitBtn.disabled = true;
+      els.submitBtn.textContent = "Submitting Estimate...";
+      els.formStatus.className = "status-msg";
+      els.formStatus.textContent = "";
+
+      try {
+        const formData = new FormData(els.quoteForm);
+        const response = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          body: formData
+        });
+        const result = await response.json();
+
+        if (result.success) {
+          els.formStatus.className = "status-msg success";
+          els.formStatus.textContent = "Thank you! Your estimate has been received. All submissions are verified by TTT Enterprises LLC prior to any further contact.";
+          els.quoteForm.reset();
+          calculate();
+        } else {
+          throw new Error(result.message || "Submission error");
+        }
+      } catch (err) {
+        els.formStatus.className = "status-msg error";
+        els.formStatus.textContent = "There was an issue sending your estimate. Please try again or copy your quote summary and email us directly.";
+      } finally {
+        els.submitBtn.disabled = false;
+        els.submitBtn.textContent = "Submit Estimate to TTT Enterprises";
+      }
+    });
+
+    els.copyQuoteBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(latestPlainSummary);
+        els.copyFeedback.textContent = "Quote copied to clipboard!";
+      } catch (err) {
+        els.copyFeedback.textContent = "Unable to copy automatically — please select and copy the summary.";
+      }
+      setTimeout(() => { els.copyFeedback.textContent = ""; }, 3000);
+    });
+
+    els.resetBtn.addEventListener("click", () => {
+      [els.ucExt, els.ucRecExt, els.localDid, els.tollFreeDid, els.itUsers, els.pcmaticDevices, els.m365Users, els.dnsDomains, els.domainRenewals]
+        .forEach(el => { el.value = 0; });
+      els.webPages.value = "0";
+      els.m365Term.value = "22.00";
+      els.cnamIn.checked = false;
+      els.cnamOut.checked = false;
+      els.dirListing.checked = false;
+      els.webHosting.checked = false;
+      els.gbpSetup.checked = false;
+      els.formStatus.className = "status-msg";
+      calculate();
+    });
+
+    calculate();
+  </script>
+</body>
+</html>

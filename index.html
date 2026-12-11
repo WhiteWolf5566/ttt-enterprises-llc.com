@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- Google tag (gtag.js) - Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-CJG1QW8JLT"></script>
@@ -10,40 +10,40 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-
     gtag('config', 'G-CJG1QW8JLT');
   </script>
 
   <!-- Search Engine & Social Meta Tags -->
-  <title>TTT Enterprises LLC | Dedicated Remote IT Management & MSP</title>
-  <meta name="description" content="Complete remote IT department and helpdesk for a flat per-user monthly rate. 15+ years experience managing M365, Google Workspace, and VoIP with 24/7 endpoint protection.">
-  <meta name="keywords" content="Managed IT Services, MSP, Remote IT Manager, Helpdesk Support, Microsoft 365 Admin, PC Matic Pro, Google Workspace Management">
-  <meta name="author" content="TTT Enterprises LLC">
-  <meta name="robots" content="index, follow">
+  <title>TTT Enterprises LLC | Dedicated Remote IT, Voice &amp; Security</title>
+  <meta name="description" content="Complete remote IT department, helpdesk, TTT Talk business voice, and PC Matic endpoint protection for predictable flat rates. 15+ years senior engineering experience." />
+  <meta name="keywords" content="Managed IT Services, MSP, Remote IT Manager, Helpdesk Support, Microsoft 365 Admin, PC Matic Pro, TTT Talk VoIP" />
+  <meta name="author" content="TTT Enterprises LLC" />
+  <meta name="robots" content="index, follow" />
 
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://ttt-enterprises-llc.com/">
-  <meta property="og:title" content="TTT Enterprises LLC | Dedicated Remote IT Management">
-  <meta property="og:description" content="Your complete remote IT department for a flat monthly per-user rate. Backed by 15+ years of senior engineering experience and 24/7 endpoint protection.">
-  <meta property="og:image" content="TTTNewLogo.png">
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ttt-enterprises-llc.com/" />
+  <meta property="og:title" content="TTT Enterprises LLC | Dedicated Remote IT, Voice & Security" />
+  <meta property="og:description" content="Your complete remote IT department, business voice, and endpoint security for predictable flat rates." />
+  <meta property="og:image" content="TTTNewLogo.png" />
 
   <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
   <style>
     :root {
-      --bg-dark: #070a12;
-      --surface: #0f172a;
-      --surface-border: #1e293b;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --accent-blue: #38bdf8;
-      --accent-cyan: #06b6d4;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --star-gold: #fbbf24;
+      --primary: #1a365d;
+      --primary-light: #2b6cb0;
+      --accent: #0d9488;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --badge-bg: #e0f2fe;
+      --badge-text: #0369a1;
+      --star-gold: #f59e0b;
     }
 
     html {
@@ -58,25 +58,11 @@
     }
 
     body {
-      background-color: var(--bg-dark);
-      color: var(--text-main);
+      background-color: var(--bg);
+      color: var(--text);
       line-height: 1.6;
-      padding-top: 110px;
+      padding-top: 108px;
       overflow-x: hidden;
-      background-image: 
-        radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.15) 0%, transparent 50%),
-        radial-gradient(circle at 80% 60%, rgba(6, 182, 212, 0.08) 0%, transparent 40%);
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background-image: linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-                        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-      background-size: 50px 50px;
-      z-index: -1;
-      pointer-events: none;
     }
 
     a {
@@ -84,22 +70,23 @@
       text-decoration: none;
     }
 
+    /* FIXED HEADER & UTILITY BAR */
     .fixed-header-container {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
       z-index: 1000;
-      background-color: rgba(7, 10, 18, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background-color: #ffffff;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
     }
 
     .utility-bar {
-      background: rgba(15, 23, 42, 0.6);
-      border-bottom: 1px solid var(--surface-border);
+      background: #0f172a;
+      color: #e2e8f0;
       padding: 0.4rem 1.5rem;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
     }
 
     .utility-container {
@@ -108,15 +95,16 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
     }
 
     .status-badge {
       display: flex;
       align-items: center;
       gap: 8px;
-      color: var(--accent-blue);
+      color: #38bdf8;
       font-weight: 700;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       letter-spacing: 0.05em;
       text-transform: uppercase;
     }
@@ -131,22 +119,26 @@
 
     .utility-links {
       display: flex;
-      gap: 1.25rem;
+      gap: 1.15rem;
       align-items: center;
+      flex-wrap: wrap;
     }
 
     .utility-link {
-      color: var(--text-muted);
+      color: #cbd5e1;
       font-weight: 600;
-      transition: color 0.2s ease;
-      display: flex;
+      transition: color 0.15s ease;
+      display: inline-flex;
       align-items: center;
       gap: 5px;
-      cursor: pointer;
     }
 
     .utility-link:hover {
       color: #ffffff;
+    }
+
+    .utility-link.highlight {
+      color: #38bdf8;
     }
 
     .navbar {
@@ -159,55 +151,85 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 16px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
 
     .brand-title {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 900;
-      color: var(--text-main);
+      color: var(--primary);
       letter-spacing: -0.02em;
     }
 
     .brand-sub {
       font-size: 0.72rem;
-      color: var(--accent-blue);
+      color: var(--primary-light);
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
     .btn-cta {
-      background: linear-gradient(135deg, #2563eb 0%, #0284c7 100%);
+      background: var(--primary);
       color: #ffffff;
-      padding: 0.65rem 1.35rem;
+      padding: 0.65rem 1.3rem;
       border-radius: 8px;
       font-weight: 700;
       font-size: 0.88rem;
-      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
-      transition: all 0.2s ease;
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      transition: background 0.15s ease, transform 0.1s ease;
       white-space: nowrap;
-      display: inline-block;
-      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .btn-cta:hover {
+      background: var(--primary-light);
       transform: translateY(-1px);
-      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5);
     }
 
+    .btn-outline-dark {
+      background: #f8fafc;
+      color: var(--primary);
+      border: 1px solid var(--border);
+      padding: 0.65rem 1.15rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: background 0.15s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-outline-dark:hover {
+      background: #e2e8f0;
+    }
+
+    /* HERO SECTION */
     .hero {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 5.5rem 1.5rem 4.5rem;
+      background: linear-gradient(135deg, #1a365d 0%, #2b6cb0 100%);
+      color: #ffffff;
+      padding: 4.5rem 1.5rem 4rem;
       text-align: center;
-      position: relative;
+    }
+
+    .hero-inner {
+      max-width: 860px;
+      margin: 0 auto;
     }
 
     .hero-badge {
@@ -216,145 +238,231 @@
       gap: 8px;
       padding: 0.35rem 1rem;
       border-radius: 99px;
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      color: var(--accent-blue);
-      font-size: 0.8rem;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #e0f2fe;
+      font-size: 0.78rem;
       font-weight: 700;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.25rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
     }
 
     .hero h1 {
-      font-size: 3.25rem;
+      font-size: 2.85rem;
       font-weight: 900;
       line-height: 1.15;
-      margin-bottom: 1.25rem;
-      letter-spacing: -0.03em;
-      background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      margin-bottom: 1.15rem;
+      letter-spacing: -0.02em;
     }
 
     .hero p {
-      font-size: 1.18rem;
-      color: var(--text-muted);
-      max-width: 820px;
-      margin: 0 auto 2.5rem;
+      font-size: 1.12rem;
+      color: #e2e8f0;
+      max-width: 760px;
+      margin: 0 auto 2rem;
     }
 
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-white {
+      background: #ffffff;
+      color: var(--primary);
+      padding: 0.85rem 1.8rem;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.96rem;
+      transition: background 0.15s ease;
+    }
+
+    .btn-white:hover {
+      background: #f8fafc;
+    }
+
+    .btn-hero-phone {
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      color: #ffffff;
+      padding: 0.85rem 1.8rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      transition: background 0.15s ease;
+    }
+
+    .btn-hero-phone:hover {
+      background: rgba(15, 23, 42, 0.55);
+    }
+
+    /* PROOF METRICS BANNER */
     .proof-section {
-      background: rgba(15, 23, 42, 0.5);
-      border-top: 1px solid var(--surface-border);
-      border-bottom: 1px solid var(--surface-border);
-      padding: 2.5rem 1.5rem;
-      margin-bottom: 5rem;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 2rem 1.5rem;
+      margin-bottom: 3.5rem;
     }
 
     .proof-grid {
       max-width: 1200px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 2rem;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1.5rem;
       text-align: center;
     }
 
     .proof-item h4 {
-      font-size: 2rem;
+      font-size: 1.45rem;
       font-weight: 900;
-      color: var(--accent-blue);
-      margin-bottom: 0.25rem;
+      color: var(--primary);
+      margin-bottom: 0.2rem;
     }
 
     .proof-item p {
-      font-size: 0.82rem;
-      color: var(--text-muted);
+      font-size: 0.8rem;
+      color: var(--muted);
       text-transform: uppercase;
       letter-spacing: 0.05em;
       font-weight: 700;
     }
 
+    /* SERVICE PORTALS & PILLARS */
     .pillars-wrapper {
       max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 1.5rem 4rem;
+      margin: 0 auto 3.5rem;
+      padding: 0 1.5rem;
     }
 
-    .section-title {
+    .section-heading {
       text-align: center;
-      font-size: 1.8rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .section-heading h2 {
+      font-size: 1.85rem;
       font-weight: 800;
-      margin-bottom: 2.5rem;
+      color: var(--primary);
       letter-spacing: -0.02em;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-heading p {
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto;
+      font-size: 0.98rem;
     }
 
     .pillars {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(2, 1fr);
       gap: 1.5rem;
     }
 
+    @media (max-width: 840px) {
+      .pillars {
+        grid-template-columns: 1fr;
+      }
+    }
+
     .pillar-card {
-      background: rgba(15, 23, 42, 0.7);
-      border: 1px solid var(--surface-border);
-      border-radius: 16px;
-      padding: 2.25rem 1.75rem;
-      backdrop-filter: blur(8px);
-      transition: all 0.25s ease;
-      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.2s ease, transform 0.2s ease;
     }
 
     .pillar-card:hover {
-      transform: translateY(-6px);
-      border-color: var(--accent-blue);
-      box-shadow: 0 12px 30px -10px rgba(56, 189, 248, 0.2);
+      transform: translateY(-3px);
+      border-color: var(--primary-light);
     }
 
-    .pillar-icon {
-      width: 46px;
-      height: 46px;
-      background: linear-gradient(135deg, rgba(37, 99, 235, 0.2), rgba(6, 182, 212, 0.2));
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      border-radius: 10px;
+    .pillar-top {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.25rem;
-      margin-bottom: 1.25rem;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 0.85rem;
+      flex-wrap: wrap;
     }
 
     .pillar-card h3 {
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       font-weight: 800;
-      margin-bottom: 0.75rem;
-      color: #ffffff;
+      color: var(--primary);
+    }
+
+    .portal-pill {
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
     }
 
     .pillar-card p {
-      color: var(--text-muted);
-      font-size: 0.92rem;
+      color: var(--muted);
+      font-size: 0.93rem;
+      margin-bottom: 1.15rem;
     }
 
-    /* COMPACT TTT PAGES CALLOUT BANNER */
+    .pillar-list {
+      list-style: none;
+      margin-bottom: 1.5rem;
+      font-size: 0.89rem;
+    }
+
+    .pillar-list li {
+      padding: 4px 0 4px 20px;
+      position: relative;
+      color: var(--text);
+    }
+
+    .pillar-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .pillar-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: auto;
+    }
+
+    /* COMPACT TTT PAGES BANNER */
     .ttt-pages-banner-wrapper {
       max-width: 1200px;
-      margin: 0 auto 5rem;
+      margin: 0 auto 3.5rem;
       padding: 0 1.5rem;
     }
 
     .ttt-pages-banner {
-      background: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(17, 34, 64, 0.9) 100%);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: 18px;
-      padding: 2.25rem 2.5rem;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: 14px;
+      padding: 2rem 2.25rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 2rem;
+      gap: 1.75rem;
       flex-wrap: wrap;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
     }
 
     .ttt-pages-banner-content {
@@ -363,176 +471,71 @@
 
     .ttt-pages-pill {
       display: inline-block;
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent-blue);
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.25);
+      letter-spacing: 0.06em;
+      color: var(--badge-text);
+      background: var(--badge-bg);
       padding: 0.25rem 0.75rem;
       border-radius: 99px;
-      margin-bottom: 0.65rem;
+      margin-bottom: 0.6rem;
     }
 
     .ttt-pages-banner h3 {
-      font-size: 1.55rem;
+      font-size: 1.45rem;
       font-weight: 800;
-      color: #ffffff;
-      margin-bottom: 0.5rem;
+      color: var(--primary);
+      margin-bottom: 0.45rem;
     }
 
     .ttt-pages-banner p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
+      color: var(--muted);
+      font-size: 0.94rem;
     }
 
+    /* VERIFIED INTAKE / CONTACT SECTION (NO CALENDAR BOOKING) */
     .contact-section {
       max-width: 1200px;
-      margin: 0 auto 5rem;
+      margin: 0 auto 4rem;
       padding: 0 1.5rem;
     }
 
     .contact-card {
-      background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(30, 41, 59, 0.9));
-      border: 1px solid var(--accent-blue);
-      border-radius: 20px;
-      padding: 3rem 2rem;
+      background: linear-gradient(135deg, #1a365d 0%, #2b6cb0 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 2.75rem 2rem;
       text-align: center;
-      box-shadow: 0 0 30px rgba(56, 189, 248, 0.15);
+      box-shadow: 0 10px 25px rgba(26, 54, 93, 0.18);
     }
 
     .contact-card h2 {
-      font-size: 2rem;
+      font-size: 1.9rem;
       font-weight: 800;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.65rem;
     }
 
     .contact-card p {
-      color: var(--text-muted);
-      margin-bottom: 2rem;
-      max-width: 620px;
+      color: #e2e8f0;
+      margin-bottom: 1.75rem;
+      max-width: 650px;
       margin-left: auto;
       margin-right: auto;
+      font-size: 0.98rem;
     }
 
     .contact-buttons {
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 1.25rem;
+      gap: 1rem;
     }
 
-    .contact-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 0.85rem 1.75rem;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      transition: all 0.2s ease;
-      cursor: pointer;
-    }
-
-    .btn-phone {
-      background: var(--surface);
-      border: 1px solid var(--accent-blue);
-      color: var(--text-main);
-    }
-
-    .btn-phone:hover {
-      background: rgba(56, 189, 248, 0.15);
-      transform: translateY(-2px);
-    }
-
-    /* WEB3FORMS QUOTE & CONSULTATION SECTION */
-    .quote-section {
-      max-width: 1200px;
-      margin: 0 auto 5rem;
-      padding: 0 1.5rem;
-      scroll-margin-top: 125px;
-    }
-
-    .quote-card {
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      border-radius: 20px;
-      padding: 2.75rem 2.25rem;
-      backdrop-filter: blur(10px);
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
-    }
-
-    .quote-header {
-      text-align: center;
-      margin-bottom: 2rem;
-    }
-
-    .quote-header h2 {
-      font-size: 1.85rem;
-      font-weight: 800;
-      color: #ffffff;
-    }
-
-    .quote-header p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      max-width: 600px;
-      margin: 0.5rem auto 0;
-    }
-
-    .web3-form-box {
-      max-width: 740px;
-      margin: 0 auto;
-    }
-
-    .web3-form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.15rem;
-    }
-
-    .web3-form-group {
-      display: flex;
-      flex-direction: column;
-      margin-bottom: 1.15rem;
-    }
-
-    .web3-form-group label {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: #e2e8f0;
-      margin-bottom: 0.4rem;
-    }
-
-    .web3-req {
-      color: #f43f5e;
-    }
-
-    .web3-input,
-    .web3-select,
-    .web3-textarea {
-      width: 100%;
-      background: #070a12;
-      border: 1px solid #334155;
-      border-radius: 10px;
-      padding: 0.75rem 1rem;
-      color: #ffffff;
-      font-size: 0.92rem;
-      transition: border-color 0.2s ease;
-    }
-
-    .web3-input:focus,
-    .web3-select:focus,
-    .web3-textarea:focus {
-      outline: none;
-      border-color: var(--accent-blue);
-    }
-
-    /* REVIEWS SECTION STYLES */
+    /* GOOGLE PLACES REVIEWS SECTION */
     .reviews-section {
       max-width: 1200px;
-      margin: 0 auto 5rem;
+      margin: 0 auto 4rem;
       padding: 0 1.5rem;
     }
 
@@ -541,12 +544,12 @@
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 1.5rem;
-      margin-bottom: 2.5rem;
-      background: rgba(15, 23, 42, 0.6);
-      border: 1px solid var(--surface-border);
-      padding: 1.75rem 2rem;
-      border-radius: 16px;
+      gap: 1.25rem;
+      margin-bottom: 1.75rem;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      padding: 1.5rem 2rem;
+      border-radius: 14px;
     }
 
     .reviews-rating-summary {
@@ -556,48 +559,46 @@
     }
 
     .rating-score {
-      font-size: 2.5rem;
+      font-size: 2.35rem;
       font-weight: 900;
-      color: #ffffff;
+      color: var(--primary);
       line-height: 1;
     }
 
     .stars {
       color: var(--star-gold);
-      font-size: 1.2rem;
+      font-size: 1.15rem;
       letter-spacing: 2px;
     }
 
     .btn-google-review {
-      background: #4285f4;
+      background: #2563eb;
       color: #ffffff;
-      padding: 0.75rem 1.5rem;
+      padding: 0.7rem 1.35rem;
       border-radius: 8px;
       font-weight: 700;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      transition: all 0.2s ease;
+      transition: background 0.15s ease;
     }
 
     .btn-google-review:hover {
-      background: #3367d6;
-      transform: translateY(-2px);
-      box-shadow: 0 4px 15px rgba(66, 133, 244, 0.4);
+      background: #1d4ed8;
     }
 
     .reviews-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.5rem;
+      gap: 1.25rem;
     }
 
     .review-card {
-      background: rgba(15, 23, 42, 0.8);
-      border: 1px solid var(--surface-border);
-      border-radius: 14px;
-      padding: 1.75rem;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -607,133 +608,110 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      margin-bottom: 1rem;
+      margin-bottom: 0.85rem;
     }
 
     .user-name {
       font-weight: 700;
-      color: #ffffff;
-      font-size: 0.95rem;
+      color: var(--text);
+      font-size: 0.94rem;
     }
 
     .review-date {
       font-size: 0.78rem;
-      color: var(--text-muted);
+      color: var(--muted);
     }
 
     .review-text {
-      color: var(--text-muted);
-      font-size: 0.92rem;
-      line-height: 1.5;
-      margin-bottom: 1rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.55;
     }
 
     footer {
-      border-top: 1px solid var(--surface-border);
-      background-color: #04060c;
-      padding: 3rem 1.5rem;
+      background-color: #0f172a;
+      color: #cbd5e1;
+      padding: 2.5rem 1.5rem;
       text-align: center;
-      color: var(--text-muted);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
 
-    /* FULL MOBILE RESPONSIVE OVERHAUL */
+    footer a {
+      color: #93c5fd;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* MOBILE RESPONSIVE */
     @media (max-width: 768px) {
-      body { 
-        padding-top: 130px !important; 
+      body {
+        padding-top: 124px;
       }
 
       .utility-bar {
-        padding: 0.3rem 0.75rem;
-      }
-
-      .utility-container {
-        flex-direction: row;
-        justify-content: space-between;
-        align-items: center;
+        padding: 0.35rem 0.75rem;
       }
 
       .status-badge {
         font-size: 0.68rem;
       }
 
-      /* Keep Phone + TTT Pages visible on mobile */
-      .utility-links .utility-link:nth-child(n+4) {
-        display: none;
-      }
-
       .utility-links {
-        gap: 0.6rem;
+        gap: 0.65rem;
         font-size: 0.72rem;
       }
 
+      .utility-links .hide-mobile {
+        display: none;
+      }
+
       .navbar {
-        padding: 0.5rem 0.75rem;
-      }
-
-      .nav-container {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-      }
-
-      .brand {
-        gap: 8px;
+        padding: 0.55rem 0.75rem;
       }
 
       .brand img {
-        height: 36px !important;
+        height: 38px !important;
       }
 
       .brand-title {
-        font-size: 0.9rem;
-        line-height: 1.1;
+        font-size: 0.95rem;
       }
 
       .brand-sub {
-        font-size: 0.58rem;
+        font-size: 0.6rem;
+      }
+
+      .btn-outline-dark {
+        display: none;
       }
 
       .btn-cta {
-        padding: 0.45rem 0.75rem;
-        font-size: 0.75rem;
+        padding: 0.5rem 0.85rem;
+        font-size: 0.78rem;
       }
 
       .hero {
-        padding: 2.5rem 1rem 2rem;
+        padding: 3rem 1rem 2.5rem;
       }
 
-      .hero h1 { 
-        font-size: 1.75rem; 
-        line-height: 1.2;
+      .hero h1 {
+        font-size: 1.85rem;
       }
 
-      .hero p { 
-        font-size: 0.95rem; 
-        margin-bottom: 1.5rem;
+      .hero p {
+        font-size: 0.98rem;
       }
 
-      .ttt-pages-banner {
-        padding: 1.75rem 1.35rem;
+      .reviews-header {
+        flex-direction: column;
+        text-align: center;
       }
 
-      .web3-form-grid {
-        grid-template-columns: 1fr;
-        gap: 0;
-      }
-
-      .quote-card {
-        padding: 1.75rem 1.25rem;
-      }
-
-      .reviews-header { 
-        flex-direction: column; 
-        text-align: center; 
-      }
-
-      .reviews-rating-summary { 
-        flex-direction: column; 
-        gap: 0.5rem; 
+      .reviews-rating-summary {
+        flex-direction: column;
+        gap: 0.4rem;
       }
     }
   </style>
@@ -742,22 +720,21 @@
 
   <!-- FIXED HEADER CONTAINER -->
   <div class="fixed-header-container">
-    
     <!-- UTILITY BAR -->
     <div class="utility-bar">
       <div class="utility-container">
         <div class="status-badge">
-          <span class="status-dot"></span> 24/7 Security Active
+          <span class="status-dot"></span> 24/7 Endpoint Protection Active
         </div>
         <div class="utility-links">
-          <a href="javascript:void(0)" onclick="window.location.href='tel:'+'16788272832';" class="utility-link">
-            <span>&#128222;</span> &#43;&#49;&#32;&#40;&#54;&#55;&#56;&#41;&#32;&#56;&#50;&#55;&#45;&#50;&#56;&#51;&#50;
+          <a href="tel:+16788272832" class="utility-link">
+            <span>&#128222;</span> +1 (678) 827-2832
           </a>
-          <a href="ttt-pages.html" class="utility-link" style="color: var(--accent-blue);">TTT Pages</a>
-          <a href="https://support.ttthelpdesk.com" target="_blank" class="utility-link">Client Portal Login</a>
-          <a href="#quote-form-section" class="utility-link">Request Quote</a>
-          <a href="https://billing.ttt-enterprises-llc.com" target="_blank" class="utility-link">Billing</a>
-          <a href="https://outlook.office.com/book/TTTEnterprisesLLC@tttenterprisesllc.onmicrosoft.com/?ismsaljsauthenabled" target="_blank" class="utility-link">Book Consult</a>
+          <a href="https://support.ttthelpdesk.com" target="_blank" rel="noopener" class="utility-link highlight">Help Desk</a>
+          <a href="https://ttttalk.com" target="_blank" rel="noopener" class="utility-link">TTT Talk</a>
+          <a href="security.html" class="utility-link hide-mobile">PC &amp; ID Security</a>
+          <a href="ttt-pages.html" class="utility-link hide-mobile">TTT Pages</a>
+          <a href="https://billing.ttt-enterprises-llc.com" target="_blank" rel="noopener" class="utility-link hide-mobile">Billing</a>
         </div>
       </div>
     </div>
@@ -765,213 +742,225 @@
     <!-- MAIN NAVBAR -->
     <nav class="navbar">
       <div class="nav-container">
-        <div class="brand">
-          <img 
-            src="TTTNewLogo.png" 
-            alt="TTT Enterprises LLC Logo" 
-            style="height: 52px; width: auto; object-fit: contain; filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.3));"
-          >
+        <a href="index.html" class="brand">
+          <img
+            src="TTTNewLogo.png"
+            alt="TTT Enterprises LLC Logo"
+            style="height: 48px; width: auto; object-fit: contain;"
+          />
           <div>
             <div class="brand-title">TTT ENTERPRISES LLC</div>
-            <div class="brand-sub">Dedicated IT Management & Support</div>
+            <div class="brand-sub">Remote IT, Voice &amp; Security Solutions</div>
           </div>
-        </div>
-
-        <a href="https://outlook.office.com/book/TTTEnterprisesLLC@tttenterprisesllc.onmicrosoft.com/?ismsaljsauthenabled" target="_blank" class="btn-cta">
-          Schedule Consult
         </a>
+
+        <div class="nav-actions">
+          <a href="tel:+16788272832" class="btn-outline-dark">
+            &#128222; (678) 827-2832
+          </a>
+          <a href="estimate.html" class="btn-cta">
+            Build Instant Estimate &rarr;
+          </a>
+        </div>
       </div>
     </nav>
   </div>
 
   <!-- HERO SECTION -->
   <section class="hero">
-    <div class="hero-badge">15+ Years Senior Engineering Experience</div>
-    <h1>Your Complete Remote IT Department for a Flat Per-User Monthly Rate</h1>
-    <p>We act as your Fractional IT Manager—providing full Global Admin governance across M365, Google Workspace, and major VoIP platforms, backed by 24/7 endpoint monitoring and a dedicated 12-hour helpdesk.</p>
-    <a href="https://outlook.office.com/book/TTTEnterprisesLLC@tttenterprisesllc.onmicrosoft.com/?ismsaljsauthenabled" target="_blank" class="btn-cta" style="padding: 0.9rem 2.2rem; font-size: 1rem;">
-      Book an Onboarding Audit
-    </a>
+    <div class="hero-inner">
+      <div class="hero-badge">15+ Years Senior Engineering Experience</div>
+      <h1>Your Complete Remote IT Department, Business Voice &amp; Endpoint Security</h1>
+      <p>Fractional IT management, Help Desk ticketing, TTT Talk cloud voice, and PC Matic endpoint protection for predictable flat rates—with zero bloated retainers.</p>
+      <div class="hero-buttons">
+        <a href="estimate.html" class="btn-white">
+          Build an Instant Estimate
+        </a>
+        <a href="tel:+16788272832" class="btn-hero-phone">
+          &#128222; Call +1 (678) 827-2832
+        </a>
+      </div>
+    </div>
   </section>
 
   <!-- PROOF METRICS BANNER -->
   <section class="proof-section">
     <div class="proof-grid">
       <div class="proof-item">
-        <h4>Flat Monthly Rate</h4>
-        <p>Predictable Per-User Cost</p>
+        <h4>Flat Per-User Rate</h4>
+        <p>Predictable Monthly IT Support</p>
       </div>
       <div class="proof-item">
-        <h4>Enterprise Helpdesk</h4>
-        <p>Guaranteed Response SLAs</p>
+        <h4>Dedicated Help Desk</h4>
+        <p>support.ttthelpdesk.com</p>
       </div>
       <div class="proof-item">
         <h4>24/7 Endpoint Defense</h4>
-        <p>PC Matic Pro Isolation</p>
+        <p>PC Matic Whitelisting &amp; EDR</p>
       </div>
       <div class="proof-item">
-        <h4>Multi-Vendor Admin</h4>
-        <p>M365, Google & Any VoIP</p>
+        <h4>Cloud Business Voice</h4>
+        <p>ttttalk.com Unified Comms</p>
       </div>
     </div>
   </section>
 
-  <!-- CORE PILLARS SECTION -->
+  <!-- CORE SERVICE PORTALS & PILLARS -->
   <section class="pillars-wrapper">
-    <h2 class="section-title">Complete IT Operational Management</h2>
+    <div class="section-heading">
+      <h2>Core Services &amp; Client Portals</h2>
+      <p>Access our Help Desk and Voice portals directly, explore PC &amp; personal identity security, or build a custom quote in under a minute.</p>
+    </div>
+
     <div class="pillars">
+      <!-- 1. HELP DESK & MANAGED IT -->
       <div class="pillar-card">
-        <div class="pillar-icon">&#128187;</div>
-        <h3>Per-User IT Support & Helpdesk</h3>
-        <p>Unlimited remote user assistance, onboarding/offboarding, device setup, and software troubleshooting covered under one predictable monthly per-seat fee.</p>
+        <div>
+          <div class="pillar-top">
+            <h3>IT Help Desk &amp; Managed Support</h3>
+            <span class="portal-pill">support.ttthelpdesk.com</span>
+          </div>
+          <p>Remote help desk ticketing, user onboarding, and Global Admin governance for Microsoft 365 Business Premium and custom business domains.</p>
+          <ul class="pillar-list">
+            <li>Client support portal at <strong>support.ttthelpdesk.com</strong></li>
+            <li>Monthly IT Support ($35/user/mo) + $55/user onboarding</li>
+            <li>Microsoft 365 Business Premium &amp; custom DNS (MX, SPF, DKIM, DMARC)</li>
+          </ul>
+        </div>
+        <div class="pillar-actions">
+          <a href="https://support.ttthelpdesk.com" target="_blank" rel="noopener" class="btn-cta">
+            Open Help Desk Portal
+          </a>
+          <a href="estimate.html" class="btn-outline-dark">
+            Estimate IT &amp; M365
+          </a>
+        </div>
       </div>
 
+      <!-- 2. TTT TALK VOICE SERVICES -->
       <div class="pillar-card">
-        <div class="pillar-icon">&#128274;</div>
-        <h3>24/7 Endpoint Protection & Monitoring</h3>
-        <p>Quiet, continuous threat isolation powered by PC Matic Pro, automated OS patching, zero-day threat prevention, and real-time device health reporting.</p>
+        <div>
+          <div class="pillar-top">
+            <h3>TTT Talk Business Voice</h3>
+            <span class="portal-pill">ttttalk.com</span>
+          </div>
+          <p>Cloud business VoIP with desktop and mobile apps, SMS/chat, call recording, and mandatory per-DID E911 emergency routing.</p>
+          <ul class="pillar-list">
+            <li>Voice portal at <strong>ttttalk.com</strong></li>
+            <li>Standard UC ($12.50/ext/mo) or UC + Call Recording ($22.50/ext/mo)</li>
+            <li>Local &amp; Toll-Free DIDs with per-DID E911 compliance</li>
+          </ul>
+        </div>
+        <div class="pillar-actions">
+          <a href="https://ttttalk.com" target="_blank" rel="noopener" class="btn-cta">
+            Visit TTT Talk Voice
+          </a>
+          <a href="estimate.html" class="btn-outline-dark">
+            Estimate Voice
+          </a>
+        </div>
       </div>
 
+      <!-- 3. PC SECURITY & PERSONAL ID PROTECTION -->
       <div class="pillar-card">
-        <div class="pillar-icon">&#9729;</div>
-        <h3>Global Admin Tenant Governance</h3>
-        <p>Direct administration of your primary cloud environment—whether you run Microsoft 365, Google Workspace, or a hybrid infrastructure—ensuring enterprise security.</p>
+        <div>
+          <div class="pillar-top">
+            <h3>PC Security &amp; Personal ID Protection</h3>
+            <span class="portal-pill">security.html</span>
+          </div>
+          <p>Default-deny application whitelisting powered by PC Matic to block ransomware before it runs, paired with personal identity protection.</p>
+          <ul class="pillar-list">
+            <li>Standalone PC Matic endpoint protection ($8/device/mo) or $5/device bundled</li>
+            <li>24/7 zero-day malware &amp; ransomware isolation</li>
+            <li>Personal &amp; family identity theft monitoring and protection</li>
+          </ul>
+        </div>
+        <div class="pillar-actions">
+          <a href="security.html" class="btn-cta">
+            Explore PC &amp; ID Security
+          </a>
+          <a href="estimate.html" class="btn-outline-dark">
+            Estimate Devices
+          </a>
+        </div>
       </div>
 
+      <!-- 4. SIMPLE WEBSITES & GOOGLE BUSINESS PROFILE -->
       <div class="pillar-card">
-        <div class="pillar-icon">&#128222;</div>
-        <h3>Unified Phone & Communications</h3>
-        <p>Complete management for your business VoIP. We build and maintain TTT Talk or directly manage existing systems like Nextiva and RingCentral.</p>
+        <div>
+          <div class="pillar-top">
+            <h3>Websites &amp; Google Business Profile</h3>
+            <span class="portal-pill">ttt-pages.html</span>
+          </div>
+          <p>Fast, mobile-ready static HTML sites and verified Google Business Profile setups built to drive real local phone calls and customer reviews.</p>
+          <ul class="pillar-list">
+            <li>1–3 page static sites ($150/page build + $120/yr non-refundable hosting)</li>
+            <li>Google Business Profile setup + direct review link/QR workflow ($100 flat)</li>
+            <li>At-cost domain renewals ($20/yr) &amp; custom DNS setup ($75 flat)</li>
+          </ul>
+        </div>
+        <div class="pillar-actions">
+          <a href="ttt-pages.html" class="btn-cta">
+            Explore TTT Pages
+          </a>
+          <a href="estimate.html" class="btn-outline-dark">
+            Price Web &amp; GBP
+          </a>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- COMPACT TTT PAGES SECTION -->
+  <!-- COMPACT TTT PAGES CALLOUT BANNER -->
   <section class="ttt-pages-banner-wrapper">
     <div class="ttt-pages-banner">
       <div class="ttt-pages-banner-content">
         <span class="ttt-pages-pill">Web Presence &bull; TTT Pages</span>
         <h3>Fast, Custom Business Websites — $150 Per Page</h3>
-        <p>Need a clean, mobile-ready website (1 to 3 pages) with direct inbox contact forms and secure links to your client portals—without bloated $50/mo website builders? See live client sites and request yours in minutes.</p>
+        <p>Need a clean, mobile-ready website (1 to 3 pages) with direct inbox contact forms and secure links to your client portals—without bloated monthly website builders? See live client sites and price yours in minutes.</p>
       </div>
       <div>
-        <a href="ttt-pages.html" class="btn-cta" style="padding: 0.85rem 1.75rem; font-size: 0.95rem;">
+        <a href="ttt-pages.html" class="btn-cta">
           Explore TTT Pages &rarr;
         </a>
       </div>
     </div>
   </section>
 
-  <!-- DIRECT CONTACT SECTION -->
+  <!-- VERIFIED CONTACT & ESTIMATE CALLOUT (NO CALENDAR BOOKING) -->
   <section class="contact-section">
     <div class="contact-card">
-      <h2>Ready to Streamline Your Business Technology?</h2>
-      <p>Connect directly with senior engineering to discuss custom managed IT packages or infrastructure audits.</p>
+      <h2>Ready to Get Started? Call Us or Submit an Estimate</h2>
+      <p>To prevent automated spam and protect engineering time, we do not use public self-scheduling calendars. Call our office directly or submit an itemized estimate for verification prior to follow-up.</p>
       <div class="contact-buttons">
-        <a href="javascript:void(0)" onclick="window.location.href='tel:'+'16788272832';" class="contact-btn btn-phone">
-          <span>&#128222;</span> Call &#43;&#49;&#32;&#40;&#54;&#55;&#56;&#41;&#32;&#56;&#50;&#55;&#45;&#50;&#56;&#51;&#50;
+        <a href="estimate.html" class="btn-white">
+          Open Instant Service Estimator
         </a>
-        <a href="https://outlook.office.com/book/TTTEnterprisesLLC@tttenterprisesllc.onmicrosoft.com/?ismsaljsauthenabled" target="_blank" class="btn-cta" style="padding: 0.85rem 1.75rem; font-size: 0.95rem;">
-          Schedule an IT Audit
+        <a href="tel:+16788272832" class="btn-hero-phone">
+          &#128222; Call +1 (678) 827-2832
         </a>
       </div>
     </div>
   </section>
 
-  <!-- WEB3FORMS QUOTE & CONSULTATION REQUEST SECTION -->
-  <section class="quote-section" id="quote-form-section">
-    <div class="quote-card">
-      <div class="quote-header">
-        <h2>Request a Quote &amp; Consultation</h2>
-        <p>All fields below are required so our engineering team can review your environment and follow up with custom pricing.</p>
-      </div>
-
-      <div class="web3-form-box">
-        <form action="https://api.web3forms.com/submit" method="POST">
-          <input type="hidden" name="access_key" value="2d1616ab-75a7-4029-a212-d657b1d3108a">
-          <input type="hidden" name="subject" value="New Managed IT Quote & Consultation — TTT Enterprises LLC">
-          <input type="checkbox" name="botcheck" style="display: none;">
-
-          <div class="web3-form-grid">
-            <div class="web3-form-group">
-              <label for="quote_name">Full Name <span class="web3-req">*</span></label>
-              <input class="web3-input" type="text" id="quote_name" name="name" required placeholder="Jane Smith">
-            </div>
-
-            <div class="web3-form-group">
-              <label for="quote_phone">Phone Number <span class="web3-req">*</span></label>
-              <input class="web3-input" type="tel" id="quote_phone" name="phone" required placeholder="(678) 555-0199">
-            </div>
-          </div>
-
-          <div class="web3-form-grid">
-            <div class="web3-form-group">
-              <label for="quote_email">Email Address <span class="web3-req">*</span></label>
-              <input class="web3-input" type="email" id="quote_email" name="email" required placeholder="jane@company.com">
-            </div>
-
-            <div class="web3-form-group">
-              <label for="quote_business">Business Name <span class="web3-req">*</span></label>
-              <input class="web3-input" type="text" id="quote_business" name="business" required placeholder="Acme Logistics LLC">
-            </div>
-          </div>
-
-          <div class="web3-form-grid">
-            <div class="web3-form-group">
-              <label for="quote_users">Number of Users / Workstations <span class="web3-req">*</span></label>
-              <select class="web3-select" id="quote_users" name="user_count" required>
-                <option value="" disabled selected>Select team size...</option>
-                <option value="1-5 Users">1 – 5 Users</option>
-                <option value="6-15 Users">6 – 15 Users</option>
-                <option value="16-50 Users">16 – 50 Users</option>
-                <option value="50+ Users">50+ Users</option>
-              </select>
-            </div>
-
-            <div class="web3-form-group">
-              <label for="quote_service">Primary Area of Interest <span class="web3-req">*</span></label>
-              <select class="web3-select" id="quote_service" name="service_interest" required>
-                <option value="" disabled selected>Select primary service...</option>
-                <option value="Full Managed IT & Helpdesk">Full Managed IT &amp; Helpdesk</option>
-                <option value="M365 / Google Workspace Admin">M365 / Google Workspace Admin</option>
-                <option value="24/7 Endpoint Protection (PC Matic Pro)">24/7 Endpoint Protection (PC Matic Pro)</option>
-                <option value="Business VoIP / TTT Talk">Business VoIP / TTT Talk</option>
-                <option value="Onboarding Security Audit">Onboarding Security Audit</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="web3-form-group">
-            <label for="quote_message">How Can Our Engineering Team Help? <span class="web3-req">*</span></label>
-            <textarea class="web3-textarea" id="quote_message" name="message" rows="4" required placeholder="Briefly describe your current setup, pain points, or goals..."></textarea>
-          </div>
-
-          <button type="submit" class="btn-cta" style="width: 100%; padding: 0.9rem; font-size: 0.98rem; text-align: center;">
-            Submit Quote Request
-          </button>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <!-- LIVE GOOGLE PLACES API REVIEWS SECTION -->
+  <!-- LIVE GOOGLE PLACES REVIEWS SECTION -->
   <section class="reviews-section">
-    <div class="reviews-header">
-      <div class="reviews-rating-summary">
+    <div class="reviews-header" id="reviews-header">
+      <div class="reviews-rating-summary" id="reviews-summary">
         <div class="rating-score" id="google-rating">--</div>
         <div>
           <div class="stars" id="google-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-          <div style="color: var(--text-muted); font-size: 0.85rem; font-weight: 600; margin-top: 2px;">
+          <div style="color: var(--muted); font-size: 0.85rem; font-weight: 600; margin-top: 2px;">
             Based on <span id="google-total-reviews">--</span> Google Reviews
           </div>
         </div>
       </div>
-      <a href="https://g.page/r/CaqSoh0g7tB3EAE/review" target="_blank" class="btn-google-review">
+      <a href="https://g.page/r/CaqSoh0g7tB3EAE/review" target="_blank" rel="noopener" class="btn-google-review">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
-          <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
-          <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" fill="#FBBC05"/>
-          <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" fill="#EA4335"/>
+          <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#ffffff"/>
+          <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#ffffff"/>
+          <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" fill="#ffffff"/>
+          <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" fill="#ffffff"/>
         </svg>
         Leave a Review on Google
       </a>
@@ -979,76 +968,115 @@
 
     <!-- LIVE REVIEWS CONTAINER -->
     <div class="reviews-grid" id="reviews-container">
-      <p style="color: var(--text-muted); text-align: center; grid-column: 1/-1;">Loading live Google reviews...</p>
+      <p style="color: var(--muted); text-align: center; grid-column: 1/-1;">Loading live Google reviews...</p>
     </div>
 
-    <!-- Hidden element required by Places SDK -->
+    <!-- Hidden element required by PlacesService -->
     <div id="map-hidden" style="display:none;"></div>
   </section>
 
   <!-- FOOTER -->
   <footer>
     <p>&copy; 2026 TTT Enterprises LLC. All rights reserved. | Forest Park, GA 30297 | Microsoft Certified Partner</p>
+    <p style="margin-top: 8px;">
+      <a href="https://support.ttthelpdesk.com" target="_blank" rel="noopener">support.ttthelpdesk.com</a> &bull;
+      <a href="https://ttttalk.com" target="_blank" rel="noopener">ttttalk.com</a> &bull;
+      <a href="security.html">PC &amp; ID Security</a> &bull;
+      <a href="ttt-pages.html">TTT Pages</a> &bull;
+      <a href="estimate.html">Service Estimator</a> &bull;
+      <a href="https://billing.ttt-enterprises-llc.com" target="_blank" rel="noopener">Billing</a>
+    </p>
   </footer>
 
   <!-- GOOGLE MAPS / PLACES SDK -->
   <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBqnEo0CBEiYuXa-xrjP-pJp6TO8dvRuA0&libraries=places"></script>
 
   <script>
-    function loadGoogleReviews() {
-      // EXACT PLACE ID FOR TTT ENTERPRISES LLC
-      const placeId = "ChIJ938vTnb-9IgRqpKiHSDu0Hc";
-      
-      const service = new google.maps.places.PlacesService(document.getElementById('map-hidden'));
+    function renderPlaceReviews(place) {
+      document.getElementById('google-rating').innerText = place.rating ? place.rating.toFixed(1) : '5.0';
+      document.getElementById('google-total-reviews').innerText = place.user_ratings_total || '0';
 
+      const container = document.getElementById('reviews-container');
+      container.innerHTML = '';
+
+      if (place.reviews && place.reviews.length > 0) {
+        const sortedReviews = place.reviews.sort((a, b) => b.time - a.time);
+
+        sortedReviews.slice(0, 3).forEach(review => {
+          const stars = '&#9733;'.repeat(review.rating) + '&#9734;'.repeat(5 - review.rating);
+          const card = document.createElement('div');
+          card.className = 'review-card';
+          card.innerHTML = `
+            <div>
+              <div class="review-user">
+                ${review.profile_photo_url ? `<img src="${review.profile_photo_url}" alt="${review.author_name}" referrerpolicy="no-referrer" style="width:42px; height:42px; border-radius:50%; object-fit: cover;">` : ''}
+                <div>
+                  <div class="user-name">${review.author_name}</div>
+                  <div class="review-date">${review.relative_time_description}</div>
+                </div>
+              </div>
+              <div class="stars" style="margin-bottom: 0.5rem; font-size: 0.95rem;">${stars}</div>
+              <p class="review-text">"${review.text}"</p>
+            </div>
+          `;
+          container.appendChild(card);
+        });
+      } else {
+        container.innerHTML = '<p style="color: var(--muted); grid-column: 1/-1; text-align: center;">No reviews available yet.</p>';
+      }
+    }
+
+    function showReviewsFallback() {
+      document.getElementById('reviews-summary').style.display = 'none';
+      document.getElementById('reviews-header').style.justifyContent = 'center';
+      document.getElementById('reviews-container').innerHTML =
+        '<p style="color: var(--muted); grid-column: 1/-1; text-align: center;">Read our verified client feedback or <a href="https://g.page/r/CaqSoh0g7tB3EAE/review" target="_blank" rel="noopener" style="color: var(--primary-light); font-weight: 600;">leave a review on Google</a>.</p>';
+    }
+
+    function fetchDetailsById(service, id) {
       service.getDetails({
-        placeId: placeId,
+        placeId: id,
         fields: ['rating', 'user_ratings_total', 'reviews']
       }, (place, status) => {
         if (status === google.maps.places.PlacesServiceStatus.OK && place) {
-          
-          // Update Header Score & Total
-          document.getElementById('google-rating').innerText = place.rating ? place.rating.toFixed(1) : '5.0';
-          document.getElementById('google-total-reviews').innerText = place.user_ratings_total || '0';
-
-          // Build Dynamic Review Cards
-          const container = document.getElementById('reviews-container');
-          container.innerHTML = ''; // Clear loading placeholder
-
-          if (place.reviews && place.reviews.length > 0) {
-            // Sort reviews dynamically by newest timestamp
-            const sortedReviews = place.reviews.sort((a, b) => b.time - a.time);
-
-            sortedReviews.slice(0, 3).forEach(review => {
-              const stars = '&#9733;'.repeat(review.rating) + '&#9734;'.repeat(5 - review.rating);
-              
-              const card = document.createElement('div');
-              card.className = 'review-card';
-              card.innerHTML = `
-                <div>
-                  <div class="review-user">
-                    <img src="${review.profile_photo_url}" alt="${review.author_name}" style="width:42px; height:42px; border-radius:50%; object-fit: cover;">
-                    <div>
-                      <div class="user-name">${review.author_name}</div>
-                      <div class="review-date">${review.relative_time_description}</div>
-                    </div>
-                  </div>
-                  <div class="stars" style="margin-bottom: 0.5rem; font-size: 0.95rem;">${stars}</div>
-                  <p class="review-text">"${review.text}"</p>
-                </div>
-              `;
-              container.appendChild(card);
-            });
-          } else {
-            container.innerHTML = '<p style="color: var(--text-muted); grid-column: 1/-1; text-align: center;">No reviews available yet.</p>';
-          }
+          renderPlaceReviews(place);
         } else {
-          console.error("Google Places API error status:", status);
+          console.warn('Place ID lookup returned:', status, '— resolving current Place ID by business phone/name...');
+          service.findPlaceFromQuery({
+            query: 'TTT Enterprises LLC +1 678-827-2832',
+            fields: ['place_id']
+          }, (results, findStatus) => {
+            if (findStatus === google.maps.places.PlacesServiceStatus.OK && results && results[0]?.place_id) {
+              console.info('Resolved refreshed Place ID:', results[0].place_id);
+              service.getDetails({
+                placeId: results[0].place_id,
+                fields: ['rating', 'user_ratings_total', 'reviews']
+              }, (freshPlace, freshStatus) => {
+                if (freshStatus === google.maps.places.PlacesServiceStatus.OK && freshPlace) {
+                  renderPlaceReviews(freshPlace);
+                } else {
+                  console.error('Fresh Place details failed:', freshStatus);
+                  showReviewsFallback();
+                }
+              });
+            } else {
+              console.error('Business query lookup failed:', findStatus);
+              showReviewsFallback();
+            }
+          });
         }
       });
     }
 
-    // Trigger SDK call on page load
+    function loadGoogleReviews() {
+      if (typeof google === 'undefined' || !google.maps || !google.maps.places) {
+        showReviewsFallback();
+        return;
+      }
+      const service = new google.maps.places.PlacesService(document.getElementById('map-hidden'));
+      fetchDetailsById(service, 'ChIJ938vTnb-9IgRqpKiHSDu0Hc');
+    }
+
     window.addEventListener('DOMContentLoaded', loadGoogleReviews);
   </script>
 

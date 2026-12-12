@@ -1036,11 +1036,11 @@
         container.innerHTML = "";
 
         if (place.reviews && place.reviews.length > 0) {
-          // Only show reviews from the last 3 years, sorted newest first
-          const threeYearsAgo = Date.now() - (3 * 365.25 * 24 * 60 * 60 * 1000);
+          // Filter to reviews from the last 7 years, sorted newest first
+          const sevenYearsAgo = Date.now() - (7 * 365.25 * 24 * 60 * 60 * 1000);
 
           const recentReviews = [...place.reviews]
-            .filter(r => r.publishTime && new Date(r.publishTime).getTime() >= threeYearsAgo)
+            .filter(r => r.publishTime && new Date(r.publishTime).getTime() >= sevenYearsAgo)
             .sort((a, b) => new Date(b.publishTime).getTime() - new Date(a.publishTime).getTime());
 
           if (recentReviews.length > 0) {

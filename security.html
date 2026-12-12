@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CJG1QW8JLT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CJG1QW8JLT');
+  </script>
+
+  <!-- Search Engine & Social Meta Tags -->
+  <title>PC Security &amp; Personal ID Protection | TTT Enterprises LLC</title>
+  <meta name="description" content="Proactive PC Matic Default-Deny endpoint protection ($8/device/mo standalone or $5/device bundled) and IDShield Identity Protection with Trend Micro Maximum Security included." />
+  <meta name="keywords" content="PC Matic Pro, Endpoint Protection, Application Whitelisting, IDShield, Identity Theft Protection, Trend Micro Maximum Security, TTT Enterprises LLC" />
+  <meta name="author" content="TTT Enterprises LLC" />
+  <meta name="robots" content="index, follow" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ttt-enterprises-llc.com/security" />
+  <meta property="og:title" content="PC Security &amp; Personal ID Protection | TTT Enterprises LLC" />
+  <meta property="og:description" content="PC Matic Default-Deny endpoint defense and IDShield identity protection with Trend Micro Maximum Security included." />
+  <meta property="og:image" content="TTTNewLogo.png" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --primary: #1a365d;
+      --primary-light: #2b6cb0;
+      --navy-950: #081324;
+      --navy-900: #0f203a;
+      --navy-800: #173159;
+      --accent: #0d9488;
+      --emerald-600: #059669;
+      --emerald-500: #10b981;
+      --emerald-400: #34d399;
+      --blue-700: #1d4ed8;
+      --blue-100: #dbeafe;
+      --blue-50: #eff6ff;
+      --red-700: #b91c1c;
+      --red-600: #dc2626;
+      --red-100: #fee2e2;
+      --red-50: #fef2f2;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --badge-bg: #e0f2fe;
+      --badge-text: #0369a1;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-top: 108px;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* FIXED HEADER & UTILITY BAR */
+    .fixed-header-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background-color: #ffffff;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+
+    .utility-bar {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 0.4rem 1.5rem;
+      font-size: 0.8rem;
+    }
+
+    .utility-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .status-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #38bdf8;
+      font-weight: 700;
+      font-size: 0.76rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background-color: #10b981;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #10b981;
+    }
+
+    .utility-links {
+      display: flex;
+      gap: 1.15rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .utility-link {
+      color: #cbd5e1;
+      font-weight: 600;
+      transition: color 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .utility-link:hover {
+      color: #ffffff;
+    }
+
+    .utility-link.highlight {
+      color: #38bdf8;
+    }
+
+    .navbar {
+      padding: 0.75rem 1.5rem;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-title {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--primary-light);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-cta {
+      background: var(--primary);
+      color: #ffffff;
+      padding: 0.65rem 1.3rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: background 0.15s ease, transform 0.1s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-cta:hover {
+      background: var(--primary-light);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline-dark {
+      background: #f8fafc;
+      color: var(--primary);
+      border: 1px solid var(--border);
+      padding: 0.65rem 1.15rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      transition: background 0.15s ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-outline-dark:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-emerald {
+      background-color: var(--emerald-400);
+      color: var(--navy-950);
+      padding: 0.85rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 10px 24px -6px rgba(52, 211, 153, 0.45);
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-emerald:hover {
+      background-color: #6ee7b7;
+      transform: translateY(-1px);
+    }
+
+    .btn-blue {
+      background-color: var(--blue-700);
+      color: #ffffff;
+      padding: 0.85rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 10px 24px -6px rgba(29, 78, 216, 0.35);
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-blue:hover {
+      background-color: #1e40af;
+      transform: translateY(-1px);
+    }
+
+    /* PAGE HERO BANNER */
+    .hero {
+      background: linear-gradient(135deg, #1a365d 0%, #2b6cb0 100%);
+      color: #ffffff;
+      padding: 4rem 1.5rem 3.5rem;
+      text-align: center;
+    }
+
+    .hero-inner {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0.35rem 1rem;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #e0f2fe;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 1.15rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .hero h1 {
+      font-size: 2.65rem;
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: #e2e8f0;
+      max-width: 740px;
+      margin: 0 auto 1.75rem;
+    }
+
+    .hero-jump-links {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-white {
+      background: #ffffff;
+      color: var(--primary);
+      padding: 0.8rem 1.6rem;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      transition: background 0.15s ease;
+    }
+
+    .btn-white:hover {
+      background: #f8fafc;
+    }
+
+    .btn-hero-outline {
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      color: #ffffff;
+      padding: 0.8rem 1.6rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: background 0.15s ease;
+    }
+
+    .btn-hero-outline:hover {
+      background: rgba(15, 23, 42, 0.55);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* ==========================================================================
+       SECTION 1: PC MATIC ENDPOINT SECURITY (#pcmatic)
+       ========================================================================== */
+    .pcmatic-section {
+      background-color: var(--navy-950);
+      background-image:
+        radial-gradient(circle at 92% 8%, rgba(16, 185, 129, 0.14), transparent 45%),
+        radial-gradient(circle at 8% 92%, rgba(20, 184, 166, 0.12), transparent 45%);
+      color: #ffffff;
+      padding: 4.5rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .pcmatic-header {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-bottom: 2.75rem;
+    }
+
+    @media (min-width: 920px) {
+      .pcmatic-header {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .pcmatic-header-copy {
+      max-width: 730px;
+    }
+
+    .pcmatic-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1rem;
+    }
+
+    .badge-usa {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 99px;
+      background-color: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: var(--emerald-400);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .badge-pricing {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 99px;
+      background-color: rgba(45, 212, 191, 0.14);
+      border: 1px solid rgba(45, 212, 191, 0.3);
+      color: #2dd4bf;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .pcmatic-title {
+      font-size: clamp(1.75rem, 3.3vw, 2.45rem);
+      font-weight: 900;
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      margin-bottom: 0.9rem;
+    }
+
+    .pcmatic-title span {
+      color: var(--emerald-400);
+    }
+
+    .pcmatic-lead {
+      font-size: 1.02rem;
+      color: #cbd5e1;
+      line-height: 1.68;
+    }
+
+    .pcmatic-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    @media (min-width: 680px) {
+      .pcmatic-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .pcmatic-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+      }
+    }
+
+    .pcmatic-card {
+      background-color: rgba(15, 32, 58, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 1.6rem;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .pcmatic-card:hover {
+      border-color: rgba(52, 211, 153, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .pcmatic-card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background-color: rgba(16, 185, 129, 0.16);
+      color: var(--emerald-400);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    .pcmatic-card-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 0.5rem;
+    }
+
+    .pcmatic-card-desc {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      line-height: 1.6;
+    }
+
+    .pcmatic-card-desc strong {
+      color: var(--emerald-400);
+      font-weight: 700;
+    }
+
+    .pcmatic-setup-banner {
+      background: linear-gradient(135deg, rgba(2, 44, 34, 0.92), rgba(15, 32, 58, 0.95));
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: 18px;
+      padding: 1.85rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 880px) {
+      .pcmatic-setup-banner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .setup-banner-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      max-width: 720px;
+    }
+
+    .setup-banner-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background-color: rgba(52, 211, 153, 0.18);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: var(--emerald-400);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .setup-banner-kicker {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--emerald-400);
+      margin-bottom: 0.25rem;
+    }
+
+    .setup-banner-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 0.45rem;
+    }
+
+    .setup-banner-text {
+      font-size: 0.94rem;
+      color: #cbd5e1;
+      line-height: 1.62;
+    }
+
+    .setup-banner-cta {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.5rem;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 880px) {
+      .setup-banner-cta {
+        align-items: flex-end;
+      }
+    }
+
+    .setup-phone-note {
+      font-size: 0.84rem;
+      color: var(--emerald-400);
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       SECTION 2: PERSONAL ID PROTECTION (#identity — IDShield + Trend Micro)
+       ========================================================================== */
+    .identity-section {
+      background-color: #ffffff;
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(29, 78, 216, 0.05), transparent 45%),
+        radial-gradient(circle at 88% 85%, rgba(220, 38, 38, 0.04), transparent 45%);
+      padding: 4.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .identity-header {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-bottom: 2.75rem;
+    }
+
+    @media (min-width: 920px) {
+      .identity-header {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .identity-header-copy {
+      max-width: 740px;
+    }
+
+    .identity-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1rem;
+    }
+
+    .badge-idshield {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 99px;
+      background-color: var(--blue-50);
+      border: 1px solid var(--blue-100);
+      color: var(--blue-700);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .badge-trend-included {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 99px;
+      background-color: var(--red-50);
+      border: 1px solid var(--red-100);
+      color: var(--red-700);
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .badge-associate {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.85rem;
+      border-radius: 99px;
+      background-color: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .identity-title {
+      font-size: clamp(1.75rem, 3.3vw, 2.45rem);
+      font-weight: 900;
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+      color: var(--navy-900);
+      margin-bottom: 0.9rem;
+    }
+
+    .identity-title span {
+      color: var(--blue-700);
+    }
+
+    .identity-lead {
+      font-size: 1.02rem;
+      color: var(--muted);
+      line-height: 1.68;
+    }
+
+    .identity-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      margin-bottom: 2.25rem;
+    }
+
+    @media (min-width: 680px) {
+      .identity-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .identity-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+      }
+    }
+
+    .identity-card {
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 1.6rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .identity-card:hover {
+      border-color: #93c5fd;
+      box-shadow: 0 10px 25px -5px rgba(15, 32, 58, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .identity-card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background-color: var(--blue-50);
+      color: var(--blue-700);
+      border: 1px solid var(--blue-100);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    .identity-card-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      margin-bottom: 0.5rem;
+    }
+
+    .identity-card-desc {
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.62;
+    }
+
+    .identity-card-desc strong {
+      color: var(--navy-900);
+      font-weight: 700;
+    }
+
+    /* Included Trend Micro Maximum Security Box */
+    .included-trend-box {
+      background: linear-gradient(180deg, #fffafa 0%, #f8fafc 100%);
+      border: 1.5px solid #fecaca;
+      border-radius: 18px;
+      padding: 1.85rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 1px 3px rgba(15, 32, 58, 0.05);
+    }
+
+    @media (min-width: 768px) {
+      .included-trend-box {
+        padding: 2.25rem;
+      }
+    }
+
+    .included-trend-head {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.35rem;
+      border-bottom: 1px solid #fee2e2;
+    }
+
+    .included-trend-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      align-self: flex-start;
+      padding: 0.35rem 0.85rem;
+      border-radius: 99px;
+      background-color: var(--red-600);
+      color: #ffffff;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .included-trend-title {
+      font-size: clamp(1.3rem, 2.4vw, 1.75rem);
+      font-weight: 900;
+      color: var(--navy-900);
+      line-height: 1.25;
+    }
+
+    .included-trend-title span {
+      color: var(--red-600);
+    }
+
+    .included-trend-sub {
+      font-size: 0.96rem;
+      color: var(--muted);
+      max-width: 820px;
+      line-height: 1.65;
+    }
+
+    .included-trend-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.15rem;
+    }
+
+    @media (min-width: 680px) {
+      .included-trend-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .included-trend-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.25rem;
+      }
+    }
+
+    .trend-subcard {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 1.35rem;
+    }
+
+    .trend-subcard.featured-benefit {
+      border-color: #fca5a5;
+    }
+
+    .trend-subcard-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .trend-subcard-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background-color: var(--red-50);
+      color: var(--red-600);
+      border: 1px solid var(--red-100);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .trend-subcard-pill {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.22rem 0.55rem;
+      border-radius: 99px;
+      background-color: var(--red-50);
+      color: var(--red-700);
+      border: 1px solid var(--red-100);
+    }
+
+    .trend-subcard-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--navy-900);
+      margin-bottom: 0.4rem;
+    }
+
+    .trend-subcard-desc {
+      font-size: 0.89rem;
+      color: var(--muted);
+      line-height: 1.58;
+    }
+
+    .trend-subcard-desc strong {
+      color: var(--navy-900);
+      font-weight: 700;
+    }
+
+    .identity-cta-banner {
+      background: linear-gradient(135deg, #0f203a, #173159);
+      border: 1px solid rgba(147, 197, 253, 0.35);
+      border-radius: 18px;
+      padding: 1.85rem 2rem;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      box-shadow: 0 10px 25px -5px rgba(15, 32, 58, 0.18);
+    }
+
+    @media (min-width: 880px) {
+      .identity-cta-banner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .identity-banner-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      max-width: 710px;
+    }
+
+    .identity-banner-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background-color: rgba(59, 130, 246, 0.2);
+      border: 1px solid rgba(147, 197, 253, 0.4);
+      color: #93c5fd;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .identity-banner-kicker {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #93c5fd;
+      margin-bottom: 0.25rem;
+    }
+
+    .identity-banner-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 0.45rem;
+    }
+
+    .identity-banner-text {
+      font-size: 0.94rem;
+      color: #e2e8f0;
+      line-height: 1.62;
+    }
+
+    .identity-banner-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.6rem;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 880px) {
+      .identity-banner-actions {
+        align-items: flex-end;
+      }
+    }
+
+    .identity-call-sub {
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      text-align: center;
+    }
+
+    .identity-call-sub a {
+      color: #38bdf8;
+      font-weight: 700;
+    }
+
+    /* FOOTER */
+    footer {
+      background-color: #0f172a;
+      color: #cbd5e1;
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      font-size: 0.86rem;
+    }
+
+    footer a {
+      color: #93c5fd;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* MOBILE RESPONSIVE */
+    @media (max-width: 768px) {
+      body {
+        padding-top: 124px;
+      }
+
+      .utility-bar {
+        padding: 0.35rem 0.75rem;
+      }
+
+      .status-badge {
+        font-size: 0.68rem;
+      }
+
+      .utility-links {
+        gap: 0.65rem;
+        font-size: 0.72rem;
+      }
+
+      .utility-links .hide-mobile {
+        display: none;
+      }
+
+      .navbar {
+        padding: 0.55rem 0.75rem;
+      }
+
+      .brand img {
+        height: 38px !important;
+      }
+
+      .brand-title {
+        font-size: 0.95rem;
+      }
+
+      .brand-sub {
+        font-size: 0.6rem;
+      }
+
+      .btn-outline-dark {
+        display: none;
+      }
+
+      .btn-cta {
+        padding: 0.5rem 0.85rem;
+        font-size: 0.78rem;
+      }
+
+      .hero {
+        padding: 3rem 1rem 2.5rem;
+      }
+
+      .hero h1 {
+        font-size: 1.85rem;
+      }
+
+      .hero p {
+        font-size: 0.98rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FIXED HEADER CONTAINER -->
+  <div class="fixed-header-container">
+    <!-- UTILITY BAR -->
+    <div class="utility-bar">
+      <div class="utility-container">
+        <div class="status-badge">
+          <span class="status-dot"></span> 24/7 Endpoint Protection Active
+        </div>
+        <div class="utility-links">
+          <a href="tel:+16788272832" class="utility-link">
+            <span>&#128222;</span> +1 (678) 827-2832
+          </a>
+          <a href="https://support.ttthelpdesk.com" target="_blank" rel="noopener" class="utility-link highlight">Help Desk &rarr;</a>
+          <a href="https://ttttalk.com" target="_blank" rel="noopener" class="utility-link">TTT Talk &rarr;</a>
+          <a href="index.html" class="utility-link hide-mobile">Home &rarr;</a>
+          <a href="ttt-pages.html" class="utility-link hide-mobile">TTT Pages &rarr;</a>
+          <a href="https://billing.ttt-enterprises-llc.com" target="_blank" rel="noopener" class="utility-link hide-mobile">Billing &rarr;</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN NAVBAR -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <a href="index.html" class="brand">
+          <img
+            src="TTTNewLogo.png"
+            alt="TTT Enterprises LLC Logo"
+            style="height: 48px; width: auto; object-fit: contain;"
+          />
+          <div>
+            <div class="brand-title">TTT ENTERPRISES LLC</div>
+            <div class="brand-sub">Remote IT, Voice &amp; Security Solutions</div>
+          </div>
+        </a>
+
+        <div class="nav-actions">
+          <a href="tel:+16788272832" class="btn-outline-dark">
+            &#128222; (678) 827-2832
+          </a>
+          <a href="estimate.html" class="btn-cta">
+            Build Instant Estimate &rarr;
+          </a>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge">Endpoint Defense &amp; Personal Identity Protection</div>
+      <h1>Proactive PC Security &amp; Complete Identity Theft Protection</h1>
+      <p>Protect business and home endpoints with 100% American-made PC Matic Default-Deny application whitelisting, and safeguard your personal identity with IDShield + Trend Micro Maximum Security.</p>
+      <div class="hero-jump-links">
+        <a href="#pcmatic" class="btn-white">
+          PC Matic Endpoint Security &rarr;
+        </a>
+        <a href="#identity" class="btn-hero-outline">
+          IDShield &amp; Trend Micro Protection &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       PC Matic Security Subscriptions Showcase (#pcmatic)
+       ====================================================================== -->
+  <section id="pcmatic" class="pcmatic-section">
+    <div class="container">
+      <div class="pcmatic-header">
+        <div class="pcmatic-header-copy">
+          <div class="pcmatic-badges">
+            <span class="badge-usa">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+              <span>100% American-Made Cybersecurity</span>
+            </span>
+            <span class="badge-pricing">$8/device/mo Standalone &bull; $5/device/mo Bundled with IT</span>
+          </div>
+
+          <h2 class="pcmatic-title">
+            PC Matic Endpoint Protection — <span>Proactive Defense &amp; Automated Tune-Ups</span>
+          </h2>
+
+          <p class="pcmatic-lead">
+            Unlike legacy antivirus programs that wait until a new threat is discovered, PC Matic uses proactive <strong style="color:#fff;">Default-Deny Allowlist protection</strong> paired with automated PC maintenance—deployed, configured, and monitored remotely by <strong style="color:#fff;">TTT Enterprises LLC</strong>.
+          </p>
+        </div>
+
+        <div>
+          <a href="estimate.html" class="btn-emerald">
+            <span>Estimate Endpoint Coverage &rarr;</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 6 Included Subscription Features -->
+      <div class="pcmatic-grid">
+        <div class="pcmatic-card">
+          <div class="pcmatic-card-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+          </div>
+          <h3 class="pcmatic-card-title">SuperShield Real-Time Allowlist Protection</h3>
+          <p class="pcmatic-card-desc">
+            Blocks ransomware, zero-day malware, trojans, and unauthorized programs <strong>before they can execute</strong> on your system.
+          </p>
+        </div>
+
+        <div class="pcmatic-card">
+          <div class="pcmatic-card-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+            </svg>
+          </div>
+          <h3 class="pcmatic-card-title">Automated PC Maintenance &amp; Optimization</h3>
+          <p class="pcmatic-card-desc">
+            Cleans accumulated junk files, removes sluggish startup clutter, optimizes system settings, and keeps workstations running fast and smoothly.
+          </p>
+        </div>
+
+        <div class="pcmatic-card">
+          <div class="pcmatic-card-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 4 23 10 17 10"/>
+              <polyline points="1 20 1 14 7 14"/>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
+            </svg>
+          </div>
+          <h3 class="pcmatic-card-title">Automatic Driver &amp; Software Patching</h3>
+          <p class="pcmatic-card-desc">
+            Automatically updates Windows drivers and third-party applications to patch known security vulnerabilities without manual effort.
+          </p>
+        </div>
+
+        <div class="pcmatic-card">
+          <div class="pcmatic-card-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+              <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+              <line x1="1" y1="1" x2="23" y2="23"/>
+            </svg>
+          </div>
+          <h3 class="pcmatic-card-title">Dark Web Monitoring &amp; Personal Data Exposure Reports</h3>
+          <p class="pcmatic-card-desc">
+            Scans dark web breach databases and alerts you if personal details—such as email credentials or account numbers—appear exposed.
+          </p>
+        </div>
+
+        <div class="pcmatic-card">
+          <div class="pcmatic-card-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/>
+            </svg>
+          </div>
+          <h3 class="pcmatic-card-title">Malicious Ad &amp; Fake Virus Scam Blocker</h3>
+          <p class="pcmatic-card-desc">
+            Blocks dangerous malvertising and deceptive fake "virus warning" pop-ups before they can trick users or hijack web browsers.
+          </p>
+        </div>
+
+        <div class="pcmatic-card">
+          <div class="pcmatic-card-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2"/>
+              <path d="M8 21h8M12 17v4"/>
+            </svg>
+          </div>
+          <h3 class="pcmatic-card-title">Multi-Device Coverage &amp; Predictable Flat Rates</h3>
+          <p class="pcmatic-card-desc">
+            Covers Windows, Mac, iOS, and Android endpoints at <strong>$8/device/month</strong> standalone or <strong>$5/device/month</strong> when bundled with Monthly IT Support.
+          </p>
+        </div>
+      </div>
+
+      <!-- Managed Onboarding Banner -->
+      <div class="pcmatic-setup-banner">
+        <div class="setup-banner-left">
+          <div class="setup-banner-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="setup-banner-kicker">Done-For-You Remote Deployment</div>
+            <h3 class="setup-banner-title">Remote Installation, Allowlist Tuning &amp; Monitoring by TTT Enterprises</h3>
+            <p class="setup-banner-text">
+              Skip the hassle of manual installers, license keys, or false-positive lockouts. We deploy, configure, and manage PC Matic remotely across your workstations—and respond quickly through our Help Desk if a new line-of-business app needs allowlisting.
+            </p>
+          </div>
+        </div>
+
+        <div class="setup-banner-cta">
+          <a href="tel:+16788272832" class="btn-emerald">
+            <span>Call to Deploy PC Matic</span>
+          </a>
+          <span class="setup-phone-note">+1 (678) 827-2832</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       Identity Protection Showcase (#identity — IDShield + Included Trend Micro)
+       ====================================================================== -->
+  <section id="identity" class="identity-section">
+    <div class="container">
+      <div class="identity-header">
+        <div class="identity-header-copy">
+          <div class="identity-badges">
+            <span class="badge-idshield">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="16" rx="2"/>
+                <circle cx="9" cy="10" r="2"/>
+                <path d="M15 8h2M15 12h2M7 16h10"/>
+              </svg>
+              <span>IDShield Identity Protection</span>
+            </span>
+            <span class="badge-trend-included">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+              <span>Includes Trend Micro Maximum Security</span>
+            </span>
+            <span class="badge-associate">LegalShield Associate Tim Walker</span>
+          </div>
+
+          <h2 class="identity-title">
+            Complete Identity Theft Protection — <span>Now Including Trend Micro Maximum Security</span>
+          </h2>
+
+          <p class="identity-lead">
+            Through <strong style="color:#0f203a;">IDShield (by LegalShield)</strong>, you get 24/7 credit and dark web monitoring, full-service identity restoration by <strong style="color:#0f203a;">Licensed Private Investigators</strong>, <em>and</em> full <strong style="color:#b91c1c;">Trend Micro Maximum Security</strong> (including Password Manager, Personal VPN, and Pay Guard safe banking) included with your membership.
+          </p>
+        </div>
+
+        <div>
+          <a href="https://timwalker.legalshieldassociate.com/identity" target="_blank" rel="noopener noreferrer" class="btn-blue">
+            <span>Explore Identity Protection Plans &rarr;</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 6 Core IDShield Identity Monitoring & Restoration Features -->
+      <div class="identity-grid">
+        <div class="identity-card">
+          <div class="identity-card-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="5" width="20" height="14" rx="2"/>
+              <line x1="2" y1="10" x2="22" y2="10"/>
+            </svg>
+          </div>
+          <h3 class="identity-card-title">Credit &amp; Financial Account Monitoring</h3>
+          <p class="identity-card-desc">
+            Continuous monitoring across major credit bureaus, bank accounts, credit cards, and financial activity to flag unauthorized inquiries, new accounts, or suspicious changes early.
+          </p>
+        </div>
+
+        <div class="identity-card">
+          <div class="identity-card-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </div>
+          <h3 class="identity-card-title">Dark Web &amp; Personal Data Monitoring</h3>
+          <p class="identity-card-desc">
+            Scans the dark web, data breaches, and public records 24/7 for your <strong>Social Security number, driver's license, passport, medical ID, email, and phone numbers</strong>.
+          </p>
+        </div>
+
+        <div class="identity-card">
+          <div class="identity-card-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+              <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+              <line x1="1" y1="1" x2="23" y2="23"/>
+            </svg>
+          </div>
+          <h3 class="identity-card-title">Privacy &amp; Reputation Management</h3>
+          <p class="identity-card-desc">
+            Includes social media account monitoring for privacy risks, assistance removing personal data from online data brokers, and neighborhood sex offender search alerts.
+          </p>
+        </div>
+
+        <div class="identity-card">
+          <div class="identity-card-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+          </div>
+          <h3 class="identity-card-title">Full-Service Identity Restoration</h3>
+          <p class="identity-card-desc">
+            If your identity is compromised, dedicated <strong>Licensed Private Investigators</strong> step in and do the work for you to restore your identity to pre-theft status—backed by an identity fraud protection plan.
+          </p>
+        </div>
+
+        <div class="identity-card">
+          <div class="identity-card-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
+              <line x1="12" y1="18" x2="12.01" y2="18"/>
+            </svg>
+          </div>
+          <h3 class="identity-card-title">24/7 Mobile App &amp; Real-Time Alerts</h3>
+          <p class="identity-card-desc">
+            Receive instant fraud and credit alerts right on your phone, track your credit score monthly, and connect directly with your identity specialist team anytime.
+          </p>
+        </div>
+
+        <div class="identity-card">
+          <div class="identity-card-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <h3 class="identity-card-title">Individual &amp; Family Plan Options</h3>
+          <p class="identity-card-desc">
+            Choose coverage tailored for an individual or protect your entire household—including dependent monitoring for children under one unified plan.
+          </p>
+        </div>
+      </div>
+
+      <!-- Included With IDShield: Trend Micro Maximum Security Suite -->
+      <div class="included-trend-box">
+        <div class="included-trend-head">
+          <span class="included-trend-tag">Included With Your IDShield Membership</span>
+          <h3 class="included-trend-title">
+            Trend Micro Maximum Security — <span>Password Manager, Personal VPN &amp; Device Protection Included</span>
+          </h3>
+          <p class="included-trend-sub">
+            Every IDShield plan includes <strong>Trend Micro Maximum Security</strong> at no extra subscription cost—giving you a complete digital security suite across your computers, phones, and tablets to stop identity thieves before they ever reach your personal data.
+          </p>
+        </div>
+
+        <div class="included-trend-grid">
+          <div class="trend-subcard featured-benefit">
+            <div class="trend-subcard-top">
+              <div class="trend-subcard-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+                </svg>
+              </div>
+              <span class="trend-subcard-pill">Included in IDShield</span>
+            </div>
+            <h4 class="trend-subcard-title">Password Manager &amp; Keystroke Encryption</h4>
+            <p class="trend-subcard-desc">
+              Stores unlimited passwords in an encrypted vault with <strong>Password Doctor</strong> strength checks, auto-fill across browsers and phones, and <strong>keystroke encryption</strong> that blocks keyloggers when you log in.
+            </p>
+          </div>
+
+          <div class="trend-subcard featured-benefit">
+            <div class="trend-subcard-top">
+              <div class="trend-subcard-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+                  <path d="M1.42 9a16 16 0 0 1 21.16 0"/>
+                  <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+                  <line x1="12" y1="20" x2="12.01" y2="20"/>
+                </svg>
+              </div>
+              <span class="trend-subcard-pill">Included in IDShield</span>
+            </div>
+            <h4 class="trend-subcard-title">Secure Personal VPN (Wi-Fi Protection)</h4>
+            <p class="trend-subcard-desc">
+              Encrypts your internet traffic on public coffee-shop, hotel, and shared Wi-Fi hotspots—shielding your banking sessions, emails, and browsing activity from hackers and snooping.
+            </p>
+          </div>
+
+          <div class="trend-subcard">
+            <div class="trend-subcard-top">
+              <div class="trend-subcard-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="5" width="20" height="14" rx="2"/>
+                  <line x1="2" y1="10" x2="22" y2="10"/>
+                </svg>
+              </div>
+              <span class="trend-subcard-pill">Safe Banking</span>
+            </div>
+            <h4 class="trend-subcard-title">Pay Guard Safe Banking Browser</h4>
+            <p class="trend-subcard-desc">
+              Opens an isolated, hardened browser window whenever you access online banking, brokerage accounts, or shopping checkouts to block fake banking sites and browser hijackers.
+            </p>
+          </div>
+
+          <div class="trend-subcard">
+            <div class="trend-subcard-top">
+              <div class="trend-subcard-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                  <line x1="12" y1="9" x2="12" y2="13"/>
+                  <line x1="12" y1="17" x2="12.01" y2="17"/>
+                </svg>
+              </div>
+              <span class="trend-subcard-pill">AI Scam Defense</span>
+            </div>
+            <h4 class="trend-subcard-title">AI-Powered Scam &amp; Phishing Defense</h4>
+            <p class="trend-subcard-desc">
+              Blocks fraudulent phishing emails, spoofed login links, and deceptive fake tech-support pop-ups in real time before they can steal your credentials.
+            </p>
+          </div>
+
+          <div class="trend-subcard">
+            <div class="trend-subcard-top">
+              <div class="trend-subcard-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>
+                  <path d="M12 11v6M9 14h6"/>
+                </svg>
+              </div>
+              <span class="trend-subcard-pill">Ransomware Shield</span>
+            </div>
+            <h4 class="trend-subcard-title">Folder Shield Ransomware Protection</h4>
+            <p class="trend-subcard-desc">
+              Locks down your personal documents, family photos, and cloud-synced folders (<strong>OneDrive, Google Drive, Dropbox</strong>) against unauthorized ransomware encryption.
+            </p>
+          </div>
+
+          <div class="trend-subcard">
+            <div class="trend-subcard-top">
+              <div class="trend-subcard-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="3" width="20" height="14" rx="2"/>
+                  <path d="M8 21h8M12 17v4"/>
+                </svg>
+              </div>
+              <span class="trend-subcard-pill">Remote Setup Help</span>
+            </div>
+            <h4 class="trend-subcard-title">Multi-Device Coverage &amp; Remote Setup</h4>
+            <p class="trend-subcard-desc">
+              Covers Windows, Mac, iOS, and Android devices—and <strong>TTT Enterprises LLC</strong> can help install and set up your Trend Micro Password Manager, VPN, and Pay Guard remotely.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Action Callout Banner -->
+      <div class="identity-cta-banner">
+        <div class="identity-banner-left">
+          <div class="identity-banner-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+          </div>
+          <div>
+            <div class="identity-banner-kicker">Official IDShield Portal &amp; Remote Setup Assistance</div>
+            <h3 class="identity-banner-title">Compare IDShield Plans &amp; Unlock Included Trend Micro Security</h3>
+            <p class="identity-banner-text">
+              View exact Individual and Family plan tiers and pricing directly on our IDShield portal. Once enrolled, call TTT Enterprises LLC if you want hands-on remote help installing your included Trend Micro Maximum Security, Password Manager, and VPN!
+            </p>
+          </div>
+        </div>
+
+        <div class="identity-banner-actions">
+          <a href="https://timwalker.legalshieldassociate.com/identity" target="_blank" rel="noopener noreferrer" class="btn-blue">
+            <span>Explore Identity Protection Plans &rarr;</span>
+          </a>
+          <span class="identity-call-sub">Need setup help? Call <a href="tel:+16788272832">+1 (678) 827-2832</a></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2026 TTT Enterprises LLC. All rights reserved. | Forest Park, GA 30297 | Microsoft Certified Partner</p>
+    <p style="margin-top: 8px;">
+      <a href="index.html">Home</a> &bull;
+      <a href="https://support.ttthelpdesk.com" target="_blank" rel="noopener">support.ttthelpdesk.com</a> &bull;
+      <a href="https://ttttalk.com" target="_blank" rel="noopener">ttttalk.com</a> &bull;
+      <a href="ttt-pages.html">TTT Pages</a> &bull;
+      <a href="estimate.html">Service Estimator</a> &bull;
+      <a href="https://billing.ttt-enterprises-llc.com" target="_blank" rel="noopener">Billing</a>
+    </p>
+  </footer>
+
+</body>
+</html>

@@ -1036,45 +1036,40 @@
         container.innerHTML = "";
 
         if (place.reviews && place.reviews.length > 0) {
-          // Filter to reviews from the last 7 years, sorted newest first
-          const sevenYearsAgo = Date.now() - (7 * 365.25 * 24 * 60 * 60 * 1000);
+          const sortedReviews = [...place.reviews].sort((a, b) => {
+            const timeA = a.publishTime ? new Date(a.publishTime).getTime() : 0;
+            const timeB = b.publishTime ? new Date(b.publishTime).getTime() : 0;
+            return timeB - timeA;
+          });
 
-          const recentReviews = [...place.reviews]
-            .filter(r => r.publishTime && new Date(r.publishTime).getTime() >= sevenYearsAgo)
-            .sort((a, b) => new Date(b.publishTime).getTime() - new Date(a.publishTime).getTime());
+          sortedReviews.slice(0, 4).forEach(review => {
+            const ratingVal = review.rating || 5;
+            const stars = "&#9733;".repeat(ratingVal) + "&#9734;".repeat(5 - ratingVal);
+            const authorName = review.authorAttribution?.displayName || "Google Customer";
+            const authorPhoto = review.authorAttribution?.photoUri || "";
+            const timeText = review.relativePublishTimeDescription || "";
+            const reviewText = review.text?.text || "5-star rated service.";
+            const initials = authorName.split(" ").map(n => n[0]).join("").slice(0, 2).toUpperCase();
 
-          if (recentReviews.length > 0) {
-            recentReviews.slice(0, 4).forEach(review => {
-              const ratingVal = review.rating || 5;
-              const stars = "&#9733;".repeat(ratingVal) + "&#9734;".repeat(5 - ratingVal);
-              const authorName = review.authorAttribution?.displayName || "Google Customer";
-              const authorPhoto = review.authorAttribution?.photoUri || "";
-              const timeText = review.relativePublishTimeDescription || "";
-              const reviewText = review.text?.text || "5-star rated service.";
-              const initials = authorName.split(" ").map(n => n[0]).join("").slice(0, 2).toUpperCase();
-
-              const card = document.createElement("div");
-              card.className = "review-card";
-              card.innerHTML = `
-                <div>
-                  <div class="review-user">
-                    ${authorPhoto
-                      ? `<img src="${authorPhoto}" alt="${authorName}" referrerpolicy="no-referrer" style="width:42px; height:42px; border-radius:50%; object-fit: cover;">`
-                      : `<div class="avatar-circle">${initials}</div>`}
-                    <div>
-                      <div class="user-name">${authorName}</div>
-                      <div class="review-date">${timeText}</div>
-                    </div>
+            const card = document.createElement("div");
+            card.className = "review-card";
+            card.innerHTML = `
+              <div>
+                <div class="review-user">
+                  ${authorPhoto
+                    ? `<img src="${authorPhoto}" alt="${authorName}" referrerpolicy="no-referrer" style="width:42px; height:42px; border-radius:50%; object-fit: cover;">`
+                    : `<div class="avatar-circle">${initials}</div>`}
+                  <div>
+                    <div class="user-name">${authorName}</div>
+                    <div class="review-date">${timeText}</div>
                   </div>
-                  <div class="stars" style="margin-bottom: 0.5rem; font-size: 0.95rem;">${stars}</div>
-                  <p class="review-text">"${reviewText}"</p>
                 </div>
-              `;
-              container.appendChild(card);
-            });
-          } else {
-            container.innerHTML = '<p style="color: var(--muted); grid-column: 1/-1; text-align: center;">Rated 5.0 stars on Google — click "Leave a Review on Google" above to share your feedback.</p>';
-          }
+                <div class="stars" style="margin-bottom: 0.5rem; font-size: 0.95rem;">${stars}</div>
+                <p class="review-text">"${reviewText}"</p>
+              </div>
+            `;
+            container.appendChild(card);
+          });
         } else {
           container.innerHTML = '<p style="color: var(--muted); grid-column: 1/-1; text-align: center;">No reviews available yet.</p>';
         }

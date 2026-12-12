@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- Google tag (gtag.js) - Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-CJG1QW8JLT"></script>
@@ -10,38 +10,40 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-
     gtag('config', 'G-CJG1QW8JLT');
   </script>
 
   <!-- Search Engine & Social Meta Tags -->
   <title>TTT Pages | Custom Business Websites ($150/Page) — TTT Enterprises LLC</title>
-  <meta name="description" content="TTT Pages by TTT Enterprises LLC builds fast, custom-coded business websites at $150 per page (up to 3 pages) with secure client portal links and direct inbox contact forms.">
-  <meta name="author" content="TTT Enterprises LLC">
-  <meta name="robots" content="index, follow">
+  <meta name="description" content="TTT Pages by TTT Enterprises LLC builds fast, custom-coded business websites at $150 per page (up to 3 pages) with secure client portal links and direct inbox contact forms." />
+  <meta name="author" content="TTT Enterprises LLC" />
+  <meta name="robots" content="index, follow" />
 
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://ttt-enterprises-llc.com/ttt-pages.html">
-  <meta property="og:title" content="TTT Pages | Custom Business Websites ($150/Page)">
-  <meta property="og:description" content="Fast, custom-coded 1–3 page websites for small businesses with secure portal links and direct email lead forms.">
-  <meta property="og:image" content="TTTNewLogo.png">
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ttt-enterprises-llc.com/ttt-pages" />
+  <meta property="og:title" content="TTT Pages | Custom Business Websites ($150/Page)" />
+  <meta property="og:description" content="Fast, custom-coded 1–3 page websites for small businesses with secure portal links and direct email lead forms." />
+  <meta property="og:image" content="TTTNewLogo.png" />
 
   <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
   <style>
     :root {
-      --bg-dark: #070a12;
-      --surface: #0f172a;
-      --surface-border: #1e293b;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --accent-blue: #38bdf8;
-      --accent-cyan: #06b6d4;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
+      --primary: #1a365d;
+      --primary-light: #2b6cb0;
+      --accent: #0d9488;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --badge-bg: #e0f2fe;
+      --badge-text: #0369a1;
+      --danger: #e11d48;
+      --success: #059669;
     }
 
     html {
@@ -56,25 +58,11 @@
     }
 
     body {
-      background-color: var(--bg-dark);
-      color: var(--text-main);
+      background-color: var(--bg);
+      color: var(--text);
       line-height: 1.6;
-      padding-top: 110px;
+      padding-top: 108px;
       overflow-x: hidden;
-      background-image: 
-        radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.15) 0%, transparent 50%),
-        radial-gradient(circle at 80% 60%, rgba(6, 182, 212, 0.08) 0%, transparent 40%);
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background-image: linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-                        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
-      background-size: 50px 50px;
-      z-index: -1;
-      pointer-events: none;
     }
 
     a {
@@ -82,22 +70,23 @@
       text-decoration: none;
     }
 
+    /* FIXED HEADER & UTILITY BAR */
     .fixed-header-container {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
       z-index: 1000;
-      background-color: rgba(7, 10, 18, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background-color: #ffffff;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
     }
 
     .utility-bar {
-      background: rgba(15, 23, 42, 0.6);
-      border-bottom: 1px solid var(--surface-border);
+      background: #0f172a;
+      color: #e2e8f0;
       padding: 0.4rem 1.5rem;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
     }
 
     .utility-container {
@@ -106,15 +95,16 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
     }
 
     .status-badge {
       display: flex;
       align-items: center;
       gap: 8px;
-      color: var(--accent-blue);
+      color: #38bdf8;
       font-weight: 700;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       letter-spacing: 0.05em;
       text-transform: uppercase;
     }
@@ -129,22 +119,26 @@
 
     .utility-links {
       display: flex;
-      gap: 1.25rem;
+      gap: 1.15rem;
       align-items: center;
+      flex-wrap: wrap;
     }
 
     .utility-link {
-      color: var(--text-muted);
+      color: #cbd5e1;
       font-weight: 600;
-      transition: color 0.2s ease;
-      display: flex;
+      transition: color 0.15s ease;
+      display: inline-flex;
       align-items: center;
       gap: 5px;
-      cursor: pointer;
     }
 
     .utility-link:hover {
       color: #ffffff;
+    }
+
+    .utility-link.highlight {
+      color: #38bdf8;
     }
 
     .navbar {
@@ -157,104 +151,87 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 1rem;
+      gap: 16px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
 
     .brand-title {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 900;
-      color: var(--text-main);
+      color: var(--primary);
       letter-spacing: -0.02em;
     }
 
     .brand-sub {
       font-size: 0.72rem;
-      color: var(--accent-blue);
+      color: var(--primary-light);
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
     }
 
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 10px;
     }
 
     .btn-cta {
-      background: linear-gradient(135deg, #2563eb 0%, #0284c7 100%);
+      background: var(--primary);
       color: #ffffff;
-      padding: 0.65rem 1.35rem;
+      padding: 0.65rem 1.3rem;
       border-radius: 8px;
       font-weight: 700;
       font-size: 0.88rem;
-      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
-      transition: all 0.2s ease;
-      border: 1px solid rgba(255, 255, 255, 0.15);
+      transition: background 0.15s ease, transform 0.1s ease;
       white-space: nowrap;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      cursor: pointer;
     }
 
     .btn-cta:hover {
+      background: var(--primary-light);
       transform: translateY(-1px);
-      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.5);
     }
 
-    .btn-home {
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid var(--accent-blue);
-      color: var(--text-main);
-      padding: 0.65rem 1.2rem;
+    .btn-outline-dark {
+      background: #f8fafc;
+      color: var(--primary);
+      border: 1px solid var(--border);
+      padding: 0.65rem 1.15rem;
       border-radius: 8px;
       font-weight: 700;
       font-size: 0.88rem;
-      transition: all 0.2s ease;
+      transition: background 0.15s ease;
       white-space: nowrap;
       display: inline-flex;
       align-items: center;
       gap: 6px;
     }
 
-    .btn-home:hover {
-      background: rgba(56, 189, 248, 0.15);
-      transform: translateY(-1px);
+    .btn-outline-dark:hover {
+      background: #e2e8f0;
     }
 
-    .btn-secondary {
-      background: var(--surface);
-      border: 1px solid var(--accent-blue);
-      color: var(--text-main);
-      padding: 0.65rem 1.35rem;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.88rem;
-      transition: all 0.2s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .btn-secondary:hover {
-      background: rgba(56, 189, 248, 0.15);
-      transform: translateY(-1px);
-    }
-
-    /* HERO */
+    /* HERO SECTION */
     .hero {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 4.5rem 1.5rem 3.5rem;
+      background: linear-gradient(135deg, #1a365d 0%, #2b6cb0 100%);
+      color: #ffffff;
+      padding: 4.25rem 1.5rem 3.75rem;
       text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .hero-inner {
+      max-width: 860px;
+      margin: 0 auto;
     }
 
     .hero-badge {
@@ -263,54 +240,92 @@
       gap: 8px;
       padding: 0.35rem 1rem;
       border-radius: 99px;
-      background: rgba(56, 189, 248, 0.1);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      color: var(--accent-blue);
-      font-size: 0.8rem;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #e0f2fe;
+      font-size: 0.78rem;
       font-weight: 700;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.15rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
     }
 
     .hero h1 {
-      font-size: 3.1rem;
+      font-size: 2.75rem;
       font-weight: 900;
       line-height: 1.15;
-      margin-bottom: 1.25rem;
-      letter-spacing: -0.03em;
-      background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero p {
-      font-size: 1.15rem;
-      color: var(--text-muted);
-      max-width: 780px;
-      margin: 0 auto 2.25rem;
-    }
-
-    .container {
-      max-width: 1200px;
-      margin: 0 auto 5rem;
-      padding: 0 1.5rem;
-    }
-
-    .section-title {
-      text-align: center;
-      font-size: 1.85rem;
-      font-weight: 800;
-      margin-bottom: 0.65rem;
+      margin-bottom: 1.1rem;
       letter-spacing: -0.02em;
     }
 
-    .section-subtitle {
+    .hero p {
+      font-size: 1.1rem;
+      color: #e2e8f0;
+      max-width: 750px;
+      margin: 0 auto 2rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-white {
+      background: #ffffff;
+      color: var(--primary);
+      padding: 0.85rem 1.75rem;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      transition: background 0.15s ease;
+    }
+
+    .btn-white:hover {
+      background: #f8fafc;
+    }
+
+    .btn-hero-outline {
+      background: rgba(15, 23, 42, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      color: #ffffff;
+      padding: 0.85rem 1.75rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: background 0.15s ease;
+    }
+
+    .btn-hero-outline:hover {
+      background: rgba(15, 23, 42, 0.55);
+    }
+
+    /* SECTIONS & HEADINGS */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto 4rem;
+      padding: 0 1.5rem;
+    }
+
+    .section-heading {
       text-align: center;
-      color: var(--text-muted);
+      margin-bottom: 2.25rem;
+    }
+
+    .section-heading h2 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-heading p {
+      color: var(--muted);
       font-size: 0.98rem;
-      max-width: 650px;
-      margin: 0 auto 2.5rem;
+      max-width: 660px;
+      margin: 0 auto;
     }
 
     /* COMPARISON GRID */
@@ -321,35 +336,41 @@
     }
 
     .compare-card {
-      background: rgba(15, 23, 42, 0.75);
-      border: 1px solid var(--surface-border);
-      border-radius: 16px;
-      padding: 2.25rem 1.85rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem 1.85rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
     }
 
     .compare-card.highlight {
-      border: 2px solid var(--accent-blue);
-      box-shadow: 0 0 30px rgba(56, 189, 248, 0.14);
+      border: 2px solid var(--primary);
+      box-shadow: 0 8px 20px rgba(26, 54, 93, 0.08);
     }
 
     .compare-tag {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-muted);
-      margin-bottom: 0.4rem;
-      display: block;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      background: #f1f5f9;
+      padding: 3px 10px;
+      border-radius: 99px;
+      margin-bottom: 0.75rem;
+      display: inline-block;
     }
 
     .compare-card.highlight .compare-tag {
-      color: var(--accent-blue);
+      background: var(--badge-bg);
+      color: var(--badge-text);
     }
 
     .compare-card h3 {
       font-size: 1.3rem;
       font-weight: 800;
-      margin-bottom: 1.25rem;
+      color: var(--primary);
+      margin-bottom: 1.15rem;
     }
 
     .compare-list {
@@ -358,8 +379,8 @@
 
     .compare-list li {
       font-size: 0.92rem;
-      color: var(--text-muted);
-      margin-bottom: 0.8rem;
+      color: var(--text);
+      margin-bottom: 0.75rem;
       display: flex;
       align-items: flex-start;
       gap: 10px;
@@ -373,26 +394,26 @@
     }
 
     .site-card {
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid var(--surface-border);
-      border-radius: 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: all 0.25s ease;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
     .site-card:hover {
-      transform: translateY(-5px);
-      border-color: var(--accent-blue);
-      box-shadow: 0 12px 28px rgba(56, 189, 248, 0.16);
+      transform: translateY(-3px);
+      border-color: var(--primary-light);
     }
 
     .site-banner {
-      padding: 1.6rem 1.5rem;
-      background: linear-gradient(135deg, rgba(37, 99, 235, 0.28) 0%, rgba(6, 182, 212, 0.16) 100%);
-      border-bottom: 1px solid var(--surface-border);
+      padding: 1.45rem 1.5rem;
+      background: linear-gradient(135deg, #1a365d 0%, #2b6cb0 100%);
+      color: #ffffff;
     }
 
     .site-tag {
@@ -401,18 +422,18 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--accent-blue);
-      margin-bottom: 0.35rem;
+      color: #bae6fd;
+      margin-bottom: 0.3rem;
     }
 
     .site-domain {
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       font-weight: 800;
       color: #ffffff;
     }
 
     .site-body {
-      padding: 1.6rem 1.5rem;
+      padding: 1.5rem;
       flex: 1;
       display: flex;
       flex-direction: column;
@@ -421,27 +442,29 @@
 
     .site-body h4 {
       font-size: 1.1rem;
-      font-weight: 700;
-      margin-bottom: 0.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 0.45rem;
     }
 
     .site-body p {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-bottom: 1.35rem;
+      font-size: 0.91rem;
+      color: var(--muted);
+      margin-bottom: 1.25rem;
     }
 
     .site-link {
       font-size: 0.88rem;
       font-weight: 700;
-      color: var(--accent-blue);
+      color: var(--primary-light);
       display: inline-flex;
       align-items: center;
       gap: 6px;
     }
 
     .site-link:hover {
-      color: #ffffff;
+      color: var(--primary);
+      text-decoration: underline;
     }
 
     /* PRICING GRID */
@@ -449,21 +472,23 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 1.5rem;
+      margin-bottom: 2.5rem;
     }
 
     .price-card {
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid var(--surface-border);
-      border-radius: 16px;
-      padding: 2.15rem 1.85rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 2rem 1.85rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
     }
 
     .price-card.featured {
-      border: 2px solid var(--accent-blue);
-      box-shadow: 0 0 28px rgba(56, 189, 248, 0.15);
+      border: 2px solid var(--primary);
+      box-shadow: 0 8px 20px rgba(26, 54, 93, 0.08);
     }
 
     .step-label {
@@ -471,40 +496,44 @@
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--accent-blue);
-      margin-bottom: 0.4rem;
-      display: block;
+      color: var(--badge-text);
+      background: var(--badge-bg);
+      padding: 3px 10px;
+      border-radius: 99px;
+      margin-bottom: 0.65rem;
+      display: inline-block;
     }
 
     .price-card h3 {
       font-size: 1.25rem;
       font-weight: 800;
+      color: var(--primary);
     }
 
     .price-figure {
-      margin: 1.25rem 0;
-      padding-bottom: 1.25rem;
-      border-bottom: 1px solid var(--surface-border);
+      margin: 1.15rem 0;
+      padding-bottom: 1.15rem;
+      border-bottom: 1px solid #e2e8f0;
     }
 
     .price-amount {
-      font-size: 2.5rem;
+      font-size: 2.45rem;
       font-weight: 900;
-      color: #ffffff;
+      color: var(--primary);
       line-height: 1;
     }
 
     .price-unit {
       font-size: 0.9rem;
-      color: var(--text-muted);
+      color: var(--muted);
       font-weight: 600;
     }
 
     .price-note {
       font-size: 0.82rem;
-      color: var(--accent-blue);
+      color: var(--accent);
       margin-top: 0.45rem;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .checklist {
@@ -514,183 +543,97 @@
 
     .checklist li {
       font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-bottom: 0.7rem;
+      color: var(--text);
+      margin-bottom: 0.65rem;
       display: flex;
       align-items: flex-start;
       gap: 8px;
     }
 
     .checklist li span.check {
-      color: #10b981;
+      color: var(--accent);
       font-weight: 800;
     }
 
     .policy-box {
-      background: rgba(7, 10, 18, 0.7);
-      border: 1px solid var(--surface-border);
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
       border-radius: 10px;
       padding: 0.9rem;
       font-size: 0.82rem;
-      color: var(--text-muted);
-      line-height: 1.45;
+      color: var(--muted);
+      line-height: 1.48;
     }
 
     .policy-box strong {
-      color: #f8fafc;
+      color: var(--primary);
     }
 
-    /* ORDER FORM */
-    .form-card {
-      background: rgba(15, 23, 42, 0.88);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      border-radius: 20px;
-      padding: 2.75rem 2.25rem;
-      max-width: 780px;
-      margin: 0 auto;
-      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
-      scroll-margin-top: 125px;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1.15rem;
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      margin-bottom: 1.15rem;
-    }
-
-    .form-group label {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: #e2e8f0;
-      margin-bottom: 0.4rem;
-    }
-
-    .req {
-      color: #f43f5e;
-    }
-
-    .form-input,
-    .form-select,
-    .form-textarea {
-      width: 100%;
-      background: #070a12;
-      border: 1px solid #334155;
-      border-radius: 10px;
-      padding: 0.75rem 1rem;
+    /* ESTIMATOR CALLOUT BANNER */
+    .estimator-cta-card {
+      background: linear-gradient(135deg, #1a365d 0%, #2b6cb0 100%);
       color: #ffffff;
-      font-size: 0.92rem;
-      transition: border-color 0.2s ease;
-    }
-
-    .form-input:focus,
-    .form-select:focus,
-    .form-textarea:focus {
-      outline: none;
-      border-color: var(--accent-blue);
-    }
-
-    .checkbox-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      margin-bottom: 1.5rem;
-      font-size: 0.83rem;
-      color: var(--text-muted);
-      line-height: 1.45;
-    }
-
-    .checkbox-row input[type="checkbox"] {
-      margin-top: 3px;
-      accent-color: #2563eb;
-      width: 16px;
-      height: 16px;
-      flex-shrink: 0;
-    }
-
-    footer {
-      border-top: 1px solid var(--surface-border);
-      background-color: #04060c;
-      padding: 3rem 1.5rem;
+      border-radius: 16px;
+      padding: 2.75rem 2rem;
       text-align: center;
-      color: var(--text-muted);
-      font-size: 0.88rem;
+      box-shadow: 0 10px 25px rgba(26, 54, 93, 0.18);
+    }
+
+    .estimator-cta-card h2 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      margin-bottom: 0.65rem;
+    }
+
+    .estimator-cta-card p {
+      color: #e2e8f0;
+      max-width: 660px;
+      margin: 0 auto 1.75rem;
+      font-size: 0.98rem;
+    }
+
+    /* FOOTER */
+    footer {
+      background-color: #0f172a;
+      color: #cbd5e1;
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      font-size: 0.86rem;
+    }
+
+    footer a {
+      color: #93c5fd;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
     }
 
     @media (max-width: 768px) {
       body {
-        padding-top: 130px !important;
+        padding-top: 124px;
       }
 
-      .utility-bar {
-        padding: 0.3rem 0.75rem;
-      }
-
-      .status-badge {
-        font-size: 0.68rem;
-      }
-
-      .utility-links .utility-link:nth-child(n+3) {
+      .utility-links .hide-mobile,
+      .btn-outline-dark {
         display: none;
       }
 
-      .utility-links {
-        gap: 0.6rem;
-        font-size: 0.72rem;
-      }
-
-      .navbar {
-        padding: 0.5rem 0.75rem;
-      }
-
-      .brand {
-        gap: 8px;
-      }
-
-      .brand img {
-        height: 36px !important;
-      }
-
-      .brand-title {
-        font-size: 0.9rem;
-        line-height: 1.1;
-      }
-
-      .brand-sub {
-        font-size: 0.58rem;
-      }
-
-      .btn-home,
       .btn-cta {
-        padding: 0.45rem 0.7rem;
-        font-size: 0.74rem;
+        padding: 0.5rem 0.85rem;
+        font-size: 0.78rem;
       }
 
       .hero {
-        padding: 2.5rem 1rem 2rem;
+        padding: 3rem 1rem 2.5rem;
       }
 
       .hero h1 {
-        font-size: 1.8rem;
-        line-height: 1.2;
+        font-size: 1.85rem;
       }
 
       .hero p {
-        font-size: 0.95rem;
-      }
-
-      .form-grid {
-        grid-template-columns: 1fr;
-        gap: 0;
-      }
-
-      .form-card {
-        padding: 1.75rem 1.25rem;
+        font-size: 0.98rem;
       }
     }
   </style>
@@ -699,33 +642,32 @@
 
   <!-- FIXED HEADER CONTAINER -->
   <div class="fixed-header-container">
-    
-    <!-- UTILITY BAR -->
     <div class="utility-bar">
       <div class="utility-container">
         <div class="status-badge">
           <span class="status-dot"></span> TTT Pages &bull; Web Division
         </div>
         <div class="utility-links">
-          <a href="index.html" class="utility-link" style="color: var(--accent-blue);">&larr; TTT Enterprises Home</a>
-          <a href="javascript:void(0)" onclick="window.location.href='tel:'+'16788272832';" class="utility-link">
-            <span>&#128222;</span> &#43;&#49;&#32;&#40;&#54;&#55;&#56;&#41;&#32;&#56;&#50;&#55;&#45;&#50;&#56;&#51;&#50;
+          <a href="tel:+16788272832" class="utility-link">
+            <span>&#128222;</span> +1 (678) 827-2832
           </a>
-          <a href="#pricing" class="utility-link">Pricing</a>
-          <a href="#order-form" class="utility-link">Start a Site</a>
+          <a href="https://support.ttthelpdesk.com" target="_blank" rel="noopener" class="utility-link highlight">Help Desk &rarr;</a>
+          <a href="https://ttttalk.com" target="_blank" rel="noopener" class="utility-link">TTT Talk &rarr;</a>
+          <a href="security.html" class="utility-link hide-mobile">PC &amp; ID Security &rarr;</a>
+          <a href="index.html" class="utility-link hide-mobile">Home &rarr;</a>
+          <a href="https://billing.ttt-enterprises-llc.com" target="_blank" rel="noopener" class="utility-link hide-mobile">Billing &rarr;</a>
         </div>
       </div>
     </div>
 
-    <!-- MAIN NAVBAR -->
     <nav class="navbar">
       <div class="nav-container">
         <a href="index.html" class="brand" title="Return to TTT Enterprises LLC Home">
-          <img 
-            src="TTTNewLogo.png" 
-            alt="TTT Enterprises LLC Logo" 
-            style="height: 52px; width: auto; object-fit: contain; filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.3));"
-          >
+          <img
+            src="TTTNewLogo.png"
+            alt="TTT Enterprises LLC Logo"
+            style="height: 48px; width: auto; object-fit: contain;"
+          />
           <div>
             <div class="brand-title">TTT PAGES</div>
             <div class="brand-sub">By TTT Enterprises LLC</div>
@@ -733,11 +675,11 @@
         </a>
 
         <div class="nav-actions">
-          <a href="index.html" class="btn-home">
+          <a href="index.html" class="btn-outline-dark">
             &larr; Home
           </a>
-          <a href="#order-form" class="btn-cta">
-            Request Your Page
+          <a href="estimate.html?pages=1#web-services" class="btn-cta">
+            Build Instant Estimate &rarr;
           </a>
         </div>
       </div>
@@ -746,36 +688,37 @@
 
   <!-- HERO SECTION -->
   <section class="hero">
-    <div class="hero-badge">Fast Custom Business Websites &bull; $150 Per Page</div>
-    <h1>A Sharp, Professional Website—Without the Monthly Bloat</h1>
-    <p><strong>TTT Pages</strong> builds fast, custom-coded static websites (1 to 3 pages maximum) that showcase your business, link directly to your secure client portals, and deliver inquiries straight to your email.</p>
-    <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
-      <a href="#order-form" class="btn-cta" style="padding: 0.9rem 2.2rem; font-size: 1rem;">
-        Order Your Site ($150/Page)
-      </a>
-      <a href="#live-sites" class="btn-secondary" style="padding: 0.9rem 1.85rem; font-size: 1rem;">
-        View Live Client Sites
-      </a>
-      <a href="index.html" class="btn-secondary" style="padding: 0.9rem 1.65rem; font-size: 1rem;">
-        &larr; Return to TTT Enterprises LLC
-      </a>
+    <div class="hero-inner">
+      <div class="hero-badge">Fast Custom Business Websites &bull; $150 Per Page</div>
+      <h1>A Sharp, Professional Website—Without the Monthly Bloat</h1>
+      <p><strong>TTT Pages</strong> builds fast, custom-coded static websites (1 to 3 pages maximum) that showcase your business, link directly to your secure client portals, and deliver inquiries straight to your email.</p>
+      <div class="hero-buttons">
+        <a href="estimate.html?pages=1#web-services" class="btn-white">
+          Price Your Site in the Estimator &rarr;
+        </a>
+        <a href="#live-sites" class="btn-hero-outline">
+          View Live Client Sites &rarr;
+        </a>
+      </div>
     </div>
   </section>
 
   <!-- WHY CUSTOM STATIC HTML -->
   <section class="container">
-    <h2 class="section-title">Why Ditch Heavy Website Builders?</h2>
-    <p class="section-subtitle">Most service businesses overpay for slow, plugin-heavy templates they don't need.</p>
+    <div class="section-heading">
+      <h2>Why Ditch Heavy Website Builders?</h2>
+      <p>Most service businesses overpay for slow, plugin-heavy templates they don't need.</p>
+    </div>
 
     <div class="compare-grid">
       <div class="compare-card">
         <span class="compare-tag">Typical Builders (Wix / WordPress)</span>
         <h3>Bloated &amp; Recurring</h3>
         <ul class="compare-list">
-          <li><span style="color:#f43f5e; font-weight:800;">&#10005;</span> Typically $30–$80/month in ongoing platform and plugin fees</li>
-          <li><span style="color:#f43f5e; font-weight:800;">&#10005;</span> Slower load times weighed down by heavy scripts and trackers</li>
-          <li><span style="color:#f43f5e; font-weight:800;">&#10005;</span> Constant plugin updates and database security vulnerabilities</li>
-          <li><span style="color:#f43f5e; font-weight:800;">&#10005;</span> Weeks of back-and-forth with agencies charging thousands</li>
+          <li><span style="color: var(--danger); font-weight: 800;">&#10005;</span> Typically $30–$80/month in ongoing platform and plugin fees</li>
+          <li><span style="color: var(--danger); font-weight: 800;">&#10005;</span> Slower load times weighed down by heavy scripts and trackers</li>
+          <li><span style="color: var(--danger); font-weight: 800;">&#10005;</span> Constant plugin updates and database security vulnerabilities</li>
+          <li><span style="color: var(--danger); font-weight: 800;">&#10005;</span> Weeks of back-and-forth with agencies charging thousands</li>
         </ul>
       </div>
 
@@ -783,10 +726,10 @@
         <span class="compare-tag">TTT Pages Custom Sites</span>
         <h3>Lean, Fast &amp; Affordable</h3>
         <ul class="compare-list">
-          <li><span style="color:#10b981; font-weight:800;">&#10003;</span> <strong>Predictable pricing:</strong> $150/page setup (up to 3 pages) and just $10/mo billed annually</li>
-          <li><span style="color:#10b981; font-weight:800;">&#10003;</span> <strong>Rapid page loads:</strong> Clean, lightweight HTML/CSS served over global edge infrastructure</li>
-          <li><span style="color:#10b981; font-weight:800;">&#10003;</span> <strong>Reduced attack surface:</strong> No bulky CMS database or outdated plugins to patch</li>
-          <li><span style="color:#10b981; font-weight:800;">&#10003;</span> <strong>Portal-ready:</strong> Direct handoff links to your existing client, tax, or service portals</li>
+          <li><span style="color: var(--success); font-weight: 800;">&#10003;</span> <strong>Predictable pricing:</strong> $150/page setup (up to 3 pages) and just $10/mo billed annually ($120/yr)</li>
+          <li><span style="color: var(--success); font-weight: 800;">&#10003;</span> <strong>Rapid page loads:</strong> Clean, lightweight HTML/CSS served over global edge infrastructure</li>
+          <li><span style="color: var(--success); font-weight: 800;">&#10003;</span> <strong>Reduced attack surface:</strong> No bulky CMS database or outdated plugins to patch</li>
+          <li><span style="color: var(--success); font-weight: 800;">&#10003;</span> <strong>Portal-ready:</strong> Direct handoff links to your existing client, tax, or service portals</li>
         </ul>
       </div>
     </div>
@@ -794,11 +737,12 @@
 
   <!-- LIVE CLIENT SITES -->
   <section class="container" id="live-sites">
-    <h2 class="section-title">Recent TTT Pages in Action</h2>
-    <p class="section-subtitle">Real businesses running fast, clean, custom-built sites created by TTT Enterprises LLC.</p>
+    <div class="section-heading">
+      <h2>Recent TTT Pages in Action</h2>
+      <p>Real businesses running fast, clean, custom-built sites created by TTT Enterprises LLC.</p>
+    </div>
 
     <div class="portfolio-grid">
-      <!-- Client 1 -->
       <div class="site-card">
         <div>
           <div class="site-banner">
@@ -817,7 +761,6 @@
         </div>
       </div>
 
-      <!-- Client 2 -->
       <div class="site-card">
         <div>
           <div class="site-banner">
@@ -836,7 +779,6 @@
         </div>
       </div>
 
-      <!-- Client 3 -->
       <div class="site-card">
         <div>
           <div class="site-banner">
@@ -859,8 +801,10 @@
 
   <!-- PRICING -->
   <section class="container" id="pricing">
-    <h2 class="section-title">Simple, Transparent Pricing</h2>
-    <p class="section-subtitle">Pay only for the pages you need—up to a maximum of 3 pages per website.</p>
+    <div class="section-heading">
+      <h2>Simple, Transparent Pricing</h2>
+      <p>Pay only for the pages you need—up to a maximum of 3 pages per website.</p>
+    </div>
 
     <div class="pricing-grid">
       <!-- Tier 1: Setup -->
@@ -876,7 +820,7 @@
           <ul class="checklist">
             <li><span class="check">&#10003;</span> 1 page ($150), 2 pages ($300), or 3 pages ($450 max)</li>
             <li><span class="check">&#10003;</span> Mobile-responsive custom HTML/CSS layout</li>
-            <li><span class="check">&#10003;</span> Secure client portal &amp; booking button links</li>
+            <li><span class="check">&#10003;</span> Secure client portal &amp; service button links</li>
             <li><span class="check">&#10003;</span> Direct-to-inbox contact form setup</li>
             <li><span class="check">&#10003;</span> HTTPS/SSL security &amp; DNS configuration</li>
           </ul>
@@ -908,19 +852,19 @@
         </div>
       </div>
 
-      <!-- Tier 3: Domains -->
+      <!-- Tier 3: Domains & GBP -->
       <div class="price-card">
         <div>
-          <span class="step-label">3. Domain Name</span>
-          <h3>New or Existing Domain</h3>
+          <span class="step-label">3. Domain &amp; Google Profile</span>
+          <h3>Domain &amp; Local Visibility</h3>
           <div class="price-figure">
-            <span class="price-amount">$16</span>
-            <span class="price-unit"> / year (starting at)</span>
-            <div class="price-note">For new domain registrations</div>
+            <span class="price-amount">$20</span>
+            <span class="price-unit"> / year (domain pass-through)</span>
+            <div class="price-note">Optional Google Business Profile setup: $100 flat</div>
           </div>
           <ul class="checklist">
-            <li><span class="check">&#10003;</span> New domains available starting at $16/year</li>
-            <li><span class="check">&#10003;</span> Full DNS &amp; SSL certificate configuration</li>
+            <li><span class="check">&#10003;</span> Optional annual domain renewal pass-through ($20/yr)</li>
+            <li><span class="check">&#10003;</span> Custom domain DNS routing ($75 flat if needed)</li>
             <li><span class="check">&#10003;</span> Connect a domain you already own</li>
           </ul>
         </div>
@@ -929,96 +873,33 @@
         </div>
       </div>
     </div>
-  </section>
 
-  <!-- MANDATORY WEB3FORMS ORDER SECTION -->
-  <section class="container">
-    <div class="form-card" id="order-form">
-      <h2 class="section-title">Request Your TTT Pages Website</h2>
-      <p class="section-subtitle" style="margin-bottom: 1.75rem;">All fields below are required so our team can verify your domain setup and send over next steps.</p>
-
-      <form action="https://api.web3forms.com/submit" method="POST">
-        <input type="hidden" name="access_key" value="819c9fc8-51eb-44d1-a35c-685f030a3020">
-        <input type="hidden" name="subject" value="New TTT Pages Website Order — TTT Enterprises LLC">
-        <input type="checkbox" name="botcheck" style="display: none;">
-
-        <div class="form-grid">
-          <div class="form-group">
-            <label for="name">Full Name <span class="req">*</span></label>
-            <input class="form-input" type="text" id="name" name="name" required placeholder="Jane Smith">
-          </div>
-
-          <div class="form-group">
-            <label for="phone">Phone Number <span class="req">*</span></label>
-            <input class="form-input" type="tel" id="phone" name="phone" required placeholder="(678) 555-0199">
-          </div>
-        </div>
-
-        <div class="form-grid">
-          <div class="form-group">
-            <label for="email">Email Address <span class="req">*</span></label>
-            <input class="form-input" type="email" id="email" name="email" required placeholder="jane@yourbusiness.com">
-          </div>
-
-          <div class="form-group">
-            <label for="business">Business Name <span class="req">*</span></label>
-            <input class="form-input" type="text" id="business" name="business" required placeholder="Smith Advisory LLC">
-          </div>
-        </div>
-
-        <div class="form-grid">
-          <div class="form-group">
-            <label for="page_count">Number of Pages Needed <span class="req">*</span></label>
-            <select class="form-select" id="page_count" name="page_count" required>
-              <option value="" disabled selected>Select 1 to 3 pages...</option>
-              <option value="1 Page ($150)">1 Page ($150 setup)</option>
-              <option value="2 Pages ($300)">2 Pages ($300 setup)</option>
-              <option value="3 Pages ($450 - Max)">3 Pages ($450 setup - Max)</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="domain_status">Domain Status <span class="req">*</span></label>
-            <select class="form-select" id="domain_status" name="domain_status" required>
-              <option value="" disabled selected>Choose domain option...</option>
-              <option value="Need a new domain (starting at $16/yr)">Need a new domain (starting at $16/yr)</option>
-              <option value="Own domain + have hosting/registrar admin access">Own domain (I have GoDaddy/Bluehost admin access)</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label for="portal_and_domain">Domain Name, Registrar (GoDaddy/Bluehost), &amp; Client Portal Links <span class="req">*</span></label>
-          <input class="form-input" type="text" id="portal_and_domain" name="portal_and_domain" required placeholder="e.g., mybusiness.com (GoDaddy), client portal link, or desired new domain">
-        </div>
-
-        <div class="form-group">
-          <label for="message">Business Overview &amp; Page Content Needed <span class="req">*</span></label>
-          <textarea class="form-textarea" id="message" name="message" rows="4" required placeholder="Tell us about your services, what you want on each page, and any portal links to include..."></textarea>
-        </div>
-
-        <div class="checkbox-row">
-          <input type="checkbox" id="terms_accepted" name="terms_accepted" value="Agreed" required>
-          <label for="terms_accepted">
-            I confirm all details above are accurate and understand pricing is $150/page (3-page max), new domains start at $16/yr (or I have admin access to my GoDaddy/Bluehost/registrar portal for an existing domain), and the $10/mo ($120/yr) hosting fee is billed annually with no refunds upon site transfer. <span class="req">*</span>
-          </label>
-        </div>
-
-        <button type="submit" class="btn-cta" style="width: 100%; padding: 0.9rem; font-size: 0.98rem; text-align: center;">
-          Submit TTT Pages Request
-        </button>
-      </form>
+    <!-- UNIFIED ESTIMATOR CALLOUT -->
+    <div class="estimator-cta-card">
+      <h2>Ready to Price &amp; Submit Your TTT Pages Request?</h2>
+      <p>Use our Instant Service Estimator to select 1–3 pages, annual hosting, domain renewal, or Google Business Profile setup—and submit your itemized request directly for verification.</p>
+      <div class="hero-buttons">
+        <a href="estimate.html?pages=1#web-services" class="btn-white">
+          Open Instant Service Estimator &rarr;
+        </a>
+        <a href="tel:+16788272832" class="btn-hero-outline">
+          &#128222; Call +1 (678) 827-2832
+        </a>
+      </div>
     </div>
   </section>
 
   <!-- FOOTER -->
   <footer>
-    <p style="margin-bottom: 0.75rem;">
-      <a href="index.html" class="btn-home" style="padding: 0.5rem 1.15rem; font-size: 0.82rem;">
-        &larr; Return to TTT Enterprises LLC Main Page
-      </a>
+    <p>&copy; 2026 TTT Enterprises LLC. All rights reserved. | Forest Park, GA 30297 | Microsoft Certified Partner</p>
+    <p style="margin-top: 8px;">
+      <a href="index.html">Home</a> &bull;
+      <a href="https://support.ttthelpdesk.com" target="_blank" rel="noopener">support.ttthelpdesk.com</a> &bull;
+      <a href="https://ttttalk.com" target="_blank" rel="noopener">ttttalk.com</a> &bull;
+      <a href="security.html">PC &amp; ID Security</a> &bull;
+      <a href="estimate.html">Service Estimator</a> &bull;
+      <a href="https://billing.ttt-enterprises-llc.com" target="_blank" rel="noopener">Billing</a>
     </p>
-    <p>&copy; 2026 TTT Enterprises LLC &bull; TTT Pages. All rights reserved. | Forest Park, GA 30297</p>
   </footer>
 
 </body>

@@ -15,7 +15,7 @@
 
   <!-- Search Engine & Social Meta Tags -->
   <title>Security &amp; Telecom Fraud News | TTT Enterprises LLC</title>
-  <meta name="description" content="Live updates on U.S. consumer scams, robocall warnings, Microsoft security advisories, and federal cybersecurity alerts from TTT Enterprises LLC." />
+  <meta name="description" content="Notification-free, spam-free live updates on U.S. consumer scams, robocall warnings, Microsoft security advisories, and federal cybersecurity alerts from TTT Enterprises LLC." />
   <meta name="keywords" content="Telecom Fraud News, Scam Alerts, FTC Scam Alerts, FCC Robocall News, CISA Cybersecurity Advisories, Microsoft Security Blog, TTT Enterprises LLC" />
   <meta name="author" content="TTT Enterprises LLC" />
   <meta name="robots" content="index, follow" />
@@ -23,7 +23,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://ttt-enterprises-llc.com/news.html" />
   <meta property="og:title" content="Security &amp; Telecom Fraud News | TTT Enterprises LLC" />
-  <meta property="og:description" content="Live threat intelligence, U.S. consumer scam warnings, and telecom fraud alerts aggregated automatically." />
+  <meta property="og:description" content="Notification-free live threat intelligence, U.S. consumer scam warnings, and telecom fraud alerts aggregated automatically." />
   <meta property="og:image" content="TTTNewLogo.png" />
 
   <!-- Favicon Icons -->
@@ -198,6 +198,8 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      border: none;
+      cursor: pointer;
     }
 
     .btn-cta:hover {
@@ -218,6 +220,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      cursor: pointer;
     }
 
     .btn-outline-dark:hover {
@@ -272,7 +275,58 @@
     .container {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 2.5rem 1.5rem 4rem;
+      padding: 2.25rem 1.5rem 4rem;
+    }
+
+    /* BOOKMARK BAR */
+    .bookmark-bar {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary-light);
+      border-radius: 14px;
+      padding: 1.1rem 1.35rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .bookmark-bar-text {
+      font-size: 0.91rem;
+      color: var(--muted);
+      max-width: 740px;
+    }
+
+    .bookmark-bar-text strong {
+      color: var(--primary);
+    }
+
+    .no-notify-pill {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 0.35rem;
+    }
+
+    .bookmark-tip {
+      display: none;
+      background: #e0f2fe;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+      border-radius: 10px;
+      padding: 0.7rem 1.1rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.88rem;
+      font-weight: 600;
     }
 
     .feed-controls-bar {
@@ -522,7 +576,7 @@
         font-size: 0.6rem;
       }
 
-      .btn-outline-dark {
+      .navbar .btn-outline-dark {
         display: none;
       }
 
@@ -603,14 +657,27 @@
   <!-- HERO BANNER -->
   <section class="hero">
     <div class="hero-inner">
-      <div class="hero-badge">Live Threat &amp; Scam Feed &bull; Updated Automatically</div>
+      <div class="hero-badge">Notification-Free &bull; No Signup Required &bull; Updated Live</div>
       <h1>Telecom Fraud, Scam &amp; Cybersecurity News</h1>
-      <p>Real-time updates on U.S. consumer scams, voice/SMS fraud, Microsoft security advisories, and federal cybersecurity warnings—aggregated from six trusted sources.</p>
+      <p>Real-time updates on U.S. consumer scams, voice/SMS fraud, Microsoft security advisories, and federal cybersecurity warnings—with zero pop-up notifications, emails, or signups.</p>
     </div>
   </section>
 
   <!-- MAIN CONTENT -->
   <div class="container">
+    <!-- BOOKMARK / FAVORITE BAR -->
+    <div class="bookmark-bar">
+      <div class="bookmark-bar-text">
+        <span class="no-notify-pill">&#128277; 100% Notification-Free &amp; Spam-Free</span><br />
+        <strong>Read on your own schedule:</strong> We never send push alerts, emails, or browser prompts. Simply bookmark or favorite this page to check the latest scam &amp; cyber updates whenever you like.
+      </div>
+      <button type="button" id="bookmark-btn" class="btn-cta">
+        &#9733; Bookmark / Favorite This Page
+      </button>
+    </div>
+    <div class="bookmark-tip" id="bookmark-tip" role="status" aria-live="polite"></div>
+
+    <!-- SOURCE FILTERS -->
     <div class="feed-controls-bar">
       <div class="filter-bar" id="filters">
         <button class="filter-btn active" data-source="ALL">All Sources</button>
@@ -755,6 +822,21 @@
       document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
       e.target.classList.add("active");
       renderArticles(e.target.dataset.source);
+    });
+
+    document.getElementById("bookmark-btn").addEventListener("click", () => {
+      const tip = document.getElementById("bookmark-tip");
+      const btn = document.getElementById("bookmark-btn");
+      const isMac = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent);
+      const shortcut = isMac ? "Cmd + D" : "Ctrl + D";
+
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(window.location.href).catch(() => {});
+      }
+
+      btn.innerHTML = "&#10003; Link Copied — Press " + shortcut;
+      tip.style.display = "block";
+      tip.textContent = `Link copied! Press ${shortcut} on your keyboard (or tap Share → Add to Bookmarks / Favorites on mobile) to save this page.`;
     });
 
     loadFeeds();

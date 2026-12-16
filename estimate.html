@@ -387,6 +387,14 @@
       margin-top: 3px;
     }
 
+    .field-req-note {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--muted);
+      display: block;
+      margin-top: 2px;
+    }
+
     input[type="number"],
     select {
       width: 96px;
@@ -399,8 +407,15 @@
     }
 
     select.wide-select {
-      width: 175px;
+      width: 245px;
       text-align: left;
+    }
+
+    @media (max-width: 560px) {
+      select.wide-select {
+        width: 195px;
+        font-size: 0.86rem;
+      }
     }
 
     input[type="checkbox"] {
@@ -564,6 +579,18 @@
       outline: none;
       border-color: var(--primary-light);
       box-shadow: 0 0 0 3px rgba(43, 108, 176, 0.12);
+    }
+
+    .referral-badge {
+      display: none;
+      margin-top: 5px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--success-text);
+      background: var(--success-bg);
+      border: 1px solid #86efac;
+      padding: 4px 9px;
+      border-radius: 6px;
     }
 
     .consent-row {
@@ -885,7 +912,8 @@
             <div class="field-info">
               <span class="field-title">Microsoft 365 Business Premium (Users)</span>
               <span class="field-desc">Desktop Office apps, Exchange email, Teams, Intune &amp; Defender security</span>
-              <span class="field-price-tag">Requires Monthly IT Support, PC Matic MSP &amp; Custom Domain DNS</span>
+              <span class="field-price-tag">$22.00 / user / mo (Annual Commit, Billed Monthly) or $26.40 / user / mo (Month-to-Month)</span>
+              <span class="field-req-note">Requires Monthly IT Support, PC Matic MSP &amp; Custom Domain DNS</span>
             </div>
             <input type="number" id="m365Users" min="0" value="0" aria-label="Microsoft 365 Business Premium Users" />
           </div>
@@ -893,11 +921,11 @@
           <div class="field-row">
             <div class="field-info">
               <span class="field-title">Microsoft 365 Billing Term</span>
-              <span class="field-desc">Annual commitment saves ~17% over month-to-month licensing</span>
+              <span class="field-desc">Both plans are billed monthly; annual commitment saves ~17%</span>
             </div>
             <select id="m365Term" class="wide-select" aria-label="Microsoft 365 Billing Term">
-              <option value="22.00">Annual Commit ($22.00/mo)</option>
-              <option value="26.40">Month-to-Month ($26.40/mo)</option>
+              <option value="22.00">$22.00/mo — Annual Commit (Billed Monthly)</option>
+              <option value="26.40">$26.40/mo — Month-to-Month</option>
             </select>
           </div>
 
@@ -1033,6 +1061,12 @@
                 <input type="text" id="companyName" name="Company_Name" required placeholder="Acme Consulting LLC" />
               </div>
 
+              <div class="form-group">
+                <label for="referredBy">Referred By (Current Client / Partner — Optional)</label>
+                <input type="text" id="referredBy" name="Referred_By" placeholder="Referrer's company or contact name" />
+                <div class="referral-badge" id="referralBadge"></div>
+              </div>
+
               <div class="form-row-2">
                 <div class="form-group">
                   <label for="phone">Phone Number <span class="req">*</span></label>
@@ -1115,6 +1149,8 @@
       hiddenEstimateBreakdown: document.getElementById("hiddenEstimateBreakdown"),
       formSubject: document.getElementById("formSubject"),
       companyName: document.getElementById("companyName"),
+      referredBy: document.getElementById("referredBy"),
+      referralBadge: document.getElementById("referralBadge"),
       quoteForm: document.getElementById("quoteForm"),
       submitBtn: document.getElementById("submitBtn"),
       formStatus: document.getElementById("formStatus"),
@@ -1124,6 +1160,7 @@
     };
 
     let latestPlainSummary = "";
+    let lockedReferrer = "";
 
     function fmt(num) {
       return "$" + num.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -1261,7 +1298,7 @@
         });
       }
       if (m365Users > 0) {
-        const termTag = m365Rate === 22.00 ? "Annual Term" : "Monthly Term";
+        const termTag = m365Rate === 22.00 ? "Annual Commit, Billed Monthly" : "Month-to-Month";
         monthlyItems.push({
           label: `M365 Business Premium — ${termTag} (${m365Users} × ${fmt(m365Rate)})`,
           amount: m365Users * m365Rate
@@ -1301,6 +1338,11 @@
       els.annualTotal.textContent = fmt(annualSum) + " / yr";
 
       const lines = ["TTT ENTERPRISES LLC — SERVICE ESTIMATE", "========================================"];
+      const activeRef = els.referredBy.value.trim();
+      if (activeRef) {
+        lines.push("REFERRED BY: " + activeRef);
+      }
+
       lines.push("\nONE-TIME STARTUP & SETUP: " + fmt(startupSum));
       if (startupItems.length === 0) lines.push("  • None");
       startupItems.forEach(i => lines.push(`  • ${i.label}: ${fmt(i.amount)}`));
@@ -1334,12 +1376,31 @@
       });
     });
 
-    // Handle direct incoming links like estimate.html?pages=1#web-services
+    // Apply referral parameter if present (?ref=Client%20Name)
+    function applyReferralParam(refValue) {
+      if (!refValue || !els.referredBy) return;
+      lockedReferrer = refValue.trim();
+      if (!lockedReferrer) return;
+      els.referredBy.value = lockedReferrer;
+      els.referredBy.readOnly = true;
+      els.referredBy.style.backgroundColor = "#f0fdf4";
+      els.referredBy.style.borderColor = "#86efac";
+      if (els.referralBadge) {
+        els.referralBadge.textContent = "✓ Referral tracked for: " + lockedReferrer;
+        els.referralBadge.style.display = "block";
+      }
+    }
+
+    // Handle direct incoming links like estimate.html?pages=1#web-services or ?ref=Client%20Name
     const urlParams = new URLSearchParams(window.location.search);
     const presetPages = urlParams.get("pages");
     if (presetPages && ["1", "2", "3"].includes(presetPages)) {
       els.webPages.value = presetPages;
       els.webHosting.checked = true;
+    }
+    const referrerParam = urlParams.get("ref");
+    if (referrerParam) {
+      applyReferralParam(referrerParam);
     }
     if (window.location.hash) {
       const hashId = window.location.hash.replace("#", "");
@@ -1350,7 +1411,8 @@
       els.ucExt, els.ucRecExt, els.localDid, els.tollFreeDid,
       els.cnamIn, els.cnamOut, els.dirListing,
       els.itUsers, els.pcmaticDevices, els.m365Users, els.m365Term,
-      els.dnsDomains, els.webPages, els.webHosting, els.domainRenewals, els.gbpSetup
+      els.dnsDomains, els.webPages, els.webHosting, els.domainRenewals, els.gbpSetup,
+      els.referredBy
     ].forEach(el => {
       el.addEventListener("input", calculate);
       el.addEventListener("change", calculate);
@@ -1361,8 +1423,9 @@
       calculate();
 
       const company = els.companyName.value.trim();
+      const refTag = els.referredBy.value.trim();
       els.formSubject.value = company
-        ? `TTT Enterprises Estimate Request — ${company}`
+        ? `TTT Enterprises Estimate Request — ${company}${refTag ? ` (Ref: ${refTag})` : ""}`
         : "New TTT Enterprises Service Estimate Request";
 
       els.submitBtn.disabled = true;
@@ -1382,6 +1445,9 @@
           els.formStatus.className = "status-msg success";
           els.formStatus.textContent = "Thank you! Your estimate has been received. All submissions are verified by TTT Enterprises LLC prior to any further contact.";
           els.quoteForm.reset();
+          if (lockedReferrer) {
+            applyReferralParam(lockedReferrer);
+          }
           calculate();
         } else {
           throw new Error(result.message || "Submission error");

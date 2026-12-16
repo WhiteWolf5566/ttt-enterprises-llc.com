@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- Favicon Icons -->
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-<link rel="manifest" href="/site.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="manifest" href="/site.webmanifest" />
 
   <!-- Google tag (gtag.js) - Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-CJG1QW8JLT"></script>
@@ -982,6 +982,55 @@
       font-weight: 700;
     }
 
+    /* LIVE SECURITY NEWS CALLOUT SECTION */
+    .news-callout-section {
+      background-color: var(--bg);
+      padding: 3.25rem 0;
+    }
+
+    .news-callout-banner {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--accent);
+      border-radius: 14px;
+      padding: 2rem 2.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.75rem;
+      flex-wrap: wrap;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+
+    .news-callout-content {
+      max-width: 720px;
+    }
+
+    .news-callout-pill {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #0f766e;
+      background: #ccfbf1;
+      padding: 0.25rem 0.75rem;
+      border-radius: 99px;
+      margin-bottom: 0.6rem;
+    }
+
+    .news-callout-banner h3 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 0.45rem;
+    }
+
+    .news-callout-banner p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
     /* FOOTER */
     footer {
       background-color: #0f172a;
@@ -1078,6 +1127,7 @@
           <a href="https://support.ttthelpdesk.com" target="_blank" rel="noopener" class="utility-link highlight">Help Desk &rarr;</a>
           <a href="https://ttttalk.com" target="_blank" rel="noopener" class="utility-link">TTT Talk &rarr;</a>
           <a href="index.html" class="utility-link hide-mobile">Home &rarr;</a>
+          <a href="news.html" class="utility-link hide-mobile">Security News &rarr;</a>
           <a href="ttt-pages.html" class="utility-link hide-mobile">TTT Pages &rarr;</a>
           <a href="https://billing.ttt-enterprises-llc.com" target="_blank" rel="noopener" class="utility-link hide-mobile">Billing &rarr;</a>
         </div>
@@ -1538,6 +1588,24 @@
     </div>
   </section>
 
+  <!-- LIVE SECURITY & FRAUD NEWS CALLOUT -->
+  <section class="news-callout-section">
+    <div class="container">
+      <div class="news-callout-banner">
+        <div class="news-callout-content">
+          <span class="news-callout-pill">Live Threat &amp; Scam Feed &bull; Updated Automatically</span>
+          <h3>Track Current Scams, Robocall Warnings &amp; Cyber Advisories</h3>
+          <p>See what threats are active right now. Our live Security &amp; Telecom Fraud News hub pulls real-time updates from the FTC, FCC, CISA, Microsoft Security, Commsrisk, and The Record.</p>
+        </div>
+        <div>
+          <a href="news.html" class="btn-cta">
+            View Live Security Feed &rarr;
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- FOOTER -->
   <footer>
     <p>&copy; 2026 TTT Enterprises LLC. All rights reserved. | Forest Park, GA 30297 | Microsoft Certified Partner</p>
@@ -1545,6 +1613,7 @@
       <a href="index.html">Home</a> &bull;
       <a href="https://support.ttthelpdesk.com" target="_blank" rel="noopener">support.ttthelpdesk.com</a> &bull;
       <a href="https://ttttalk.com" target="_blank" rel="noopener">ttttalk.com</a> &bull;
+      <a href="news.html">Security News</a> &bull;
       <a href="ttt-pages.html">TTT Pages</a> &bull;
       <a href="estimate.html">Service Estimator</a> &bull;
       <a href="https://billing.ttt-enterprises-llc.com" target="_blank" rel="noopener">Billing</a>

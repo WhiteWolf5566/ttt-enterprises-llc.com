@@ -26,15 +26,13 @@
   <meta property="og:description" content="Your complete remote IT department, business voice, and endpoint security for predictable flat rates." />
   <meta property="og:image" content="TTTNewLogo.png" />
 
-  <meta property="og:image" content="TTTNewLogo.png" />
-
   <!-- Favicon Icons -->
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
   <link rel="manifest" href="/site.webmanifest" />
 
-   <!-- Google Fonts -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -460,10 +458,10 @@
       margin-top: auto;
     }
 
-    /* COMPACT TTT PAGES BANNER */
+    /* COMPACT CALLOUT BANNERS (TTT PAGES & NEWS) */
     .ttt-pages-banner-wrapper {
       max-width: 1200px;
-      margin: 0 auto 3.5rem;
+      margin: 0 auto 2rem;
       padding: 0 1.5rem;
     }
 
@@ -481,6 +479,11 @@
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
     }
 
+    .ttt-pages-banner.news-accent {
+      border-left-color: var(--accent);
+      margin-bottom: 1.5rem;
+    }
+
     .ttt-pages-banner-content {
       max-width: 720px;
     }
@@ -496,6 +499,11 @@
       padding: 0.25rem 0.75rem;
       border-radius: 99px;
       margin-bottom: 0.6rem;
+    }
+
+    .ttt-pages-pill.teal {
+      color: #0f766e;
+      background: #ccfbf1;
     }
 
     .ttt-pages-banner h3 {
@@ -764,6 +772,7 @@
           <a href="https://support.ttthelpdesk.com" target="_blank" rel="noopener" class="utility-link highlight">Help Desk &rarr;</a>
           <a href="https://ttttalk.com" target="_blank" rel="noopener" class="utility-link">TTT Talk &rarr;</a>
           <a href="security.html" class="utility-link hide-mobile">PC &amp; ID Security &rarr;</a>
+          <a href="news.html" class="utility-link hide-mobile">Security News &rarr;</a>
           <a href="ttt-pages.html" class="utility-link hide-mobile">TTT Pages &rarr;</a>
           <a href="https://billing.ttt-enterprises-llc.com" target="_blank" rel="noopener" class="utility-link hide-mobile">Billing &rarr;</a>
         </div>
@@ -958,6 +967,22 @@
     </div>
   </section>
 
+  <!-- COMPACT SECURITY & FRAUD NEWS CALLOUT BANNER -->
+  <section class="ttt-pages-banner-wrapper" style="margin-bottom: 3.5rem;">
+    <div class="ttt-pages-banner news-accent">
+      <div class="ttt-pages-banner-content">
+        <span class="ttt-pages-pill teal">Live Threat &amp; Scam Feed &bull; Updated Automatically</span>
+        <h3>Telecom Fraud, Scam &amp; Cybersecurity News</h3>
+        <p>Stay ahead of phone/SMS scams, phishing waves, and critical software vulnerabilities. Our live security feed aggregates real-time advisories from the FTC, FCC, CISA, Microsoft Security, Commsrisk, and The Record—all in one place.</p>
+      </div>
+      <div>
+        <a href="news.html" class="btn-cta">
+          View Live Security Feed &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- VERIFIED CONTACT & ESTIMATE CALLOUT (NO CALENDAR BOOKING) -->
   <section class="contact-section">
     <div class="contact-card">
@@ -1009,6 +1034,7 @@
       <a href="https://support.ttthelpdesk.com" target="_blank" rel="noopener">support.ttthelpdesk.com</a> &bull;
       <a href="https://ttttalk.com" target="_blank" rel="noopener">ttttalk.com</a> &bull;
       <a href="security.html">PC &amp; ID Security</a> &bull;
+      <a href="news.html">Security News</a> &bull;
       <a href="ttt-pages.html">TTT Pages</a> &bull;
       <a href="estimate.html">Service Estimator</a> &bull;
       <a href="https://billing.ttt-enterprises-llc.com" target="_blank" rel="noopener">Billing</a>

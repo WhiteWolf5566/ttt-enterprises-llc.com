@@ -213,13 +213,16 @@
   <div class="container">
     <header>
       <h1>Telecom Fraud, Scam &amp; Cybersecurity News</h1>
-      <p class="subtitle">Live updates on voice/SMS scams, telecom security, and cyber threats—automatically pulled from trusted sources.</p>
+      <p class="subtitle">Live updates on U.S. consumer scams, voice/SMS fraud, Microsoft security, and federal advisories.</p>
     </header>
 
     <div class="filter-bar" id="filters">
       <button class="filter-btn active" data-source="ALL">All Sources</button>
-      <button class="filter-btn" data-source="Commsrisk">Commsrisk (Fraud &amp; Voice)</button>
-      <button class="filter-btn" data-source="The Record">The Record (Cyber &amp; Scams)</button>
+      <button class="filter-btn" data-source="FTC Scam Alerts">FTC Scam Alerts</button>
+      <button class="filter-btn" data-source="Microsoft Security">Microsoft Security</button>
+      <button class="filter-btn" data-source="Commsrisk">Commsrisk (Voice Fraud)</button>
+      <button class="filter-btn" data-source="FCC Blog">FCC Blog</button>
+      <button class="filter-btn" data-source="The Record">The Record</button>
       <button class="filter-btn" data-source="CISA">CISA Alerts</button>
     </div>
 
@@ -233,17 +236,32 @@
 
   <script>
     const FEEDS = [
+      { name: "FTC Scam Alerts", url: "https://consumer.ftc.gov/blog/gd-rss.xml" },
+      { name: "Microsoft Security", url: "https://www.microsoft.com/en-us/security/blog/feed/" },
       { name: "Commsrisk", url: "https://commsrisk.com/category/risk-fraud-security/feed/" },
+      { name: "FCC Blog", url: "https://www.fcc.gov/blog/feed" },
       { name: "The Record", url: "https://therecord.media/feed/" },
       { name: "CISA", url: "https://www.cisa.gov/cybersecurity-advisories/all.xml" }
     ];
 
     let allArticles = [];
 
-    function stripHtml(html) {
+    function extractCleanSummary(html) {
       const tmp = document.createElement("div");
       tmp.innerHTML = html || "";
-      return (tmp.textContent || tmp.innerText || "").trim();
+
+      // Skip author/date header clutter on FCC Blog posts
+      const fccBody = tmp.querySelector(".blogs__body");
+      if (fccBody) {
+        const paragraphs = Array.from(fccBody.querySelectorAll("p"))
+          .map(p => p.textContent.replace(/\s+/g, " ").trim())
+          .filter(text => text.length > 20);
+        if (paragraphs.length > 0) {
+          return paragraphs.join(" ");
+        }
+      }
+
+      return (tmp.textContent || tmp.innerText || "").replace(/\s+/g, " ").trim();
     }
 
     function renderArticles(filterSource = "ALL") {
@@ -276,16 +294,20 @@
           const data = await res.json();
           if (data.status !== "ok" || !Array.isArray(data.items)) return [];
           return data.items.map(entry => {
-            const cleanDesc = stripHtml(entry.description);
+            const cleanDesc = extractCleanSummary(entry.description);
+            const titleDiv = document.createElement("div");
+            titleDiv.innerHTML = entry.title || "";
+            const cleanTitle = (titleDiv.textContent || "").trim();
+
             return {
               source: feed.name,
-              title: stripHtml(entry.title),
+              title: cleanTitle,
               link: entry.link,
               pubDate: new Date(entry.pubDate),
               dateStr: new Date(entry.pubDate).toLocaleDateString("en-US", {
                 month: "short", day: "numeric", year: "numeric"
               }),
-              summary: cleanDesc.length > 175 ? cleanDesc.slice(0, 175) + "..." : cleanDesc
+              summary: cleanDesc.length > 180 ? cleanDesc.slice(0, 180) + "..." : cleanDesc
             };
           });
         });

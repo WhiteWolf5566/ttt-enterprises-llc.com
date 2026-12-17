@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <!-- Favicon Icons -->
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-<link rel="manifest" href="/site.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="manifest" href="/site.webmanifest" />
 
   <!-- Google tag (gtag.js) - Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-CJG1QW8JLT"></script>
@@ -1426,6 +1426,12 @@
 
     els.quoteForm.addEventListener("submit", async (e) => {
       e.preventDefault();
+
+      // Explicitly enforce required fields & email format before sending
+      if (!els.quoteForm.reportValidity()) {
+        return;
+      }
+
       calculate();
 
       const company = els.companyName.value.trim();
@@ -1449,12 +1455,9 @@
 
         if (result.success) {
           els.formStatus.className = "status-msg success";
-          els.formStatus.textContent = "Thank you! Your estimate has been received. All submissions are verified by TTT Enterprises LLC prior to any further contact.";
-          els.quoteForm.reset();
-          if (lockedReferrer) {
-            applyReferralParam(lockedReferrer);
-          }
-          calculate();
+          els.formStatus.textContent = "Thank you! Your estimate has been received. Redirecting...";
+          window.location.href = "https://ttt-enterprises-llc.com/thank-you";
+          return;
         } else {
           throw new Error(result.message || "Submission error");
         }

@@ -19,6 +19,9 @@
     gtag('config', 'G-CJG1QW8JLT');
   </script>
 
+  <!-- Cloudflare Turnstile -->
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
   <title>TTT Enterprises LLC — Instant Service Estimator</title>
   <meta name="description" content="Build a custom flat-rate estimate across TTT Talk Business Voice, Managed IT & PC Matic Security, and TTT Pages Web Services." />
   <meta name="author" content="TTT Enterprises LLC" />
@@ -614,6 +617,12 @@
       margin-top: 2px;
     }
 
+    .turnstile-wrap {
+      margin: 10px 0 14px;
+      display: flex;
+      justify-content: center;
+    }
+
     .btn-group {
       display: flex;
       flex-direction: column;
@@ -1041,7 +1050,7 @@
           <div class="lead-form-section">
             <h3>Submit Estimate for Review</h3>
             <div class="verification-banner">
-              <strong>Verification Notice:</strong> All estimate submissions and business details are verified by <strong>TTT Enterprises LLC</strong> prior to any further contact or service provisioning.
+              <strong>Verification Notice:</strong> Client estimate requests only—no vendor or M&amp;A solicitations. All submissions and business details are verified by <strong>TTT Enterprises LLC</strong> prior to contact or service provisioning.
             </div>
 
             <form id="quoteForm" action="https://api.web3forms.com/submit" method="POST">
@@ -1049,7 +1058,6 @@
               <input type="hidden" name="subject" id="formSubject" value="New TTT Enterprises Service Estimate Request" />
               <input type="hidden" name="from_name" value="TTT Enterprises Service Estimator" />
               <input type="hidden" name="Estimate_Breakdown" id="hiddenEstimateBreakdown" value="" />
-              <input type="checkbox" name="botcheck" style="display: none;" tabindex="-1" autocomplete="off" />
 
               <div class="form-row-2">
                 <div class="form-group">
@@ -1093,6 +1101,11 @@
                 <input type="checkbox" id="verifyAck" name="Verification_Acknowledged" value="Yes" required />
                 <span>I understand that all submissions will be reviewed and verified by TTT Enterprises LLC prior to any further contact.</span>
               </label>
+
+              <!-- Cloudflare Turnstile Widget -->
+              <div class="turnstile-wrap">
+                <div class="cf-turnstile" data-sitekey="0x4AAAAAAAG2EAHeHobckmIRl"></div>
+              </div>
 
               <div class="btn-group">
                 <button type="submit" class="btn-primary" id="submitBtn">Submit Estimate to TTT Enterprises</button>
@@ -1167,6 +1180,7 @@
 
     let latestPlainSummary = "";
     let lockedReferrer = "";
+    let currentTotals = { startup: 0, monthly: 0, annual: 0 };
 
     function fmt(num) {
       return "$" + num.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -1335,6 +1349,8 @@
       const monthlySum = monthlyItems.reduce((acc, i) => acc + i.amount, 0);
       const annualSum = annualItems.reduce((acc, i) => acc + i.amount, 0);
 
+      currentTotals = { startup: startupSum, monthly: monthlySum, annual: annualSum };
+
       renderList(els.startupList, startupItems, "No one-time items selected");
       renderList(els.monthlyList, monthlyItems, "No monthly items selected");
       renderList(els.annualList, annualItems, "No annual items selected");
@@ -1434,6 +1450,22 @@
 
       calculate();
 
+      // Block $0.00 empty-quote submissions (stops broker/solicitation spam)
+      if (currentTotals.startup === 0 && currentTotals.monthly === 0 && currentTotals.annual === 0) {
+        els.formStatus.className = "status-msg error";
+        els.formStatus.textContent = "Please select at least one service to request an estimate. Client inquiries only — no vendor or solicitation submissions.";
+        return;
+      }
+
+      // Require Cloudflare Turnstile verification token
+      const formData = new FormData(els.quoteForm);
+      const turnstileToken = formData.get("cf-turnstile-response");
+      if (!turnstileToken) {
+        els.formStatus.className = "status-msg error";
+        els.formStatus.textContent = "Please complete the human verification check before submitting.";
+        return;
+      }
+
       const company = els.companyName.value.trim();
       const refTag = els.referredBy.value.trim();
       els.formSubject.value = company
@@ -1446,7 +1478,6 @@
       els.formStatus.textContent = "";
 
       try {
-        const formData = new FormData(els.quoteForm);
         const response = await fetch("https://api.web3forms.com/submit", {
           method: "POST",
           body: formData
@@ -1464,6 +1495,9 @@
       } catch (err) {
         els.formStatus.className = "status-msg error";
         els.formStatus.textContent = "There was an issue sending your estimate. Please try again or copy your quote summary and email us directly.";
+        if (window.turnstile) {
+          window.turnstile.reset();
+        }
       } finally {
         els.submitBtn.disabled = false;
         els.submitBtn.textContent = "Submit Estimate to TTT Enterprises";
@@ -1491,6 +1525,9 @@
       els.webHosting.checked = false;
       els.gbpSetup.checked = false;
       els.formStatus.className = "status-msg";
+      if (window.turnstile) {
+        window.turnstile.reset();
+      }
       calculate();
     });
 

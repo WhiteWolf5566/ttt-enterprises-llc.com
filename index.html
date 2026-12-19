@@ -936,5 +936,41 @@
     </p>
   </footer>
 
+  <!-- COOKIE CONSENT BANNER -->
+  <div id="cookie-banner" style="display:none;position:fixed;bottom:16px;left:16px;right:16px;max-width:720px;margin:0 auto;background:#0f172a;color:#f8fafc;padding:14px 18px;border-radius:10px;border:1px solid #334155;box-shadow:0 10px 25px rgba(0,0,0,.25);z-index:2000;font-size:.9rem;">
+    <div style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;">
+      <p style="margin:0;flex:1 1 320px;">We use cookies and ad-measurement tags to understand site traffic and improve B2B services.</p>
+      <div style="display:flex;gap:8px;">
+        <button id="cookie-decline" type="button" style="padding:8px 14px;border-radius:6px;border:1px solid #64748b;background:transparent;color:#e2e8f0;font-weight:600;cursor:pointer;">Decline</button>
+        <button id="cookie-accept" type="button" style="padding:8px 14px;border-radius:6px;border:0;background:#38bdf8;color:#0f172a;font-weight:700;cursor:pointer;">Accept</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var key = 'ttt_uet_consent';
+      var saved = localStorage.getItem(key);
+      var banner = document.getElementById('cookie-banner');
+
+      if (saved === 'granted' || saved === 'denied') {
+        if (typeof window.setUetAdConsent === 'function') window.setUetAdConsent(saved);
+      } else if (banner) {
+        banner.style.display = 'block';
+      }
+
+      document.getElementById('cookie-accept').addEventListener('click', function () {
+        localStorage.setItem(key, 'granted');
+        if (typeof window.setUetAdConsent === 'function') window.setUetAdConsent('granted');
+        banner.style.display = 'none';
+      });
+
+      document.getElementById('cookie-decline').addEventListener('click', function () {
+        localStorage.setItem(key, 'denied');
+        if (typeof window.setUetAdConsent === 'function') window.setUetAdConsent('denied');
+        banner.style.display = 'none';
+      });
+    })();
+  </script>
+
 </body>
 </html>

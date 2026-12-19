@@ -19,6 +19,40 @@
     gtag('config', 'G-CJG1QW8JLT');
   </script>
 
+  <!-- Microsoft UET Base Tag & Consent Mode -->
+  <script>
+    (function(w, d, t, u, o) {
+      w[u] = w[u] || [], o.ts = (new Date).getTime();
+      var n = d.createElement(t);
+      n.src = "https://bat.bing.net/bat.js?ti=" + o.ti + ("uetq" != u ? "&q=" + u : ""),
+      n.async = 1, n.onload = n.onreadystatechange = function() {
+        var s = this.readyState;
+        s && "loaded" !== s && "complete" !== s ||
+        (o.q = w[u], w[u] = new UET(o), w[u].push("pageLoad"),
+        n.onload = n.onreadystatechange = null);
+      };
+      var i = d.getElementsByTagName(t)[0];
+      i.parentNode.insertBefore(n, i);
+    })(window, document, "script", "uetq", {
+      ti: "295031964",
+      enableAutoSpaTracking: true
+    });
+  </script>
+  <script>
+    window.uetq = window.uetq || [];
+    window.uetq.push('consent', 'default', {
+      'ad_storage': 'denied'
+    });
+
+    window.setUetAdConsent = function(state) {
+      if (state !== 'granted' && state !== 'denied') return;
+      window.uetq = window.uetq || [];
+      window.uetq.push('consent', 'update', {
+        'ad_storage': state
+      });
+    };
+  </script>
+
   <!-- Cloudflare Turnstile -->
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 
@@ -55,7 +89,7 @@
       scroll-behavior: smooth;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -806,13 +840,13 @@
 
     <nav class="jump-menu" aria-label="Estimator Sections">
       <a href="#voice-services" class="jump-pill">
-        1. TTT Talk Business Voice &darr;
+1. TTT Talk Business Voice &darr;
       </a>
       <a href="#it-security" class="jump-pill">
-        2. Managed IT, Security &amp; M365 &darr;
+2. Managed IT, Security &amp; M365 &darr;
       </a>
       <a href="#web-services" class="jump-pill featured-pill" id="jumpWebBtn">
-        3. TTT Pages Website &amp; Google Profile &darr;
+3. TTT Pages Website &amp; Google Profile &darr;
       </a>
     </nav>
   </div>
@@ -1139,6 +1173,42 @@
     </p>
   </footer>
 
+  <!-- COOKIE CONSENT BANNER -->
+  <div id="cookie-banner" style="display:none;position:fixed;bottom:16px;left:16px;right:16px;max-width:720px;margin:0 auto;background:#0f172a;color:#f8fafc;padding:14px 18px;border-radius:10px;border:1px solid #334155;box-shadow:0 10px 25px rgba(0,0,0,.25);z-index:2000;font-size:.9rem;">
+    <div style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;">
+      <p style="margin:0;flex:1 1 320px;">We use cookies and ad-measurement tags to understand site traffic and improve B2B services.</p>
+      <div style="display:flex;gap:8px;">
+        <button id="cookie-decline" type="button" style="padding:8px 14px;border-radius:6px;border:1px solid #64748b;background:transparent;color:#e2e8f0;font-weight:600;cursor:pointer;">Decline</button>
+        <button id="cookie-accept" type="button" style="padding:8px 14px;border-radius:6px;border:0;background:#38bdf8;color:#0f172a;font-weight:700;cursor:pointer;">Accept</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var key = 'ttt_uet_consent';
+      var saved = localStorage.getItem(key);
+      var banner = document.getElementById('cookie-banner');
+
+      if (saved === 'granted' || saved === 'denied') {
+        if (typeof window.setUetAdConsent === 'function') window.setUetAdConsent(saved);
+      } else if (banner) {
+        banner.style.display = 'block';
+      }
+
+      document.getElementById('cookie-accept').addEventListener('click', function () {
+        localStorage.setItem(key, 'granted');
+        if (typeof window.setUetAdConsent === 'function') window.setUetAdConsent('granted');
+        banner.style.display = 'none';
+      });
+
+      document.getElementById('cookie-decline').addEventListener('click', function () {
+        localStorage.setItem(key, 'denied');
+        if (typeof window.setUetAdConsent === 'function') window.setUetAdConsent('denied');
+        banner.style.display = 'none';
+      });
+    })();
+  </script>
+
   <script>
     const els = {
       ucExt: document.getElementById("ucExt"),
@@ -1381,7 +1451,6 @@
       els.hiddenEstimateBreakdown.value = latestPlainSummary;
     }
 
-    // Highlight target card when jumped to from top menu or incoming page link
     function highlightSection(id) {
       document.querySelectorAll(".card.highlight-target").forEach(c => c.classList.remove("highlight-target"));
       const target = document.getElementById(id);
@@ -1398,7 +1467,6 @@
       });
     });
 
-    // Apply referral parameter if present (?ref=Client%20Name)
     function applyReferralParam(refValue) {
       if (!refValue || !els.referredBy) return;
       lockedReferrer = refValue.trim();
@@ -1413,7 +1481,6 @@
       }
     }
 
-    // Handle direct incoming links like estimate.html?pages=1#web-services or ?ref=Client%20Name
     const urlParams = new URLSearchParams(window.location.search);
     const presetPages = urlParams.get("pages");
     if (presetPages && ["1", "2", "3"].includes(presetPages)) {
@@ -1443,21 +1510,18 @@
     els.quoteForm.addEventListener("submit", async (e) => {
       e.preventDefault();
 
-      // Explicitly enforce required fields & email format before sending
       if (!els.quoteForm.reportValidity()) {
         return;
       }
 
       calculate();
 
-      // Block $0.00 empty-quote submissions (stops broker/solicitation spam)
       if (currentTotals.startup === 0 && currentTotals.monthly === 0 && currentTotals.annual === 0) {
         els.formStatus.className = "status-msg error";
         els.formStatus.textContent = "Please select at least one service to request an estimate. Client inquiries only — no vendor or solicitation submissions.";
         return;
       }
 
-      // Require Cloudflare Turnstile verification token
       const formData = new FormData(els.quoteForm);
       const turnstileToken = formData.get("cf-turnstile-response");
       if (!turnstileToken) {
@@ -1485,6 +1549,11 @@
         const result = await response.json();
 
         if (result.success) {
+          window.uetq = window.uetq || [];
+          window.uetq.push('event', 'SubmitLeadForm', {
+            'event_category': 'lead',
+            'event_label': 'estimate_form'
+          });
           els.formStatus.className = "status-msg success";
           els.formStatus.textContent = "Thank you! Your estimate has been received. Redirecting...";
           window.location.href = "https://ttt-enterprises-llc.com/thank-you";

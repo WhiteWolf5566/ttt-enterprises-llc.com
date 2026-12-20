@@ -836,17 +836,20 @@
   <!-- HERO WITH SECTION JUMP MENU -->
   <div class="page-hero">
     <h1>Instant Service Estimator</h1>
-    <p>Build a custom estimate across Business Voice, Managed IT &amp; Security, and TTT Pages Web Services. Jump directly to the section you need below:</p>
+    <p>Build a custom estimate across Business Voice, PC Matic Endpoint Protection, Managed IT &amp; Security, and TTT Pages Web Services. Jump directly to the section you need below:</p>
 
     <nav class="jump-menu" aria-label="Estimator Sections">
       <a href="#voice-services" class="jump-pill">
 1. TTT Talk Business Voice &darr;
       </a>
+      <a href="#pcmatic-standalone" class="jump-pill">
+2. PC Matic Only &darr;
+      </a>
       <a href="#it-security" class="jump-pill">
-2. Managed IT, Security &amp; M365 &darr;
+3. Managed IT, Security &amp; M365 &darr;
       </a>
       <a href="#web-services" class="jump-pill featured-pill" id="jumpWebBtn">
-3. TTT Pages Website &amp; Google Profile &darr;
+4. TTT Pages Website &amp; Google Profile &darr;
       </a>
     </nav>
   </div>
@@ -865,7 +868,7 @@
           <div class="field-row">
             <div class="field-info">
               <span class="field-title">TTT Talk UC Extensions</span>
-              <span class="field-desc">Voice, Chat, SMS, Desktop &amp; Mobile Apps + Unlimited US/Canada Usage</span>
+              <span class="field-desc">Voice, Chat, Desktop &amp; Mobile Apps + Unlimited US/Canada Usage</span>
               <span class="field-price-tag">$12.50 / ext / mo</span>
             </div>
             <input type="number" id="ucExt" min="0" value="0" aria-label="TTT Talk UC Extensions" />
@@ -943,17 +946,38 @@
           </div>
         </section>
 
-        <!-- 2. MANAGED IT, SECURITY & MICROSOFT 365 -->
+        <!-- 2. PC MATIC ENDPOINT PROTECTION ONLY (NO SUPPORT OR M365) -->
+        <section class="card" id="pcmatic-standalone">
+          <div class="card-header">
+            <h2>2. PC Matic Endpoint Protection Only</h2>
+            <span class="portal-badge">No Support / No M365</span>
+          </div>
+
+          <div class="field-row">
+            <div class="field-info">
+              <span class="field-title">PC Matic Standalone Devices</span>
+              <span class="field-desc">Application whitelisting &amp; EDR for workstations/laptops with no monthly IT support or Microsoft 365 bundle</span>
+              <span class="field-price-tag">$8.00 / device / mo</span>
+            </div>
+            <input type="number" id="pcmaticStandaloneDevices" min="0" value="0" aria-label="PC Matic Standalone Devices" />
+          </div>
+
+          <div class="info-note">
+            <strong>Standalone Only:</strong> Use this section if you only want PC Matic protection without monthly per-user IT support or Microsoft 365. Ad-hoc support requests are billed at $110.00/hr.
+          </div>
+        </section>
+
+        <!-- 3. MANAGED IT, SECURITY & MICROSOFT 365 -->
         <section class="card" id="it-security">
           <div class="card-header">
-            <h2>2. Managed IT, Security &amp; Microsoft 365</h2>
+            <h2>3. Managed IT, Security &amp; Microsoft 365</h2>
             <span class="portal-badge">support.ttthelpdesk.com</span>
           </div>
 
           <div class="field-row">
             <div class="field-info">
               <span class="field-title">Monthly IT Support &amp; Help Desk (Users)</span>
-              <span class="field-desc">Unlimited remote help desk ticketing + $55.00/user one-time onboarding</span>
+              <span class="field-desc">Unlimited remote help desk ticketing + $55.00/user one-time onboarding. Requires at least 1 PC Matic device per user.</span>
               <span class="field-price-tag">$35.00 / user / mo + $55.00 / user startup</span>
             </div>
             <input type="number" id="itUsers" min="0" value="0" aria-label="Monthly IT Support Users" />
@@ -961,11 +985,20 @@
 
           <div class="field-row">
             <div class="field-info">
-              <span class="field-title">PC Matic MSP Endpoint Protection (Devices)</span>
-              <span class="field-desc">Workstations &amp; laptops protected with application whitelisting &amp; EDR</span>
-              <span class="field-price-tag" id="pcmaticRateLabel">$8.00 / device / mo (Standalone) — drops to $5.00/mo with IT Support</span>
+              <span class="field-title">PC Matic MSP Endpoint Protection (Base User Devices)</span>
+              <span class="field-desc">Automatically covers at least 1 device per Monthly IT Support user (desktop or laptop)</span>
+              <span class="field-price-tag" id="pcmaticRateLabel">$5.00 / device / mo (Managed Bundle rate)</span>
             </div>
-            <input type="number" id="pcmaticDevices" min="0" value="0" aria-label="PC Matic Devices" />
+            <input type="number" id="pcmaticDevices" min="0" value="0" aria-label="PC Matic Base User Devices" />
+          </div>
+
+          <div class="field-row">
+            <div class="field-info">
+              <span class="field-title">PC Matic Extra Devices (Servers, Remote PCs &amp; Secondary Machines)</span>
+              <span class="field-desc">Covers servers or office host PCs (Drake Tax, ProSeries, IP-locked banking portals), remote home PCs/laptops, and second work machines—every device needs its own PC Matic license at $5.00/mo.</span>
+              <span class="field-price-tag">$5.00 / extra device / mo</span>
+            </div>
+            <input type="number" id="pcmaticExtraDevices" min="0" value="0" aria-label="PC Matic Extra Devices" />
           </div>
 
           <div class="field-row">
@@ -973,7 +1006,7 @@
               <span class="field-title">Microsoft 365 Business Premium (Users)</span>
               <span class="field-desc">Desktop Office apps, Exchange email, Teams, Intune &amp; Defender security</span>
               <span class="field-price-tag">$22.00 / user / mo (Annual Commit, Billed Monthly) or $26.40 / user / mo (Month-to-Month)</span>
-              <span class="field-req-note">Requires Monthly IT Support, PC Matic MSP &amp; Custom Domain DNS</span>
+              <span class="field-req-note">Requires Monthly IT Support, PC Matic per Device &amp; Custom Domain DNS</span>
             </div>
             <input type="number" id="m365Users" min="0" value="0" aria-label="Microsoft 365 Business Premium Users" />
           </div>
@@ -1001,10 +1034,10 @@
           <div class="notice" id="complianceNotice"></div>
         </section>
 
-        <!-- 3. WEB, DOMAINS & GOOGLE BUSINESS PROFILE -->
+        <!-- 4. WEB, DOMAINS & GOOGLE BUSINESS PROFILE -->
         <section class="card" id="web-services">
           <div class="card-header">
-            <h2>3. TTT Pages Website, Hosting &amp; Google Business Profile</h2>
+            <h2>4. TTT Pages Website, Hosting &amp; Google Business Profile</h2>
             <span class="portal-badge">TTT Pages</span>
           </div>
 
@@ -1164,7 +1197,7 @@
           </div>
 
           <p class="disclaimer">
-            Estimates exclude applicable federal, state, or local telecom/sales taxes. Any UC or UC + Recording extension requires at least 1 business location and 1 DID (2+ locations require at least 2 DIDs). E911 ($2.50/mo + $8.00 setup) is billed per business location for registered office addresses, not per extra direct DID; remote/mobile softphone users should dial 911 from their native cell phone when away from a registered office. All Microsoft 365 deployments require a custom business domain (no .onmicrosoft.com-only accounts). Standalone PC Matic clients without a monthly per-user support plan are billed $110.00/hr for ad-hoc support requests. Post-launch website text/photo edits are billed at $110.00/hr as requested.
+            Estimates exclude applicable federal, state, or local telecom/sales taxes. Any UC or UC + Recording extension requires at least 1 business location and 1 DID (2+ locations require at least 2 DIDs). E911 ($2.50/mo + $8.00 setup) is billed per business location for registered office addresses, not per extra direct DID; remote/mobile softphone users should dial 911 from their native cell phone when away from a registered office. Standalone PC Matic is $8.00/device/mo with no support or M365. Managed IT Support requires at least 1 PC Matic device per user ($5.00/device/mo), plus extra devices ($5.00/device/mo) for servers, remote home PCs/laptops, or secondary work machines. All Microsoft 365 deployments require a custom business domain (no .onmicrosoft.com-only accounts). Ad-hoc support is billed at $110.00/hr. Post-launch website text/photo edits are billed at $110.00/hr as requested.
           </p>
         </div>
       </aside>
@@ -1231,8 +1264,10 @@
       cnamIn: document.getElementById("cnamIn"),
       cnamOut: document.getElementById("cnamOut"),
       dirListing: document.getElementById("dirListing"),
+      pcmaticStandaloneDevices: document.getElementById("pcmaticStandaloneDevices"),
       itUsers: document.getElementById("itUsers"),
       pcmaticDevices: document.getElementById("pcmaticDevices"),
+      pcmaticExtraDevices: document.getElementById("pcmaticExtraDevices"),
       pcmaticRateLabel: document.getElementById("pcmaticRateLabel"),
       m365Users: document.getElementById("m365Users"),
       m365Term: document.getElementById("m365Term"),
@@ -1330,8 +1365,10 @@
         els.voiceNotice.classList.remove("visible");
       }
 
+      const pcmaticStandaloneDevices = intVal(els.pcmaticStandaloneDevices);
       let itUsers = intVal(els.itUsers);
       let pcmaticDevices = intVal(els.pcmaticDevices);
+      const pcmaticExtraDevices = intVal(els.pcmaticExtraDevices);
       const m365Users = intVal(els.m365Users);
       const m365Rate = parseFloat(els.m365Term.value);
       let dnsDomains = intVal(els.dnsDomains);
@@ -1344,18 +1381,13 @@
       const domainRenewals = intVal(els.domainRenewals);
       const gbpSetup = els.gbpSetup.checked;
 
-      // Compliance & Custom Domain enforcement for Microsoft 365
+      // Compliance & Custom Domain enforcement for Managed IT Support + Microsoft 365
       const notes = [];
       if (m365Users > 0) {
         if (itUsers < m365Users) {
           itUsers = m365Users;
           els.itUsers.value = itUsers;
           notes.push(`Monthly IT Support (${m365Users} user${m365Users > 1 ? "s" : ""})`);
-        }
-        if (pcmaticDevices < m365Users) {
-          pcmaticDevices = m365Users;
-          els.pcmaticDevices.value = pcmaticDevices;
-          notes.push(`PC Matic MSP (${m365Users} device${m365Users > 1 ? "s" : ""})`);
         }
         if (dnsDomains < 1) {
           dnsDomains = 1;
@@ -1364,19 +1396,24 @@
         }
       }
 
+      if (itUsers > 0 && pcmaticDevices < itUsers) {
+        pcmaticDevices = itUsers;
+        els.pcmaticDevices.value = pcmaticDevices;
+        notes.push(`PC Matic Base User Devices (${itUsers} device${itUsers > 1 ? "s" : ""} — min. 1 per IT support user)`);
+      }
+
       if (notes.length > 0) {
-        els.complianceNotice.textContent = "Microsoft 365 Requirements Applied: " + notes.join(", ") + ".";
+        els.complianceNotice.textContent = "Managed IT / M365 Requirements Applied: " + notes.join(", ") + ".";
         els.complianceNotice.classList.add("visible");
       } else {
         els.complianceNotice.classList.remove("visible");
       }
 
-      // PC Matic two-tier rate ($5/device with Monthly IT Support, $8/device standalone)
       const hasItSupport = itUsers > 0;
-      const pcmaticRate = hasItSupport ? 5.00 : 8.00;
+      const pcmaticManagedRate = 5.00;
       els.pcmaticRateLabel.textContent = hasItSupport
         ? "$5.00 / device / mo (Managed Bundle rate active)"
-        : "$8.00 / device / mo (Standalone rate — drops to $5.00/mo with IT Support)";
+        : "$5.00 / device / mo (Applies when Monthly IT Support is selected)";
 
       const startupItems = [];
       const monthlyItems = [];
@@ -1422,16 +1459,29 @@
         monthlyItems.push({ label: "411 Directory Listing (1 per estimate)", amount: 2.00 });
       }
 
-      // 2. Managed IT & Security calculations
+      // 2. Standalone PC Matic calculations
+      if (pcmaticStandaloneDevices > 0) {
+        monthlyItems.push({
+          label: `PC Matic Standalone (${pcmaticStandaloneDevices} devices × $8.00)`,
+          amount: pcmaticStandaloneDevices * 8.00
+        });
+      }
+
+      // 3. Managed IT & Security calculations
       if (itUsers > 0) {
         startupItems.push({ label: `User & Device Onboarding (${itUsers} × $55.00)`, amount: itUsers * 55.00 });
         monthlyItems.push({ label: `Monthly IT Support (${itUsers} users × $35.00)`, amount: itUsers * 35.00 });
       }
       if (pcmaticDevices > 0) {
-        const tierName = hasItSupport ? "Bundled" : "Standalone";
         monthlyItems.push({
-          label: `PC Matic MSP ${tierName} (${pcmaticDevices} devices × ${fmt(pcmaticRate)})`,
-          amount: pcmaticDevices * pcmaticRate
+          label: `PC Matic MSP Base User Devices (${pcmaticDevices} × ${fmt(pcmaticManagedRate)})`,
+          amount: pcmaticDevices * pcmaticManagedRate
+        });
+      }
+      if (pcmaticExtraDevices > 0) {
+        monthlyItems.push({
+          label: `PC Matic Extra Devices (${pcmaticExtraDevices} × ${fmt(pcmaticManagedRate)})`,
+          amount: pcmaticExtraDevices * pcmaticManagedRate
         });
       }
       if (m365Users > 0) {
@@ -1445,7 +1495,7 @@
         startupItems.push({ label: `Custom Domain & DNS Configuration (${dnsDomains} × $75.00)`, amount: dnsDomains * 75.00 });
       }
 
-      // 3. Web, Domains & GBP calculations
+      // 4. Web, Domains & GBP calculations
       if (webPages > 0) {
         startupItems.push({ label: `TTT Pages Static Website (${webPages} pg × $150.00)`, amount: webPages * 150.00 });
       }
@@ -1546,7 +1596,9 @@
     [
       els.ucExt, els.ucRecExt, els.voiceLocations, els.localDid, els.tollFreeDid,
       els.cnamIn, els.cnamOut, els.dirListing,
-      els.itUsers, els.pcmaticDevices, els.m365Users, els.m365Term,
+      els.pcmaticStandaloneDevices,
+      els.itUsers, els.pcmaticDevices, els.pcmaticExtraDevices,
+      els.m365Users, els.m365Term,
       els.dnsDomains, els.webPages, els.webHosting, els.domainRenewals, els.gbpSetup,
       els.referredBy
     ].forEach(el => {
@@ -1631,8 +1683,12 @@
     });
 
     els.resetBtn.addEventListener("click", () => {
-      [els.ucExt, els.ucRecExt, els.voiceLocations, els.localDid, els.tollFreeDid, els.itUsers, els.pcmaticDevices, els.m365Users, els.dnsDomains, els.domainRenewals]
-        .forEach(el => { el.value = 0; });
+      [
+        els.ucExt, els.ucRecExt, els.voiceLocations, els.localDid, els.tollFreeDid,
+        els.pcmaticStandaloneDevices,
+        els.itUsers, els.pcmaticDevices, els.pcmaticExtraDevices,
+        els.m365Users, els.dnsDomains, els.domainRenewals
+      ].forEach(el => { el.value = 0; });
       els.webPages.value = "0";
       els.m365Term.value = "22.00";
       els.cnamIn.checked = false;

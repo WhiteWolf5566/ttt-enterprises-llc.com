@@ -882,8 +882,17 @@
 
           <div class="field-row">
             <div class="field-info">
+              <span class="field-title">Business Locations (E911 Dispatch Sites)</span>
+              <span class="field-desc">Min. 1 location when voice is selected; sets minimum DID count and E911 registration count</span>
+              <span class="field-price-tag">$2.50 / location / mo + $8.00 one-time E911 registration</span>
+            </div>
+            <input type="number" id="voiceLocations" min="0" value="0" aria-label="Business Locations for E911" />
+          </div>
+
+          <div class="field-row">
+            <div class="field-info">
               <span class="field-title">Local US Phone Numbers (DIDs)</span>
-              <span class="field-desc">Standard local area code phone numbers (requires E911 per DID)</span>
+              <span class="field-desc">Direct or main local numbers (outbound E911 is billed per location, not per extra DID)</span>
               <span class="field-price-tag">$2.00 / mo + $3.00 one-time activation</span>
             </div>
             <input type="number" id="localDid" min="0" value="0" aria-label="Local US DIDs" />
@@ -892,17 +901,19 @@
           <div class="field-row">
             <div class="field-info">
               <span class="field-title">Toll-Free Phone Numbers (DIDs)</span>
-              <span class="field-desc">800/888/877/866 toll-free numbers (requires E911 per DID)</span>
+              <span class="field-desc">800/888/877/866 toll-free numbers (counts toward minimum DIDs per location)</span>
               <span class="field-price-tag">$9.00 / mo + $3.00 one-time activation</span>
             </div>
             <input type="number" id="tollFreeDid" min="0" value="0" aria-label="Toll-Free DIDs" />
           </div>
 
+          <div class="notice" id="voiceNotice"></div>
+
           <div class="info-note">
-            <strong>Required E911 Compliance:</strong> Every phone number (DID) requires E911 Emergency Service at <strong>$2.50/DID/mo</strong> plus an <strong>$8.00/DID</strong> one-time registration fee so emergency dispatchers automatically receive your verified street address.
+            <strong>Call Domain &amp; E911 Rule:</strong> Selecting 1 or more UC or UC + Recording extensions requires at least <strong>1 Business Location</strong> and <strong>1 DID</strong> (2+ locations require at least 2 DIDs). Extra direct DIDs routed through the main DID do not add extra E911 fees. Optional Caller ID/411 add-ons are flat per estimate.
           </div>
 
-          <div class="sub-group-title">Optional Caller ID &amp; Directory Add-Ons</div>
+          <div class="sub-group-title">Optional Caller ID &amp; Directory Add-Ons (1 Per Estimate)</div>
 
           <div class="field-row">
             <div class="field-info">
@@ -1153,7 +1164,7 @@
           </div>
 
           <p class="disclaimer">
-            Estimates exclude applicable federal, state, or local telecom/sales taxes. Every voice DID requires E911 Emergency Service ($2.50/mo + $8.00 setup). All Microsoft 365 deployments require a custom business domain (no .onmicrosoft.com-only accounts). Standalone PC Matic clients without a monthly per-user support plan are billed $110.00/hr for ad-hoc support requests. Post-launch website text/photo edits are billed at $110.00/hr as requested.
+            Estimates exclude applicable federal, state, or local telecom/sales taxes. Any UC or UC + Recording extension requires at least 1 business location and 1 DID (2+ locations require at least 2 DIDs). E911 ($2.50/mo + $8.00 setup) is billed per business location for registered office addresses, not per extra direct DID; remote/mobile softphone users should dial 911 from their native cell phone when away from a registered office. All Microsoft 365 deployments require a custom business domain (no .onmicrosoft.com-only accounts). Standalone PC Matic clients without a monthly per-user support plan are billed $110.00/hr for ad-hoc support requests. Post-launch website text/photo edits are billed at $110.00/hr as requested.
           </p>
         </div>
       </aside>
@@ -1213,8 +1224,10 @@
     const els = {
       ucExt: document.getElementById("ucExt"),
       ucRecExt: document.getElementById("ucRecExt"),
+      voiceLocations: document.getElementById("voiceLocations"),
       localDid: document.getElementById("localDid"),
       tollFreeDid: document.getElementById("tollFreeDid"),
+      voiceNotice: document.getElementById("voiceNotice"),
       cnamIn: document.getElementById("cnamIn"),
       cnamOut: document.getElementById("cnamOut"),
       dirListing: document.getElementById("dirListing"),
@@ -1285,11 +1298,37 @@
     function calculate(event) {
       const ucExt = intVal(els.ucExt);
       const ucRecExt = intVal(els.ucRecExt);
-      const localDid = intVal(els.localDid);
+      let voiceLocations = intVal(els.voiceLocations);
+      let localDid = intVal(els.localDid);
       const tollFreeDid = intVal(els.tollFreeDid);
       const cnamIn = els.cnamIn.checked;
       const cnamOut = els.cnamOut.checked;
       const dirListing = els.dirListing.checked;
+
+      // Enforce Business Locations & DID minimums for TTT Talk
+      const totalExtensions = ucExt + ucRecExt;
+      const voiceNotes = [];
+
+      if (totalExtensions > 0 && voiceLocations < 1) {
+        voiceLocations = 1;
+        els.voiceLocations.value = 1;
+        voiceNotes.push("min. 1 business location");
+      }
+
+      if (voiceLocations > 0 && (localDid + tollFreeDid) < voiceLocations) {
+        const needed = voiceLocations - tollFreeDid;
+        localDid = Math.max(localDid, needed);
+        els.localDid.value = localDid;
+        voiceNotes.push(`min. ${voiceLocations} DID${voiceLocations > 1 ? "s" : ""}`);
+      }
+
+      if (voiceNotes.length > 0) {
+        els.voiceNotice.textContent =
+          "TTT Talk Requirements Applied: " + voiceNotes.join(" and ") + " (E911 covers each business location).";
+        els.voiceNotice.classList.add("visible");
+      } else {
+        els.voiceNotice.classList.remove("visible");
+      }
 
       let itUsers = intVal(els.itUsers);
       let pcmaticDevices = intVal(els.pcmaticDevices);
@@ -1353,8 +1392,16 @@
       const totalDids = localDid + tollFreeDid;
       if (totalDids > 0) {
         startupItems.push({ label: `DID Number Activation (${totalDids} × $3.00)`, amount: totalDids * 3.00 });
-        startupItems.push({ label: `Required E911 Registration (${totalDids} DID × $8.00)`, amount: totalDids * 8.00 });
-        monthlyItems.push({ label: `Required E911 Service (${totalDids} DID × $2.50)`, amount: totalDids * 2.50 });
+      }
+      if (voiceLocations > 0) {
+        startupItems.push({
+          label: `E911 Registration (${voiceLocations} location${voiceLocations > 1 ? "s" : ""} × $8.00)`,
+          amount: voiceLocations * 8.00
+        });
+        monthlyItems.push({
+          label: `E911 Service (${voiceLocations} location${voiceLocations > 1 ? "s" : ""} × $2.50)`,
+          amount: voiceLocations * 2.50
+        });
       }
       if (localDid > 0) {
         monthlyItems.push({ label: `Local US DIDs (${localDid} × $2.00)`, amount: localDid * 2.00 });
@@ -1363,16 +1410,16 @@
         monthlyItems.push({ label: `Toll-Free DIDs (${tollFreeDid} × $9.00)`, amount: tollFreeDid * 9.00 });
       }
       if (cnamIn) {
-        startupItems.push({ label: "CNAM Inbound Caller ID Setup", amount: 1.00 });
-        monthlyItems.push({ label: "CNAM Inbound Caller ID", amount: 1.50 });
+        startupItems.push({ label: "CNAM Inbound Caller ID Setup (1 per estimate)", amount: 1.00 });
+        monthlyItems.push({ label: "CNAM Inbound Caller ID (1 per estimate)", amount: 1.50 });
       }
       if (cnamOut) {
-        startupItems.push({ label: "CNAM Outbound Caller ID Setup", amount: 8.00 });
-        monthlyItems.push({ label: "CNAM Outbound Caller ID", amount: 2.00 });
+        startupItems.push({ label: "CNAM Outbound Caller ID Setup (1 per estimate)", amount: 8.00 });
+        monthlyItems.push({ label: "CNAM Outbound Caller ID (1 per estimate)", amount: 2.00 });
       }
       if (dirListing) {
-        startupItems.push({ label: "411 Directory Listing Setup", amount: 8.00 });
-        monthlyItems.push({ label: "411 Directory Listing", amount: 2.00 });
+        startupItems.push({ label: "411 Directory Listing Setup (1 per estimate)", amount: 8.00 });
+        monthlyItems.push({ label: "411 Directory Listing (1 per estimate)", amount: 2.00 });
       }
 
       // 2. Managed IT & Security calculations
@@ -1497,7 +1544,7 @@
     }
 
     [
-      els.ucExt, els.ucRecExt, els.localDid, els.tollFreeDid,
+      els.ucExt, els.ucRecExt, els.voiceLocations, els.localDid, els.tollFreeDid,
       els.cnamIn, els.cnamOut, els.dirListing,
       els.itUsers, els.pcmaticDevices, els.m365Users, els.m365Term,
       els.dnsDomains, els.webPages, els.webHosting, els.domainRenewals, els.gbpSetup,
@@ -1584,7 +1631,7 @@
     });
 
     els.resetBtn.addEventListener("click", () => {
-      [els.ucExt, els.ucRecExt, els.localDid, els.tollFreeDid, els.itUsers, els.pcmaticDevices, els.m365Users, els.dnsDomains, els.domainRenewals]
+      [els.ucExt, els.ucRecExt, els.voiceLocations, els.localDid, els.tollFreeDid, els.itUsers, els.pcmaticDevices, els.m365Users, els.dnsDomains, els.domainRenewals]
         .forEach(el => { el.value = 0; });
       els.webPages.value = "0";
       els.m365Term.value = "22.00";

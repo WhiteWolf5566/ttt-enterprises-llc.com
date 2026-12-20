@@ -950,20 +950,20 @@
         <section class="card" id="pcmatic-standalone">
           <div class="card-header">
             <h2>2. PC Matic Endpoint Protection Only</h2>
-            <span class="portal-badge">No Support / No M365</span>
+            <span class="portal-badge">Annual / No Support</span>
           </div>
 
           <div class="field-row">
             <div class="field-info">
               <span class="field-title">PC Matic Standalone Devices</span>
               <span class="field-desc">Application whitelisting &amp; EDR for workstations/laptops with no monthly IT support or Microsoft 365 bundle</span>
-              <span class="field-price-tag">$8.00 / device / mo</span>
+              <span class="field-price-tag">$8.00 / device / mo (billed annually — $96.00 / device / yr)</span>
             </div>
             <input type="number" id="pcmaticStandaloneDevices" min="0" value="0" aria-label="PC Matic Standalone Devices" />
           </div>
 
           <div class="info-note">
-            <strong>Standalone Only:</strong> Use this section if you only want PC Matic protection without monthly per-user IT support or Microsoft 365. Ad-hoc support requests are billed at $110.00/hr.
+            <strong>Standalone Only (Billed Annually):</strong> Use this section if you only want PC Matic protection without monthly per-user IT support or Microsoft 365. Ad-hoc support requests are billed at $110.00/hr.
           </div>
         </section>
 
@@ -1197,7 +1197,7 @@
           </div>
 
           <p class="disclaimer">
-            Estimates exclude applicable federal, state, or local telecom/sales taxes. Any UC or UC + Recording extension requires at least 1 business location and 1 DID (2+ locations require at least 2 DIDs). E911 ($2.50/mo + $8.00 setup) is billed per business location for registered office addresses, not per extra direct DID; remote/mobile softphone users should dial 911 from their native cell phone when away from a registered office. Standalone PC Matic is $8.00/device/mo with no support or M365. Managed IT Support requires at least 1 PC Matic device per user ($5.00/device/mo), plus extra devices ($5.00/device/mo) for servers, remote home PCs/laptops, or secondary work machines. All Microsoft 365 deployments require a custom business domain (no .onmicrosoft.com-only accounts). Ad-hoc support is billed at $110.00/hr. Post-launch website text/photo edits are billed at $110.00/hr as requested.
+            Estimates exclude applicable federal, state, or local telecom/sales taxes. Any UC or UC + Recording extension requires at least 1 business location and 1 DID (2+ locations require at least 2 DIDs). E911 ($2.50/mo + $8.00 setup) is billed per business location for registered office addresses, not per extra direct DID; remote/mobile softphone users should dial 911 from their native cell phone when away from a registered office. Standalone PC Matic is $8.00/device/mo billed annually ($96.00/device/yr) with no support or M365. Managed IT Support requires at least 1 PC Matic device per user ($5.00/device/mo), plus extra devices ($5.00/device/mo) for servers, remote home PCs/laptops, or secondary work machines. All Microsoft 365 deployments require a custom business domain (no .onmicrosoft.com-only accounts). Ad-hoc support is billed at $110.00/hr. Post-launch website text/photo edits are billed at $110.00/hr as requested.
           </p>
         </div>
       </aside>
@@ -1459,11 +1459,11 @@
         monthlyItems.push({ label: "411 Directory Listing (1 per estimate)", amount: 2.00 });
       }
 
-      // 2. Standalone PC Matic calculations
+      // 2. Standalone PC Matic calculations ($8/device/mo billed annually = $96/device/yr)
       if (pcmaticStandaloneDevices > 0) {
-        monthlyItems.push({
-          label: `PC Matic Standalone (${pcmaticStandaloneDevices} devices × $8.00)`,
-          amount: pcmaticStandaloneDevices * 8.00
+        annualItems.push({
+          label: `PC Matic Standalone — $8.00/mo billed annually (${pcmaticStandaloneDevices} × $96.00, Non-refundable)`,
+          amount: pcmaticStandaloneDevices * 8.00 * 12
         });
       }
 

@@ -4,771 +4,307 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <!-- Google tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CJG1QW8JLT"></script>
+  <!-- Google Consent Mode v2 (Default Denied Before Tag Load) -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'denied',
+      'wait_for_update': 500
+    });
+  </script>
+
+  <!-- Google tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CJG1QW8JLT"></script>
+  <script>
     gtag('js', new Date());
     gtag('config', 'G-CJG1QW8JLT');
   </script>
 
-  <!-- Search Engine & Social Meta Tags -->
+  <!-- Microsoft UET Base Tag & Consent Mode -->
+  <script>
+    (function(w, d, t, u, o) {
+      w[u] = w[u] || [], o.ts = (new Date).getTime();
+      var n = d.createElement(t);
+      n.src = "https://bat.bing.net/bat.js?ti=" + o.ti + ("uetq" != u ? "&q=" + u : ""),
+      n.async = 1, n.onload = n.onreadystatechange = function() {
+        var s = this.readyState;
+        s && "loaded" !== s && "complete" !== s ||
+        (o.q = w[u], w[u] = new UET(o), w[u].push("pageLoad"),
+        n.onload = n.onreadystatechange = null);
+      };
+      var i = d.getElementsByTagName(t)[0];
+      i.parentNode.insertBefore(n, i);
+    })(window, document, "script", "uetq", {
+      ti: "295031964",
+      enableAutoSpaTracking: true
+    });
+  </script>
+  <script>
+    window.uetq = window.uetq || [];
+    window.uetq.push('consent', 'default', { 'ad_storage': 'denied' });
+    window.setUetAdConsent = function(state) {
+      if (state !== 'granted' && state !== 'denied') return;
+      window.uetq = window.uetq || [];
+      window.uetq.push('consent', 'update', { 'ad_storage': state });
+    };
+    window.applyAllConsent = function(state) {
+      if (state !== 'granted' && state !== 'denied') return;
+      window.setUetAdConsent(state);
+      if (typeof gtag === 'function') {
+        gtag('consent', 'update', {
+          'ad_storage': state,
+          'ad_user_data': state,
+          'ad_personalization': state,
+          'analytics_storage': state
+        });
+      }
+    };
+  </script>
+
   <title>Security &amp; Telecom Fraud News | TTT Enterprises LLC</title>
-  <meta name="description" content="Notification-free, spam-free live updates on U.S. consumer scams, robocall warnings, Microsoft security advisories, and federal cybersecurity alerts from TTT Enterprises LLC." />
-  <meta name="keywords" content="Telecom Fraud News, Scam Alerts, FTC Scam Alerts, FCC Robocall News, CISA Cybersecurity Advisories, Microsoft Security Blog, FBI Cyber Crime, TTT Enterprises LLC" />
+  <meta name="description" content="Notification-free B2B updates on telecom fraud, robocall advisories, Microsoft security updates, and CISA alerts from TTT Enterprises LLC." />
   <meta name="author" content="TTT Enterprises LLC" />
   <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://ttt-enterprises-llc.com/news.html" />
 
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://ttt-enterprises-llc.com/news.html" />
   <meta property="og:title" content="Security &amp; Telecom Fraud News | TTT Enterprises LLC" />
-  <meta property="og:description" content="Notification-free live threat intelligence, U.S. consumer scam warnings, and telecom fraud alerts aggregated automatically." />
-  <meta property="og:image" content="TTTNewLogo.png" />
+  <meta property="og:description" content="Notification-free live threat intelligence and telecom fraud alerts aggregated automatically." />
+  <meta property="og:image" content="https://ttt-enterprises-llc.com/TTTNewLogo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
 
-  <!-- Favicon Icons -->
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
   <link rel="manifest" href="/site.webmanifest" />
 
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
   <style>
     :root {
-      --primary: #1a365d;
-      --primary-light: #2b6cb0;
-      --accent: #0d9488;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --border: #cbd5e1;
-      --text: #0f172a;
-      --muted: #475569;
-      --badge-bg: #e0f2fe;
-      --badge-text: #0369a1;
+      --primary: #1a365d; --primary-light: #2b6cb0; --accent: #0d9488;
+      --bg: #f1f5f9; --card: #ffffff; --border: #cbd5e1;
+      --text: #0f172a; --muted: #475569; --badge-bg: #e0f2fe; --badge-text: #0369a1;
     }
+    html { scroll-behavior: smooth; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+    a { color: inherit; text-decoration: none; }
 
-    html {
-      scroll-behavior: smooth;
-    }
+    .site-header { position: sticky; top: 0; z-index: 1000; background: #fff; border-bottom: 1px solid var(--border); box-shadow: 0 2px 10px rgba(15,23,42,.05); }
+    .utility-bar { background: #0f172a; color: #e2e8f0; padding: 0.42rem 1.5rem; font-size: 0.8rem; }
+    .utility-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: nowrap; }
+    .status-badge { display: flex; align-items: center; gap: 8px; color: #38bdf8; font-weight: 700; font-size: 0.76rem; letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; }
+    .status-dot { width: 8px; height: 8px; background: #10b981; border-radius: 50%; }
+    .utility-links { display: flex; gap: 1.1rem; align-items: center; flex-wrap: nowrap; }
+    .utility-link { color: #cbd5e1; font-weight: 600; white-space: nowrap; }
+    .utility-link:hover { color: #fff; }
+    .utility-link.highlight { color: #38bdf8; }
+    .navbar { padding: 0.75rem 1.5rem; }
+    .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { height: 48px; width: 48px; object-fit: contain; }
+    .brand-title { font-size: 1.2rem; font-weight: 900; color: var(--primary); white-space: nowrap; }
+    .brand-sub { font-size: 0.72rem; color: var(--primary-light); font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; white-space: nowrap; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .btn-cta { background: var(--primary); color: #fff; padding: 0.65rem 1.3rem; border-radius: 8px; font-weight: 700; font-size: 0.88rem; white-space: nowrap; border: 0; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-cta:hover { background: var(--primary-light); }
+    .btn-outline-dark { background: #f8fafc; color: var(--primary); border: 1px solid var(--border); padding: 0.65rem 1.15rem; border-radius: 8px; font-weight: 700; font-size: 0.88rem; white-space: nowrap; }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    }
+    .hero { background: linear-gradient(135deg, #1a365d 0%, #2b6cb0 100%); color: #fff; padding: 3.75rem 1.5rem 3.25rem; text-align: center; }
+    .hero-inner { max-width: 860px; margin: 0 auto; }
+    .hero-badge { display: inline-flex; padding: 0.35rem 1rem; border-radius: 99px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.25); color: #e0f2fe; font-size: 0.78rem; font-weight: 700; margin-bottom: 1.1rem; text-transform: uppercase; }
+    .hero h1 { font-size: 2.55rem; font-weight: 900; line-height: 1.15; margin-bottom: 0.9rem; }
+    .hero p { font-size: 1.06rem; color: #e2e8f0; max-width: 740px; margin: 0 auto; }
 
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      padding-top: 108px;
-      overflow-x: hidden;
-    }
+    .container { max-width: 1200px; margin: 0 auto; padding: 2.25rem 1.5rem 4rem; }
+    .bookmark-bar { background: #fff; border: 1px solid var(--border); border-left: 5px solid var(--primary-light); border-radius: 14px; padding: 1.1rem 1.35rem; margin-bottom: 1.25rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.85rem; }
+    .bookmark-tip { display: none; background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd; border-radius: 10px; padding: 0.7rem 1.1rem; margin-bottom: 1.25rem; font-size: 0.88rem; font-weight: 600; }
+    .feed-controls-bar { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 1.15rem 1.35rem; margin-bottom: 1.75rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+    .filter-bar { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .filter-btn { background: #f8fafc; color: var(--muted); border: 1px solid var(--border); padding: 0.45rem 0.95rem; border-radius: 999px; cursor: pointer; font-size: 0.85rem; font-weight: 600; }
+    .filter-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; font-weight: 700; }
+    .feed-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 1.35rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between; }
+    .card-meta { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--muted); font-weight: 600; margin-bottom: 0.75rem; }
+    .source-tag { background: var(--badge-bg); color: var(--badge-text); padding: 0.22rem 0.65rem; border-radius: 999px; font-weight: 700; }
+    .card h2 { font-size: 1.12rem; font-weight: 800; margin-bottom: 0.65rem; color: var(--primary); }
+    .card p { color: var(--muted); font-size: 0.91rem; margin-bottom: 1.25rem; }
+    .read-more { color: var(--primary-light); font-size: 0.88rem; font-weight: 700; }
+    #status { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; text-align: center; font-weight: 600; color: var(--muted); }
+    .protection-callout { margin-top: 3rem; background: #fff; border: 1px solid var(--border); border-left: 5px solid var(--accent); border-radius: 14px; padding: 1.85rem 2.15rem; display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; flex-wrap: wrap; }
 
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
+    footer { background: #0f172a; color: #cbd5e1; padding: 2.5rem 1.5rem; text-align: center; font-size: 0.86rem; }
+    footer a { color: #93c5fd; }
+    footer a:hover { text-decoration: underline; }
 
-    /* FIXED HEADER & UTILITY BAR */
-    .fixed-header-container {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 1000;
-      background-color: #ffffff;
-      border-bottom: 1px solid var(--border);
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
-    }
-
-    .utility-bar {
-      background: #0f172a;
-      color: #e2e8f0;
-      padding: 0.4rem 1.5rem;
-      font-size: 0.8rem;
-    }
-
-    .utility-container {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .status-badge {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      color: #38bdf8;
-      font-weight: 700;
-      font-size: 0.76rem;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-    }
-
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      background-color: #10b981;
-      border-radius: 50%;
-      box-shadow: 0 0 8px #10b981;
-    }
-
-    .utility-links {
-      display: flex;
-      gap: 1.15rem;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
-    .utility-link {
-      color: #cbd5e1;
-      font-weight: 600;
-      transition: color 0.15s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .utility-link:hover {
-      color: #ffffff;
-    }
-
-    .utility-link.highlight {
-      color: #38bdf8;
-    }
-
-    .navbar {
-      padding: 0.75rem 1.5rem;
-    }
-
-    .nav-container {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand-title {
-      font-size: 1.2rem;
-      font-weight: 900;
-      color: var(--primary);
-      letter-spacing: -0.02em;
-    }
-
-    .brand-sub {
-      font-size: 0.72rem;
-      color: var(--primary-light);
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .btn-cta {
-      background: var(--primary);
-      color: #ffffff;
-      padding: 0.65rem 1.3rem;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.88rem;
-      transition: background 0.15s ease, transform 0.1s ease;
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      border: none;
-      cursor: pointer;
-    }
-
-    .btn-cta:hover {
-      background: var(--primary-light);
-      transform: translateY(-1px);
-    }
-
-    .btn-outline-dark {
-      background: #f8fafc;
-      color: var(--primary);
-      border: 1px solid var(--border);
-      padding: 0.65rem 1.15rem;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.88rem;
-      transition: background 0.15s ease;
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-    }
-
-    .btn-outline-dark:hover {
-      background: #e2e8f0;
-    }
-
-    /* HERO BANNER */
-    .hero {
-      background: linear-gradient(135deg, #1a365d 0%, #2b6cb0 100%);
-      color: #ffffff;
-      padding: 3.75rem 1.5rem 3.25rem;
-      text-align: center;
-    }
-
-    .hero-inner {
-      max-width: 860px;
-      margin: 0 auto;
-    }
-
-    .hero-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 0.35rem 1rem;
-      border-radius: 99px;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      color: #e0f2fe;
-      font-size: 0.78rem;
-      font-weight: 700;
-      margin-bottom: 1.1rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .hero h1 {
-      font-size: 2.55rem;
-      font-weight: 900;
-      line-height: 1.15;
-      margin-bottom: 0.9rem;
-      letter-spacing: -0.02em;
-    }
-
-    .hero p {
-      font-size: 1.06rem;
-      color: #e2e8f0;
-      max-width: 740px;
-      margin: 0 auto;
-    }
-
-    /* MAIN NEWS CONTAINER */
-    .container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 2.25rem 1.5rem 4rem;
-    }
-
-    /* BOOKMARK BAR */
-    .bookmark-bar {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-left: 5px solid var(--primary-light);
-      border-radius: 14px;
-      padding: 1.1rem 1.35rem;
-      margin-bottom: 1.25rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.85rem;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
-    }
-
-    .bookmark-bar-text {
-      font-size: 0.91rem;
-      color: var(--muted);
-      max-width: 740px;
-    }
-
-    .bookmark-bar-text strong {
-      color: var(--primary);
-    }
-
-    .no-notify-pill {
-      display: inline-block;
-      background: #dcfce7;
-      color: #166534;
-      font-size: 0.74rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: 0.18rem 0.6rem;
-      border-radius: 999px;
-      margin-bottom: 0.35rem;
-    }
-
-    .bookmark-tip {
-      display: none;
-      background: #e0f2fe;
-      color: #0369a1;
-      border: 1px solid #bae6fd;
-      border-radius: 10px;
-      padding: 0.7rem 1.1rem;
-      margin-bottom: 1.25rem;
-      font-size: 0.88rem;
-      font-weight: 600;
-    }
-
-    .feed-controls-bar {
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.15rem 1.35rem;
-      margin-bottom: 1.75rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
-    }
-
-    .filter-bar {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-
-    .filter-btn {
-      background: #f8fafc;
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 0.45rem 0.95rem;
-      border-radius: 999px;
-      cursor: pointer;
-      font-size: 0.85rem;
-      font-weight: 600;
-      transition: all 0.15s ease;
-    }
-
-    .filter-btn:hover {
-      border-color: var(--primary-light);
-      color: var(--primary);
-      background: #ffffff;
-    }
-
-    .filter-btn.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #ffffff;
-      font-weight: 700;
-    }
-
-    .feed-count {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--muted);
-      white-space: nowrap;
-    }
-
-    .feed-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
-      gap: 1.35rem;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.5rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .card:hover {
-      transform: translateY(-3px);
-      border-color: var(--primary-light);
-    }
-
-    .card-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.78rem;
-      color: var(--muted);
-      font-weight: 600;
-      margin-bottom: 0.75rem;
-    }
-
-    .source-tag {
-      background: var(--badge-bg);
-      color: var(--badge-text);
-      padding: 0.22rem 0.65rem;
-      border-radius: 999px;
-      font-weight: 700;
-    }
-
-    .source-tag.ftc {
-      background: #fef3c7;
-      color: #92400e;
-    }
-
-    .source-tag.msft {
-      background: #dbeafe;
-      color: #1e40af;
-    }
-
-    .source-tag.commsrisk {
-      background: #ccfbf1;
-      color: #0f766e;
-    }
-
-    .source-tag.fcc {
-      background: #e0e7ff;
-      color: #3730a3;
-    }
-
-    .source-tag.cisa {
-      background: #fee2e2;
-      color: #991b1b;
-    }
-
-    .card h2 {
-      font-size: 1.12rem;
-      font-weight: 800;
-      margin: 0 0 0.65rem;
-      line-height: 1.35;
-      color: var(--primary);
-    }
-
-    .card h2 a:hover {
-      color: var(--primary-light);
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 0.91rem;
-      margin: 0 0 1.25rem;
-      line-height: 1.58;
-    }
-
-    .read-more {
-      color: var(--primary-light);
-      font-size: 0.88rem;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .read-more:hover {
-      color: var(--primary);
-      text-decoration: underline;
-    }
-
-    #status {
-      color: var(--muted);
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.5rem;
-      text-align: center;
-      font-weight: 600;
-    }
-
-    /* BOTTOM HELP / PROTECTION CALLOUT */
-    .protection-callout {
-      margin-top: 3rem;
-      background: #ffffff;
-      border: 1px solid var(--border);
-      border-left: 5px solid var(--accent);
-      border-radius: 14px;
-      padding: 1.85rem 2.15rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1.5rem;
-      flex-wrap: wrap;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-    }
-
-    .protection-callout h3 {
-      font-size: 1.3rem;
-      font-weight: 800;
-      color: var(--primary);
-      margin-bottom: 0.35rem;
-    }
-
-    .protection-callout p {
-      color: var(--muted);
-      font-size: 0.93rem;
-      max-width: 700px;
-    }
-
-    /* FOOTER */
-    footer {
-      background-color: #0f172a;
-      color: #cbd5e1;
-      padding: 2.5rem 1.5rem;
-      text-align: center;
-      font-size: 0.86rem;
-    }
-
-    footer a {
-      color: #93c5fd;
-    }
-
-    footer a:hover {
-      text-decoration: underline;
-    }
-
-    /* MOBILE RESPONSIVE */
     @media (max-width: 768px) {
-      body {
-        padding-top: 124px;
-      }
-
-      .utility-bar {
-        padding: 0.35rem 0.75rem;
-      }
-
-      .status-badge {
-        font-size: 0.68rem;
-      }
-
-      .utility-links {
-        gap: 0.65rem;
-        font-size: 0.72rem;
-      }
-
-      .utility-links .hide-mobile {
-        display: none;
-      }
-
-      .navbar {
-        padding: 0.55rem 0.75rem;
-      }
-
-      .brand img {
-        height: 38px !important;
-      }
-
-      .brand-title {
-        font-size: 0.95rem;
-      }
-
-      .brand-sub {
-        font-size: 0.6rem;
-      }
-
-      .navbar .btn-outline-dark {
-        display: none;
-      }
-
-      .btn-cta {
-        padding: 0.5rem 0.85rem;
-        font-size: 0.78rem;
-      }
-
-      .hero {
-        padding: 2.85rem 1rem 2.4rem;
-      }
-
-      .hero h1 {
-        font-size: 1.85rem;
-      }
-
-      .hero p {
-        font-size: 0.98rem;
-      }
-
-      .feed-grid {
-        grid-template-columns: 1fr;
-      }
+      .utility-links .hide-mobile, .btn-outline-dark { display: none; }
+      .brand-sub { display: none; }
+      .brand img { height: 38px; width: 38px; }
+      .hero h1 { font-size: 1.85rem; }
+      .feed-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-
-  <!-- FIXED HEADER CONTAINER -->
-  <div class="fixed-header-container">
-    <!-- UTILITY BAR -->
+  <header class="site-header">
     <div class="utility-bar">
       <div class="utility-container">
-        <div class="status-badge">
-          <span class="status-dot"></span> 24/7 Endpoint Protection Active
-        </div>
+        <div class="status-badge"><span class="status-dot"></span> Strictly B2B &bull; Commercial Accounts Only</div>
         <div class="utility-links">
-          <a href="tel:+16788272832" class="utility-link">
-            <span>&#128222;</span> +1 (678) 827-2832
-          </a>
-          <a href="https://support.ttthelpdesk.com" target="_blank" rel="noopener" class="utility-link highlight">Help Desk &rarr;</a>
-          <a href="https://ttttalk.com" target="_blank" rel="noopener" class="utility-link">TTT Talk &rarr;</a>
+          <a href="tel:+16788272832" class="utility-link">+1 (678) 827-2832</a>
+          <a href="https://support.ttthelpdesk.com" target="_blank" rel="noopener noreferrer" class="utility-link highlight">Help Desk &rarr;</a>
+          <a href="https://ttttalk.com" target="_blank" rel="noopener noreferrer" class="utility-link">TTT Talk &rarr;</a>
           <a href="index.html" class="utility-link hide-mobile">Home &rarr;</a>
-          <a href="security.html" class="utility-link hide-mobile">PC &amp; ID Security &rarr;</a>
+          <a href="security.html" class="utility-link hide-mobile">Security &rarr;</a>
           <a href="ttt-pages.html" class="utility-link hide-mobile">TTT Pages &rarr;</a>
-          <a href="https://billing.ttt-enterprises-llc.com" target="_blank" rel="noopener" class="utility-link hide-mobile">Billing &rarr;</a>
+          <a href="https://billing.ttt-enterprises-llc.com" target="_blank" rel="noopener noreferrer" class="utility-link hide-mobile">Billing &rarr;</a>
         </div>
       </div>
     </div>
 
-    <!-- MAIN NAVBAR -->
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Primary navigation">
       <div class="nav-container">
         <a href="index.html" class="brand">
-          <img
-            src="TTTNewLogo.png"
-            alt="TTT Enterprises LLC Logo"
-            style="height: 48px; width: auto; object-fit: contain;"
-          />
+          <img src="TTTNewLogo.png" alt="TTT Enterprises LLC Logo" width="48" height="48" />
           <div>
             <div class="brand-title">TTT ENTERPRISES LLC</div>
-            <div class="brand-sub">Remote IT, Voice &amp; Security Solutions</div>
+            <div class="brand-sub">Commercial B2B IT, Voice &amp; Security</div>
           </div>
         </a>
-
         <div class="nav-actions">
-          <a href="tel:+16788272832" class="btn-outline-dark">
-            &#128222; (678) 827-2832
-          </a>
-          <a href="estimate.html" class="btn-cta">
-            Build Instant Estimate &rarr;
-          </a>
+          <a href="tel:+16788272832" class="btn-outline-dark">&#128222; (678) 827-2832</a>
+          <a href="estimate.html" class="btn-cta">Build Business Estimate &rarr;</a>
         </div>
       </div>
     </nav>
-  </div>
+  </header>
 
-  <!-- HERO BANNER -->
-  <section class="hero">
-    <div class="hero-inner">
-      <div class="hero-badge">Notification-Free &bull; No Signup Required &bull; Updated Live</div>
-      <h1>Telecom Fraud, Scam &amp; Cybersecurity News</h1>
-      <p>Real-time updates on U.S. consumer scams, voice/SMS fraud, Microsoft security advisories, and federal cybersecurity warnings—with zero pop-up notifications, emails, or signups.</p>
-    </div>
-  </section>
-
-  <!-- MAIN CONTENT -->
-  <div class="container">
-    <!-- BOOKMARK / FAVORITE BAR -->
-    <div class="bookmark-bar">
-      <div class="bookmark-bar-text">
-        <span class="no-notify-pill">&#128277; 100% Notification-Free &amp; Spam-Free</span><br />
-        <strong>Read on your own schedule:</strong> We never send push alerts, emails, or browser prompts. Simply bookmark or favorite this page to check the latest scam &amp; cyber updates whenever you like.
+  <main id="main-content">
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-badge">Notification-Free &bull; No Signup Required &bull; Updated Live</div>
+        <h1>Telecom Fraud, Scam &amp; Cybersecurity News</h1>
+        <p>Live updates on voice/SMS fraud, Microsoft security advisories, and federal cybersecurity warnings for commercial teams—with zero pop-up notifications.</p>
       </div>
-      <button type="button" id="bookmark-btn" class="btn-cta">
-        &#9733; Bookmark / Favorite This Page
-      </button>
-    </div>
-    <div class="bookmark-tip" id="bookmark-tip" role="status" aria-live="polite"></div>
+    </section>
 
-    <!-- SOURCE FILTERS -->
-    <div class="feed-controls-bar">
-      <div class="filter-bar" id="filters">
-        <button class="filter-btn active" data-source="ALL">All Sources</button>
-        <button class="filter-btn" data-source="FTC Scam Alerts">FTC Scam Alerts</button>
-        <button class="filter-btn" data-source="Microsoft Security">Microsoft Security</button>
-        <button class="filter-btn" data-source="Commsrisk">Commsrisk (Voice Fraud)</button>
-        <button class="filter-btn" data-source="FCC Blog">FCC Blog</button>
-        <button class="filter-btn" data-source="The Record">The Record</button>
-        <button class="filter-btn" data-source="CISA">CISA Alerts</button>
-        <button class="filter-btn" data-source="FBI Cyber">FBI Cyber Crime</button>
+    <div class="container">
+      <div class="bookmark-bar">
+        <div style="font-size:.91rem;color:var(--muted);max-width:740px;">
+          <strong style="color:var(--primary);">100% Notification-Free:</strong> Bookmark this page to review threat feeds on your schedule without emails or push alerts.
+        </div>
+        <button type="button" id="bookmark-btn" class="btn-cta">&#9733; Bookmark This Page</button>
       </div>
-      <div class="feed-count" id="feed-count"></div>
-    </div>
+      <div class="bookmark-tip" id="bookmark-tip" role="status" aria-live="polite"></div>
 
-    <div id="status">Loading latest security and scam updates...</div>
-    <div class="feed-grid" id="feed-grid"></div>
-
-    <!-- PROTECTION CTA BANNER -->
-    <div class="protection-callout">
-      <div>
-        <h3>Want Proactive Protection Against These Threats?</h3>
-        <p>Protect your workstations with PC Matic Default-Deny whitelisting ($8/device/mo standalone or $5/device bundled) and safeguard your personal identity with IDShield + Trend Micro Maximum Security.</p>
+      <div class="feed-controls-bar">
+        <div class="filter-bar" id="filters">
+          <button class="filter-btn active" data-source="ALL">All Sources</button>
+          <button class="filter-btn" data-source="FTC Scam Alerts">FTC Scam Alerts</button>
+          <button class="filter-btn" data-source="Microsoft Security">Microsoft Security</button>
+          <button class="filter-btn" data-source="Commsrisk">Commsrisk (Voice Fraud)</button>
+          <button class="filter-btn" data-source="FCC Blog">FCC Blog</button>
+          <button class="filter-btn" data-source="The Record">The Record</button>
+          <button class="filter-btn" data-source="CISA">CISA Alerts</button>
+          <button class="filter-btn" data-source="FBI Cyber">FBI Cyber Crime</button>
+        </div>
+        <div id="feed-count" style="font-size:.82rem;font-weight:700;color:var(--muted);"></div>
       </div>
-      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-        <a href="security.html" class="btn-cta">Explore PC &amp; ID Security &rarr;</a>
-        <a href="tel:+16788272832" class="btn-outline-dark">&#128222; (678) 827-2832</a>
+
+      <div id="status">Loading latest security and scam updates...</div>
+      <div class="feed-grid" id="feed-grid"></div>
+
+      <div class="protection-callout">
+        <div>
+          <h3 style="color:var(--primary);font-weight:800;font-size:1.3rem;">Need Proactive Commercial Defense?</h3>
+          <p style="color:var(--muted);max-width:700px;">Pair PC Matic Pro default-deny endpoint protection with Microsoft 365 Business Premium security controls.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a href="security.html" class="btn-cta">Explore Security Plans &rarr;</a>
+          <a href="estimate.html" class="btn-outline-dark">Build Estimate &rarr;</a>
+        </div>
       </div>
     </div>
-  </div>
+  </main>
 
-  <!-- FOOTER -->
   <footer>
-    <p>&copy; 2026 TTT Enterprises LLC. All rights reserved. | Forest Park, GA 30297 | Microsoft Certified Partner</p>
-    <p style="margin-top: 8px;">
+    <p>&copy; 2026 TTT Enterprises LLC. All rights reserved. | Forest Park / Metro Atlanta, GA 30297 | Microsoft Certified Partner</p>
+    <p style="margin-top: 10px;">
       <a href="index.html">Home</a> &bull;
-      <a href="https://support.ttthelpdesk.com" target="_blank" rel="noopener">support.ttthelpdesk.com</a> &bull;
-      <a href="https://ttttalk.com" target="_blank" rel="noopener">ttttalk.com</a> &bull;
-      <a href="security.html">PC &amp; ID Security</a> &bull;
+      <a href="https://support.ttthelpdesk.com" target="_blank" rel="noopener noreferrer">support.ttthelpdesk.com</a> &bull;
+      <a href="https://ttttalk.com" target="_blank" rel="noopener noreferrer">ttttalk.com</a> &bull;
+      <a href="security.html">Security</a> &bull;
       <a href="ttt-pages.html">TTT Pages</a> &bull;
       <a href="estimate.html">Service Estimator</a> &bull;
-      <a href="https://billing.ttt-enterprises-llc.com" target="_blank" rel="noopener">Billing</a>
+      <a href="https://billing.ttt-enterprises-llc.com" target="_blank" rel="noopener noreferrer">Billing</a> &bull;
+      <a href="privacy.html">Privacy Policy</a> &bull;
+      <a href="terms.html">Terms of Service</a>
     </p>
   </footer>
 
+  <div id="cookie-banner" role="region" aria-label="Cookie consent" style="display:none;position:fixed;bottom:16px;left:16px;right:16px;max-width:740px;margin:0 auto;background:#0f172a;color:#f8fafc;padding:14px 18px;border-radius:10px;border:1px solid #334155;box-shadow:0 10px 25px rgba(0,0,0,.25);z-index:2000;font-size:.9rem;">
+    <div style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;">
+      <p style="margin:0;flex:1 1 320px;">We use cookies and ad-measurement tags to understand site traffic and improve B2B services. See our <a href="privacy.html" style="color:#38bdf8;text-decoration:underline;">Privacy Policy</a> and <a href="terms.html" style="color:#38bdf8;text-decoration:underline;">Terms</a>.</p>
+      <div style="display:flex;gap:8px;">
+        <button id="cookie-decline" type="button" style="padding:8px 14px;border-radius:6px;border:1px solid #64748b;background:transparent;color:#e2e8f0;font-weight:600;cursor:pointer;">Decline</button>
+        <button id="cookie-accept" type="button" style="padding:8px 14px;border-radius:6px;border:0;background:#38bdf8;color:#0f172a;font-weight:700;cursor:pointer;">Accept</button>
+      </div>
+    </div>
+  </div>
   <script>
+    (function () {
+      var key = 'ttt_uet_consent';
+      var saved = localStorage.getItem(key);
+      var banner = document.getElementById('cookie-banner');
+      if (saved === 'granted' || saved === 'denied') {
+        if (typeof window.applyAllConsent === 'function') window.applyAllConsent(saved);
+      } else if (banner) {
+        banner.style.display = 'block';
+      }
+      document.getElementById('cookie-accept').addEventListener('click', function () {
+        localStorage.setItem(key, 'granted');
+        if (typeof window.applyAllConsent === 'function') window.applyAllConsent('granted');
+        banner.style.display = 'none';
+      });
+      document.getElementById('cookie-decline').addEventListener('click', function () {
+        localStorage.setItem(key, 'denied');
+        if (typeof window.applyAllConsent === 'function') window.applyAllConsent('denied');
+        banner.style.display = 'none';
+      });
+    })();
+
     const FEEDS = [
-      { name: "FTC Scam Alerts", tagClass: "ftc", url: "https://consumer.ftc.gov/blog/gd-rss.xml" },
-      { name: "Microsoft Security", tagClass: "msft", url: "https://www.microsoft.com/en-us/security/blog/feed/" },
-      { name: "Commsrisk", tagClass: "commsrisk", url: "https://commsrisk.com/category/risk-fraud-security/feed/" },
-      { name: "FCC Blog", tagClass: "fcc", url: "https://www.fcc.gov/blog/feed" },
-      { name: "The Record", tagClass: "", url: "https://therecord.media/feed/" },
-      { name: "CISA", tagClass: "cisa", url: "https://www.cisa.gov/cybersecurity-advisories/all.xml" },
-      { name: "FBI Cyber", tagClass: "", url: "https://news.google.com/rss/search?q=FBI+(scam+OR+scammers+OR+fraud+OR+ransomware)+(takedown+OR+arrests+OR+seized+OR+crackdown+OR+dismantled)&hl=en-US&gl=US&ceid=US:en" }
+      { name: "FTC Scam Alerts", url: "https://consumer.ftc.gov/blog/gd-rss.xml" },
+      { name: "Microsoft Security", url: "https://www.microsoft.com/en-us/security/blog/feed/" },
+      { name: "Commsrisk", url: "https://commsrisk.com/category/risk-fraud-security/feed/" },
+      { name: "FCC Blog", url: "https://www.fcc.gov/blog/feed" },
+      { name: "The Record", url: "https://therecord.media/feed/" },
+      { name: "CISA", url: "https://www.cisa.gov/cybersecurity-advisories/all.xml" },
+      { name: "FBI Cyber", url: "https://news.google.com/rss/search?q=FBI+(scam+OR+scammers+OR+fraud+OR+ransomware)+(takedown+OR+arrests+OR+seized+OR+crackdown+OR+dismantled)&hl=en-US&gl=US&ceid=US:en" }
     ];
-
     let allArticles = [];
-
     function extractCleanSummary(html) {
       const tmp = document.createElement("div");
       tmp.innerHTML = html || "";
-
-      // Skip author/date header clutter on FCC Blog posts
-      const fccBody = tmp.querySelector(".blogs__body");
-      if (fccBody) {
-        const paragraphs = Array.from(fccBody.querySelectorAll("p"))
-          .map(p => p.textContent.replace(/\s+/g, " ").trim())
-          .filter(text => text.length > 20);
-        if (paragraphs.length > 0) {
-          return paragraphs.join(" ");
-        }
-      }
-
       return (tmp.textContent || tmp.innerText || "").replace(/\s+/g, " ").trim();
     }
-
     function renderArticles(filterSource = "ALL") {
       const grid = document.getElementById("feed-grid");
-      const countEl = document.getElementById("feed-count");
-      const items = filterSource === "ALL"
-        ? allArticles
-        : allArticles.filter(a => a.source === filterSource);
-
-      countEl.textContent = `${items.length} article${items.length === 1 ? "" : "s"}`;
-
+      const items = filterSource === "ALL" ? allArticles : allArticles.filter(a => a.source === filterSource);
+      document.getElementById("feed-count").textContent = `${items.length} article${items.length === 1 ? "" : "s"}`;
       grid.innerHTML = items.map(item => `
         <article class="card">
           <div>
-            <div class="card-meta">
-              <span class="source-tag ${item.tagClass}">${item.source}</span>
-              <span>${item.dateStr}</span>
-            </div>
+            <div class="card-meta"><span class="source-tag">${item.source}</span><span>${item.dateStr}</span></div>
             <h2><a href="${item.link}" target="_blank" rel="noopener noreferrer">${item.title}</a></h2>
             <p>${item.summary}</p>
           </div>
@@ -776,71 +312,51 @@
         </article>
       `).join("");
     }
-
     async function loadFeeds() {
       const statusEl = document.getElementById("status");
       try {
-        const requests = FEEDS.map(async feed => {
-          const api = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feed.url)}`;
-          const res = await fetch(api);
+        const results = await Promise.all(FEEDS.map(async feed => {
+          const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feed.url)}`);
           const data = await res.json();
           if (data.status !== "ok" || !Array.isArray(data.items)) return [];
           return data.items.map(entry => {
-            const cleanDesc = extractCleanSummary(entry.description);
-            const titleDiv = document.createElement("div");
-            titleDiv.innerHTML = entry.title || "";
-            const cleanTitle = (titleDiv.textContent || "").trim();
-
+            const t = document.createElement("div"); t.innerHTML = entry.title || "";
+            const desc = extractCleanSummary(entry.description);
             return {
               source: feed.name,
-              tagClass: feed.tagClass,
-              title: cleanTitle,
+              title: (t.textContent || "").trim(),
               link: entry.link,
               pubDate: new Date(entry.pubDate),
-              dateStr: new Date(entry.pubDate).toLocaleDateString("en-US", {
-                month: "short", day: "numeric", year: "numeric"
-              }),
-              summary: cleanDesc.length > 180 ? cleanDesc.slice(0, 180) + "..." : cleanDesc
+              dateStr: new Date(entry.pubDate).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }),
+              summary: desc.length > 180 ? desc.slice(0, 180) + "..." : desc
             };
           });
-        });
-
-        const results = await Promise.all(requests);
+        }));
         allArticles = results.flat().sort((a, b) => b.pubDate - a.pubDate);
-
-        if (allArticles.length === 0) {
+        if (!allArticles.length) {
           statusEl.textContent = "No articles could be loaded right now. Please check back shortly.";
         } else {
           statusEl.style.display = "none";
           renderArticles("ALL");
         }
-      } catch (err) {
+      } catch (e) {
         statusEl.textContent = "Unable to load live news feeds at the moment.";
       }
     }
-
     document.getElementById("filters").addEventListener("click", e => {
       if (!e.target.classList.contains("filter-btn")) return;
       document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
       e.target.classList.add("active");
       renderArticles(e.target.dataset.source);
     });
-
     document.getElementById("bookmark-btn").addEventListener("click", () => {
-      const tip = document.getElementById("bookmark-tip");
-      const btn = document.getElementById("bookmark-btn");
       const isMac = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent);
       const shortcut = isMac ? "Cmd + D" : "Ctrl + D";
-
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(window.location.href).catch(() => {});
-      }
-
-      btn.innerHTML = "&#10003; Link Copied — Press " + shortcut;
+      if (navigator.clipboard) navigator.clipboard.writeText(window.location.href).catch(() => {});
+      const tip = document.getElementById("bookmark-tip");
       tip.style.display = "block";
-      tip.textContent = `Link copied! Press ${shortcut} on your keyboard (or tap Share → Add to Bookmarks / Favorites on mobile) to save this page.`;
+      tip.textContent = `Link copied! Press ${shortcut} to bookmark this page.`;
     });
-
     loadFeeds();
   </script>
 </body>

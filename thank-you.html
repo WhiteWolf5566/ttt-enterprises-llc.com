@@ -4,23 +4,89 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <!-- Favicon Icons -->
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-<link rel="manifest" href="/site.webmanifest" />
+  <!-- Google Consent Mode v2 (Default Denied Before Tag Load) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'denied',
+      'wait_for_update': 500
+    });
+  </script>
 
   <!-- Google tag (gtag.js) - Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-CJG1QW8JLT"></script>
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-CJG1QW8JLT');
   </script>
 
+  <!-- Microsoft UET Base Tag & Consent Mode -->
+  <script>
+    (function(w, d, t, u, o) {
+      w[u] = w[u] || [], o.ts = (new Date).getTime();
+      var n = d.createElement(t);
+      n.src = "https://bat.bing.net/bat.js?ti=" + o.ti + ("uetq" != u ? "&q=" + u : ""),
+      n.async = 1, n.onload = n.onreadystatechange = function() {
+        var s = this.readyState;
+        s && "loaded" !== s && "complete" !== s ||
+        (o.q = w[u], w[u] = new UET(o), w[u].push("pageLoad"),
+        n.onload = n.onreadystatechange = null);
+      };
+      var i = d.getElementsByTagName(t)[0];
+      i.parentNode.insertBefore(n, i);
+    })(window, document, "script", "uetq", {
+      ti: "295031964",
+      enableAutoSpaTracking: true
+    });
+  </script>
+  <script>
+    window.uetq = window.uetq || [];
+    window.uetq.push('consent', 'default', { 'ad_storage': 'denied' });
+    window.setUetAdConsent = function(state) {
+      if (state !== 'granted' && state !== 'denied') return;
+      window.uetq = window.uetq || [];
+      window.uetq.push('consent', 'update', { 'ad_storage': state });
+    };
+    window.applyAllConsent = function(state) {
+      if (state !== 'granted' && state !== 'denied') return;
+      window.setUetAdConsent(state);
+      if (typeof gtag === 'function') {
+        gtag('consent', 'update', {
+          'ad_storage': state,
+          'ad_user_data': state,
+          'ad_personalization': state,
+          'analytics_storage': state
+        });
+      }
+    };
+  </script>
+
+  <!-- Favicon Icons -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <!-- Search Engine & Social Meta Tags -->
   <title>Submission Received — TTT Enterprises LLC</title>
+  <meta name="description" content="Your B2B service estimate request has been received by TTT Enterprises LLC. Phone verification is required before service provisioning." />
   <meta name="robots" content="noindex, follow" />
+  <link rel="canonical" href="https://ttt-enterprises-llc.com/thank-you.html" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ttt-enterprises-llc.com/thank-you.html" />
+  <meta property="og:title" content="Submission Received — TTT Enterprises LLC" />
+  <meta property="og:description" content="Your B2B service estimate request has been received by TTT Enterprises LLC." />
+  <meta property="og:image" content="https://ttt-enterprises-llc.com/og-ttt-enterprises.jpg" />
+  <meta property="og:image:alt" content="TTT Enterprises LLC commercial B2B IT, voice, and endpoint security" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Submission Received — TTT Enterprises LLC" />
+  <meta name="twitter:description" content="Your B2B service estimate request has been received by TTT Enterprises LLC." />
+  <meta name="twitter:image" content="https://ttt-enterprises-llc.com/og-ttt-enterprises.jpg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -42,7 +108,7 @@
       --success-text: #166534;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -425,10 +491,10 @@
           <a href="tel:+16788272832" class="utility-link">
             <span>&#128222;</span> +1 (678) 827-2832
           </a>
-          <a href="https://support.ttthelpdesk.com" target="_blank" rel="noopener" class="utility-link highlight">Help Desk &rarr;</a>
-          <a href="https://ttttalk.com" target="_blank" rel="noopener" class="utility-link">TTT Talk &rarr;</a>
+          <a href="https://support.ttthelpdesk.com" target="_blank" rel="noopener noreferrer" class="utility-link highlight">Help Desk &rarr;</a>
+          <a href="https://ttttalk.com" target="_blank" rel="noopener noreferrer" class="utility-link">TTT Talk &rarr;</a>
           <a href="https://ttt-enterprises-llc.com/security.html" class="utility-link hide-mobile">PC &amp; ID Security &rarr;</a>
-          <a href="https://ttt-enterprises-llc.com/ttt-pages" class="utility-link hide-mobile">TTT Pages &rarr;</a>
+          <a href="https://ttt-enterprises-llc.com/ttt-pages.html" class="utility-link hide-mobile">TTT Pages &rarr;</a>
         </div>
       </div>
     </div>
@@ -501,7 +567,7 @@
           <h3>TTT Talk Voice Services</h3>
           <p>Cloud phone system with desktop &amp; mobile apps, SMS/MMS business texting, call recording, and E911 routing.</p>
         </div>
-        <a href="https://TTTTalk.com" class="card-link">
+        <a href="https://ttttalk.com" target="_blank" rel="noopener noreferrer" class="card-link">
           Explore TTT Talk &rarr;
         </a>
       </div>
@@ -523,7 +589,7 @@
           <h3>TTT Pages</h3>
           <p>Fast, mobile-ready 1 to 3 page custom static websites ($150/page) with SSL, portal links, and inbox contact forms.</p>
         </div>
-        <a href="https://ttt-enterprises-llc.com/ttt-pages" class="card-link">
+        <a href="https://ttt-enterprises-llc.com/ttt-pages.html" class="card-link">
           Explore TTT Pages &rarr;
         </a>
       </div>
@@ -535,12 +601,45 @@
     <p>&copy; 2026 TTT Enterprises LLC. All rights reserved. | Forest Park, GA 30297 | Microsoft Certified Partner</p>
     <p style="margin-top: 8px;">
       <a href="https://ttt-enterprises-llc.com">Main Site</a> &bull;
-      <a href="https://TTTTalk.com">TTT Talk</a> &bull;
+      <a href="https://ttttalk.com" target="_blank" rel="noopener noreferrer">TTT Talk</a> &bull;
       <a href="https://ttt-enterprises-llc.com/security.html">Security</a> &bull;
-      <a href="https://ttt-enterprises-llc.com/ttt-pages">TTT Pages</a> &bull;
-      <a href="https://support.ttthelpdesk.com" target="_blank" rel="noopener">Help Desk</a>
+      <a href="https://ttt-enterprises-llc.com/ttt-pages.html">TTT Pages</a> &bull;
+      <a href="https://support.ttthelpdesk.com" target="_blank" rel="noopener noreferrer">Help Desk</a>
     </p>
   </footer>
+
+  <!-- COOKIE CONSENT BANNER -->
+  <div id="cookie-banner" role="region" aria-label="Cookie consent" style="display:none;position:fixed;bottom:16px;left:16px;right:16px;max-width:740px;margin:0 auto;background:#0f172a;color:#f8fafc;padding:14px 18px;border-radius:10px;border:1px solid #334155;box-shadow:0 10px 25px rgba(0,0,0,.25);z-index:2000;font-size:.9rem;">
+    <div style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;">
+      <p style="margin:0;flex:1 1 320px;">We use cookies and ad-measurement tags to understand site traffic and improve B2B services. See our <a href="privacy.html" style="color:#38bdf8;text-decoration:underline;">Privacy Policy</a> and <a href="terms.html" style="color:#38bdf8;text-decoration:underline;">Terms</a>.</p>
+      <div style="display:flex;gap:8px;">
+        <button id="cookie-decline" type="button" style="padding:8px 14px;border-radius:6px;border:1px solid #64748b;background:transparent;color:#e2e8f0;font-weight:600;cursor:pointer;">Decline</button>
+        <button id="cookie-accept" type="button" style="padding:8px 14px;border-radius:6px;border:0;background:#38bdf8;color:#0f172a;font-weight:700;cursor:pointer;">Accept</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var key = 'ttt_uet_consent';
+      var saved = localStorage.getItem(key);
+      var banner = document.getElementById('cookie-banner');
+      if (saved === 'granted' || saved === 'denied') {
+        if (typeof window.applyAllConsent === 'function') window.applyAllConsent(saved);
+      } else if (banner) {
+        banner.style.display = 'block';
+      }
+      document.getElementById('cookie-accept').addEventListener('click', function () {
+        localStorage.setItem(key, 'granted');
+        if (typeof window.applyAllConsent === 'function') window.applyAllConsent('granted');
+        banner.style.display = 'none';
+      });
+      document.getElementById('cookie-decline').addEventListener('click', function () {
+        localStorage.setItem(key, 'denied');
+        if (typeof window.applyAllConsent === 'function') window.applyAllConsent('denied');
+        banner.style.display = 'none';
+      });
+    })();
+  </script>
 
 </body>
 </html>

@@ -4,15 +4,89 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+  <!-- Google Consent Mode v2 (Default Denied Before Tag Load) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'denied',
+      'wait_for_update': 500
+    });
+  </script>
+
+  <!-- Google tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CJG1QW8JLT"></script>
+  <script>
+    gtag('js', new Date());
+    gtag('config', 'G-CJG1QW8JLT');
+  </script>
+
+  <!-- Microsoft UET Base Tag & Consent Mode -->
+  <script>
+    (function(w, d, t, u, o) {
+      w[u] = w[u] || [], o.ts = (new Date).getTime();
+      var n = d.createElement(t);
+      n.src = "https://bat.bing.net/bat.js?ti=" + o.ti + ("uetq" != u ? "&q=" + u : ""),
+      n.async = 1, n.onload = n.onreadystatechange = function() {
+        var s = this.readyState;
+        s && "loaded" !== s && "complete" !== s ||
+        (o.q = w[u], w[u] = new UET(o), w[u].push("pageLoad"),
+        n.onload = n.onreadystatechange = null);
+      };
+      var i = d.getElementsByTagName(t)[0];
+      i.parentNode.insertBefore(n, i);
+    })(window, document, "script", "uetq", {
+      ti: "295031964",
+      enableAutoSpaTracking: true
+    });
+  </script>
+  <script>
+    window.uetq = window.uetq || [];
+    window.uetq.push('consent', 'default', { 'ad_storage': 'denied' });
+    window.setUetAdConsent = function(state) {
+      if (state !== 'granted' && state !== 'denied') return;
+      window.uetq = window.uetq || [];
+      window.uetq.push('consent', 'update', { 'ad_storage': state });
+    };
+    window.applyAllConsent = function(state) {
+      if (state !== 'granted' && state !== 'denied') return;
+      window.setUetAdConsent(state);
+      if (typeof gtag === 'function') {
+        gtag('consent', 'update', {
+          'ad_storage': state,
+          'ad_user_data': state,
+          'ad_personalization': state,
+          'analytics_storage': state
+        });
+      }
+    };
+  </script>
+
   <!-- Favicon Icons -->
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
   <link rel="manifest" href="/site.webmanifest" />
 
+  <!-- Search Engine & Social Meta Tags -->
   <title>TTT Enterprises LLC — Client Referral Link Generator</title>
   <meta name="description" content="Generate your personal referral link for TTT Enterprises LLC services." />
   <meta name="robots" content="noindex, nofollow" />
+  <link rel="canonical" href="https://ttt-enterprises-llc.com/referral.html" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ttt-enterprises-llc.com/referral.html" />
+  <meta property="og:title" content="TTT Enterprises LLC — Client Referral Link Generator" />
+  <meta property="og:description" content="Generate your personal referral link for TTT Enterprises LLC services." />
+  <meta property="og:image" content="https://ttt-enterprises-llc.com/og-ttt-enterprises.jpg" />
+  <meta property="og:image:alt" content="TTT Enterprises LLC commercial B2B IT, voice, and endpoint security" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="TTT Enterprises LLC — Client Referral Link Generator" />
+  <meta name="twitter:description" content="Generate your personal referral link for TTT Enterprises LLC services." />
+  <meta name="twitter:image" content="https://ttt-enterprises-llc.com/og-ttt-enterprises.jpg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -32,7 +106,7 @@
       --success-text: #166534;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -381,8 +455,8 @@
         </div>
         <div class="utility-links">
           <a href="tel:+16788272832" class="utility-link">&#128222; +1 (678) 827-2832</a>
-          <a href="https://support.ttthelpdesk.com" target="_blank" rel="noopener" class="utility-link hide-mobile">Help Desk &rarr;</a>
-          <a href="https://ttttalk.com" target="_blank" rel="noopener" class="utility-link hide-mobile">TTT Talk &rarr;</a>
+          <a href="https://support.ttthelpdesk.com" target="_blank" rel="noopener noreferrer" class="utility-link hide-mobile">Help Desk &rarr;</a>
+          <a href="https://ttttalk.com" target="_blank" rel="noopener noreferrer" class="utility-link hide-mobile">TTT Talk &rarr;</a>
         </div>
       </div>
     </div>
@@ -426,7 +500,7 @@
         <div class="generated-url" id="generatedUrl"></div>
         <div class="action-row">
           <button type="button" class="btn-copy" id="copyBtn">Copy Link</button>
-          <a href="#" target="_blank" rel="noopener" class="btn-preview" id="previewBtn">Open Link &rarr;</a>
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn-preview" id="previewBtn">Open Link &rarr;</a>
         </div>
         <div class="copy-feedback" id="copyFeedback"></div>
       </div>
@@ -443,10 +517,43 @@
     <p style="margin-top: 8px;">
       <a href="index.html">Home</a> &bull;
       <a href="estimate.html">Service Estimator</a> &bull;
-      <a href="https://support.ttthelpdesk.com" target="_blank" rel="noopener">Help Desk</a> &bull;
-      <a href="https://billing.ttt-enterprises-llc.com" target="_blank" rel="noopener">Billing</a>
+      <a href="https://support.ttthelpdesk.com" target="_blank" rel="noopener noreferrer">Help Desk</a> &bull;
+      <a href="https://billing.ttt-enterprises-llc.com" target="_blank" rel="noopener noreferrer">Billing</a>
     </p>
   </footer>
+
+  <!-- COOKIE CONSENT BANNER -->
+  <div id="cookie-banner" role="region" aria-label="Cookie consent" style="display:none;position:fixed;bottom:16px;left:16px;right:16px;max-width:740px;margin:0 auto;background:#0f172a;color:#f8fafc;padding:14px 18px;border-radius:10px;border:1px solid #334155;box-shadow:0 10px 25px rgba(0,0,0,.25);z-index:2000;font-size:.9rem;">
+    <div style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;">
+      <p style="margin:0;flex:1 1 320px;">We use cookies and ad-measurement tags to understand site traffic and improve B2B services. See our <a href="privacy.html" style="color:#38bdf8;text-decoration:underline;">Privacy Policy</a> and <a href="terms.html" style="color:#38bdf8;text-decoration:underline;">Terms</a>.</p>
+      <div style="display:flex;gap:8px;">
+        <button id="cookie-decline" type="button" style="padding:8px 14px;border-radius:6px;border:1px solid #64748b;background:transparent;color:#e2e8f0;font-weight:600;cursor:pointer;">Decline</button>
+        <button id="cookie-accept" type="button" style="padding:8px 14px;border-radius:6px;border:0;background:#38bdf8;color:#0f172a;font-weight:700;cursor:pointer;">Accept</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var key = 'ttt_uet_consent';
+      var saved = localStorage.getItem(key);
+      var banner = document.getElementById('cookie-banner');
+      if (saved === 'granted' || saved === 'denied') {
+        if (typeof window.applyAllConsent === 'function') window.applyAllConsent(saved);
+      } else if (banner) {
+        banner.style.display = 'block';
+      }
+      document.getElementById('cookie-accept').addEventListener('click', function () {
+        localStorage.setItem(key, 'granted');
+        if (typeof window.applyAllConsent === 'function') window.applyAllConsent('granted');
+        banner.style.display = 'none';
+      });
+      document.getElementById('cookie-decline').addEventListener('click', function () {
+        localStorage.setItem(key, 'denied');
+        if (typeof window.applyAllConsent === 'function') window.applyAllConsent('denied');
+        banner.style.display = 'none';
+      });
+    })();
+  </script>
 
   <script>
     const refForm = document.getElementById("refForm");

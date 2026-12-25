@@ -4,27 +4,44 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <!-- Google tag (gtag.js) - Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CJG1QW8JLT"></script>
+  <!-- Google Consent Mode v2 (Default Denied Before Tag Load) -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'denied',
+      'wait_for_update': 500
+    });
+  </script>
+
+  <!-- Google tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CJG1QW8JLT"></script>
+  <script>
     gtag('js', new Date());
     gtag('config', 'G-CJG1QW8JLT');
   </script>
 
   <!-- Search Engine & Social Meta Tags -->
   <title>TTT Enterprises LLC | Commercial B2B Remote IT, Voice &amp; Security</title>
-  <meta name="description" content="Strictly B2B managed IT department, commercial helpdesk, TTT Talk business voice, and endpoint protection for commercial businesses only. No consumer tech support." />
-  <meta name="keywords" content="B2B Managed IT Services, Commercial MSP, Business Remote IT Manager, Commercial Helpdesk Support, Microsoft 365 Admin, PC Matic Pro, TTT Talk Business VoIP" />
+  <meta name="description" content="Strictly B2B managed IT department, commercial helpdesk, TTT Talk business voice, TTT Net wireless, and endpoint protection for commercial businesses only. No consumer tech support." />
+  <meta name="keywords" content="B2B Managed IT Services, Commercial MSP, Business Remote IT Manager, Commercial Helpdesk Support, Microsoft 365 Admin, PC Matic Pro, TTT Talk Business VoIP, TTT Net Wireless" />
   <meta name="author" content="TTT Enterprises LLC" />
   <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://ttt-enterprises-llc.com/" />
 
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://ttt-enterprises-llc.com/" />
-  <meta property="og:title" content="TTT Enterprises LLC | Commercial B2B Remote IT, Voice & Security" />
-  <meta property="og:description" content="Strictly B2B remote IT department, business voice, and endpoint security for commercial organizations." />
-  <meta property="og:image" content="TTTNewLogo.png" />
+  <meta property="og:title" content="TTT Enterprises LLC | Commercial B2B Remote IT, Voice &amp; Security" />
+  <meta property="og:description" content="Strictly B2B remote IT department, business voice, wireless connectivity, and endpoint security for commercial organizations." />
+  <meta property="og:image" content="https://ttt-enterprises-llc.com/og-ttt-enterprises.png" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="TTT Enterprises LLC | Commercial B2B Remote IT, Voice &amp; Security" />
+  <meta name="twitter:description" content="Strictly B2B remote IT department, business voice, wireless connectivity, and endpoint security for commercial organizations." />
+  <meta name="twitter:image" content="https://ttt-enterprises-llc.com/og-ttt-enterprises.png" />
 
   <!-- Favicon Icons -->
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
@@ -57,7 +74,6 @@
       'ad_storage': 'denied'
     });
 
-    // Call this from your cookie banner/CMP when a user changes ad-storage consent
     window.setUetAdConsent = function(state) {
       if (state !== 'granted' && state !== 'denied') return;
       window.uetq = window.uetq || [];
@@ -65,6 +81,39 @@
         'ad_storage': state
       });
     };
+
+    window.applyAllConsent = function(state) {
+      if (state !== 'granted' && state !== 'denied') return;
+      window.setUetAdConsent(state);
+      if (typeof gtag === 'function') {
+        gtag('consent', 'update', {
+          'ad_storage': state,
+          'ad_user_data': state,
+          'ad_personalization': state,
+          'analytics_storage': state
+        });
+      }
+    };
+  </script>
+
+  <!-- Structured Data (Service Area Business, No Street Address) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "TTT Enterprises LLC",
+    "url": "https://ttt-enterprises-llc.com/",
+    "telephone": "+1-678-827-2832",
+    "areaServed": [
+      { "@type": "City", "name": "Forest Park", "addressRegion": "GA" },
+      { "@type": "AdministrativeArea", "name": "Metro Atlanta", "addressRegion": "GA" }
+    ],
+    "sameAs": [
+      "https://ttttalk.com",
+      "https://ttt-net.com",
+      "https://support.ttthelpdesk.com"
+    ]
+  }
   </script>
 
   <!-- Google Fonts -->
@@ -101,7 +150,6 @@
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      padding-top: 108px;
       overflow-x: hidden;
     }
 
@@ -110,12 +158,34 @@
       text-decoration: none;
     }
 
-    /* FIXED HEADER & UTILITY BAR */
-    .fixed-header-container {
-      position: fixed;
+    a:focus-visible,
+    button:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid #38bdf8;
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
       top: 0;
-      left: 0;
-      right: 0;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 0.65rem 1rem;
+      font-weight: 700;
+      z-index: 2000;
+    }
+
+    .skip-link:focus {
+      left: 12px;
+      top: 12px;
+    }
+
+    /* STICKY HEADER & UTILITY BAR */
+    .site-header {
+      position: sticky;
+      top: 0;
       z-index: 1000;
       background-color: #ffffff;
       border-bottom: 1px solid var(--border);
@@ -125,7 +195,7 @@
     .utility-bar {
       background: #0f172a;
       color: #e2e8f0;
-      padding: 0.4rem 1.5rem;
+      padding: 0.42rem 1.5rem;
       font-size: 0.8rem;
     }
 
@@ -136,6 +206,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
+      flex-wrap: nowrap;
     }
 
     .status-badge {
@@ -147,11 +218,15 @@
       font-size: 0.76rem;
       letter-spacing: 0.05em;
       text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .status-dot {
       width: 8px;
       height: 8px;
+      flex: 0 0 8px;
       background-color: #10b981;
       border-radius: 50%;
       box-shadow: 0 0 8px #10b981;
@@ -159,11 +234,13 @@
 
     .utility-links {
       display: flex;
-      gap: 1.15rem;
+      gap: 1.1rem;
       align-items: center;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+      flex-shrink: 0;
     }
 
+    .utility-links a,
     .utility-link {
       color: #cbd5e1;
       font-weight: 600;
@@ -171,6 +248,7 @@
       display: inline-flex;
       align-items: center;
       gap: 5px;
+      white-space: nowrap;
     }
 
     .utility-link:hover {
@@ -191,13 +269,21 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 12px;
+      min-width: 0;
+    }
+
+    .brand img {
+      height: 48px;
+      width: 48px;
+      flex-shrink: 0;
+      object-fit: contain;
     }
 
     .brand-title {
@@ -205,6 +291,7 @@
       font-weight: 900;
       color: var(--primary);
       letter-spacing: -0.02em;
+      white-space: nowrap;
     }
 
     .brand-sub {
@@ -213,12 +300,14 @@
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.06em;
+      white-space: nowrap;
     }
 
     .nav-actions {
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-shrink: 0;
     }
 
     .btn-cta {
@@ -232,6 +321,7 @@
       white-space: nowrap;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
     }
 
@@ -252,6 +342,7 @@
       white-space: nowrap;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
     }
 
@@ -500,7 +591,7 @@
       margin-top: auto;
     }
 
-    /* COMPACT CALLOUT BANNERS (TTT PAGES & NEWS) */
+    /* COMPACT CALLOUT BANNERS */
     .ttt-pages-banner-wrapper {
       max-width: 1200px;
       margin: 0 auto 2rem;
@@ -539,7 +630,7 @@
       color: var(--badge-text);
       background: var(--badge-bg);
       padding: 0.25rem 0.75rem;
-      border-radius: 99px;
+      border-radius: 999px;
       margin-bottom: 0.6rem;
     }
 
@@ -560,7 +651,7 @@
       font-size: 0.94rem;
     }
 
-    /* VERIFIED INTAKE / CONTACT SECTION (NO CALENDAR BOOKING) */
+    /* VERIFIED INTAKE / CONTACT SECTION */
     .contact-section {
       max-width: 1200px;
       margin: 0 auto 4rem;
@@ -615,17 +706,19 @@
     }
 
     /* MOBILE RESPONSIVE */
-    @media (max-width: 768px) {
-      body {
-        padding-top: 124px;
+    @media (max-width: 960px) {
+      .utility-links .hide-tablet {
+        display: none;
       }
+    }
 
+    @media (max-width: 768px) {
       .utility-bar {
         padding: 0.35rem 0.75rem;
       }
 
       .status-badge {
-        font-size: 0.68rem;
+        font-size: 0.66rem;
       }
 
       .utility-links {
@@ -641,25 +734,34 @@
         padding: 0.55rem 0.75rem;
       }
 
+      .brand {
+        gap: 8px;
+      }
+
       .brand img {
-        height: 38px !important;
+        height: 38px;
+        width: 38px;
       }
 
       .brand-title {
-        font-size: 0.95rem;
+        font-size: 0.92rem;
       }
 
       .brand-sub {
-        font-size: 0.6rem;
+        display: none;
       }
 
-      .btn-outline-dark {
+      .nav-actions {
+        gap: 6px;
+      }
+
+      .nav-actions .btn-outline-dark {
         display: none;
       }
 
       .btn-cta {
-        padding: 0.5rem 0.85rem;
-        font-size: 0.78rem;
+        padding: 0.5rem 0.75rem;
+        font-size: 0.76rem;
       }
 
       .hero {
@@ -677,9 +779,10 @@
   </style>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <!-- FIXED HEADER CONTAINER -->
-  <div class="fixed-header-container">
+  <!-- STICKY HEADER -->
+  <header class="site-header">
     <!-- UTILITY BAR -->
     <div class="utility-bar">
       <div class="utility-container">
@@ -690,24 +793,25 @@
           <a href="tel:+16788272832" class="utility-link">
             <span>&#128222;</span> +1 (678) 827-2832
           </a>
-          <a href="https://support.ttthelpdesk.com" target="_blank" rel="noopener" class="utility-link highlight">Help Desk &rarr;</a>
-          <a href="https://ttttalk.com" target="_blank" rel="noopener" class="utility-link">TTT Talk &rarr;</a>
-          <a href="security.html" class="utility-link hide-mobile">Endpoint &amp; ID Security &rarr;</a>
-          <a href="news.html" class="utility-link hide-mobile">Security News &rarr;</a>
-          <a href="ttt-pages.html" class="utility-link hide-mobile">TTT Pages &rarr;</a>
-          <a href="https://billing.ttt-enterprises-llc.com" target="_blank" rel="noopener" class="utility-link hide-mobile">Billing &rarr;</a>
+          <a href="https://support.ttthelpdesk.com" target="_blank" rel="noopener noreferrer" class="utility-link highlight">Help Desk &rarr;</a>
+          <a href="https://ttttalk.com" target="_blank" rel="noopener noreferrer" class="utility-link hide-mobile">TTT Talk &rarr;</a>
+          <a href="https://ttt-net.com" target="_blank" rel="noopener noreferrer" class="utility-link hide-tablet hide-mobile">TTT Net &rarr;</a>
+          <a href="news.html" class="utility-link hide-tablet hide-mobile">Security News &rarr;</a>
+          <a href="ttt-pages.html" class="utility-link hide-tablet hide-mobile">TTT Pages &rarr;</a>
+          <a href="https://billing.ttt-enterprises-llc.com" target="_blank" rel="noopener noreferrer" class="utility-link hide-mobile">Billing &rarr;</a>
         </div>
       </div>
     </div>
 
     <!-- MAIN NAVBAR -->
-    <nav class="navbar">
+    <nav class="navbar" aria-label="Primary navigation">
       <div class="nav-container">
         <a href="index.html" class="brand">
           <img
             src="TTTNewLogo.png"
             alt="TTT Enterprises LLC Logo"
-            style="height: 48px; width: auto; object-fit: contain;"
+            width="48"
+            height="48"
           />
           <div>
             <div class="brand-title">TTT ENTERPRISES LLC</div>
@@ -725,221 +829,242 @@
         </div>
       </div>
     </nav>
-  </div>
+  </header>
 
-  <!-- HERO SECTION -->
-  <section class="hero">
-    <div class="hero-inner">
-      <div class="hero-badge">Commercial B2B Only &bull; 15+ Years Senior Engineering Experience</div>
-      <h1>Complete Remote IT, Business Voice &amp; Endpoint Security for Commercial Businesses</h1>
-      <p>Fractional IT management, commercial Help Desk ticketing, TTT Talk cloud voice, and PC Matic endpoint protection for predictable flat rates—with zero bloated retainers.</p>
-      <p class="hero-b2b-note">Exclusively serving commercial businesses and organizations. We do not offer residential or consumer tech support.</p>
-      <div class="hero-buttons">
-        <a href="estimate.html" class="btn-white">
-          Build a Business Estimate &rarr;
-        </a>
-        <a href="tel:+16788272832" class="btn-hero-phone">
-          &#128222; Call +1 (678) 827-2832
-        </a>
+  <main id="main-content">
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-badge">Commercial B2B Only &bull; Metro Atlanta Service Area</div>
+        <h1>Complete Remote IT, Business Voice &amp; Endpoint Security for Commercial Businesses</h1>
+        <p>Fractional IT management, commercial Help Desk ticketing, TTT Talk cloud voice, TTT Net wireless connectivity, and PC Matic endpoint protection for predictable flat rates.</p>
+        <p class="hero-b2b-note">Exclusively serving commercial businesses and organizations across Metro Atlanta (40+ business clients supported). We do not offer residential or consumer tech support.</p>
+        <div class="hero-buttons">
+          <a href="estimate.html" class="btn-white">
+            Build a Business Estimate &rarr;
+          </a>
+          <a href="tel:+16788272832" class="btn-hero-phone">
+            &#128222; Call +1 (678) 827-2832
+          </a>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- PROOF METRICS BANNER -->
-  <section class="proof-section">
-    <div class="proof-grid">
-      <div class="proof-item">
-        <h4>100% B2B Focus</h4>
-        <p>Commercial Accounts Only</p>
+    <!-- PROOF METRICS BANNER -->
+    <section class="proof-section" aria-label="Key highlights">
+      <div class="proof-grid">
+        <div class="proof-item">
+          <h4>100% B2B Focus</h4>
+          <p>Commercial Accounts Only</p>
+        </div>
+        <div class="proof-item">
+          <h4>Dedicated Help Desk</h4>
+          <p>support.ttthelpdesk.com</p>
+        </div>
+        <div class="proof-item">
+          <h4>24/7 Endpoint Defense</h4>
+          <p>PC Matic Business EDR</p>
+        </div>
+        <div class="proof-item">
+          <h4>Voice &amp; Wireless</h4>
+          <p>ttttalk.com &amp; ttt-net.com</p>
+        </div>
       </div>
-      <div class="proof-item">
-        <h4>Dedicated Help Desk</h4>
-        <p>support.ttthelpdesk.com</p>
-      </div>
-      <div class="proof-item">
-        <h4>24/7 Endpoint Defense</h4>
-        <p>PC Matic Business EDR</p>
-      </div>
-      <div class="proof-item">
-        <h4>Cloud Business Voice</h4>
-        <p>ttttalk.com Unified Comms</p>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- CORE SERVICE PORTALS & PILLARS -->
-  <section class="pillars-wrapper">
-    <div class="section-heading">
-      <h2>Commercial Services &amp; Client Portals</h2>
-      <p>All IT, voice, and managed services are provided strictly to commercial business accounts. Access our portals or build a company quote in under a minute.</p>
-    </div>
+    <!-- CORE SERVICE PORTALS & PILLARS -->
+    <section class="pillars-wrapper" aria-labelledby="services-heading">
+      <div class="section-heading">
+        <h2 id="services-heading">Commercial Services &amp; Client Portals</h2>
+        <p>All IT, voice, wireless, and managed services are provided strictly to commercial business accounts. Access our portals or build a company quote in under a minute.</p>
+      </div>
 
-    <div class="pillars">
-      <!-- 1. HELP DESK & MANAGED IT -->
-      <div class="pillar-card">
-        <div>
-          <div class="pillar-top">
-            <h3>Commercial IT Help Desk &amp; Managed Support</h3>
-            <a href="https://support.ttthelpdesk.com" target="_blank" rel="noopener" class="portal-pill">B2B Portal &rarr;</a>
+      <div class="pillars">
+        <!-- 1. HELP DESK & MANAGED IT -->
+        <div class="pillar-card">
+          <div>
+            <div class="pillar-top">
+              <h3>Commercial IT Help Desk &amp; Managed Support</h3>
+              <a href="https://support.ttthelpdesk.com" target="_blank" rel="noopener noreferrer" class="portal-pill">B2B Portal &rarr;</a>
+            </div>
+            <p>Remote help desk ticketing, employee onboarding, and Global Admin governance exclusively for business Microsoft 365 environments and commercial domains.</p>
+            <ul class="pillar-list">
+              <li>Business support portal at <strong>support.ttthelpdesk.com</strong></li>
+              <li>Monthly B2B IT Support ($35/user/mo) + $55/user onboarding</li>
+              <li>Microsoft 365 Business Premium &amp; custom DNS (MX, SPF, DKIM, DMARC)</li>
+            </ul>
           </div>
-          <p>Remote help desk ticketing, employee onboarding, and Global Admin governance exclusively for business Microsoft 365 environments and commercial domains.</p>
-          <ul class="pillar-list">
-            <li>Business support portal at <strong>support.ttthelpdesk.com</strong></li>
-            <li>Monthly B2B IT Support ($35/user/mo) + $55/user onboarding</li>
-            <li>Microsoft 365 Business Premium &amp; custom DNS (MX, SPF, DKIM, DMARC)</li>
-          </ul>
+          <div class="pillar-actions">
+            <a href="https://support.ttthelpdesk.com" target="_blank" rel="noopener noreferrer" class="btn-cta">
+              Open Help Desk Portal &rarr;
+            </a>
+            <a href="estimate.html" class="btn-outline-dark">
+              Estimate IT &amp; M365 &rarr;
+            </a>
+          </div>
         </div>
-        <div class="pillar-actions">
-          <a href="https://support.ttthelpdesk.com" target="_blank" rel="noopener" class="btn-cta">
-            Open Help Desk Portal &rarr;
-          </a>
-          <a href="estimate.html" class="btn-outline-dark">
-            Estimate IT &amp; M365 &rarr;
+
+        <!-- 2. TTT TALK VOICE SERVICES -->
+        <div class="pillar-card">
+          <div>
+            <div class="pillar-top">
+              <h3>TTT Talk Business Voice</h3>
+              <a href="https://ttttalk.com" target="_blank" rel="noopener noreferrer" class="portal-pill">Voice Portal &rarr;</a>
+            </div>
+            <p>Cloud business VoIP for teams with desktop and mobile apps, SMS/chat, call recording, and mandatory per-DID E911 emergency routing.</p>
+            <ul class="pillar-list">
+              <li>Business voice portal at <strong>ttttalk.com</strong></li>
+              <li>Standard UC ($12.50/ext/mo) or UC + Call Recording ($22.50/ext/mo)</li>
+              <li>Local &amp; Toll-Free DIDs with per-DID E911 compliance</li>
+            </ul>
+          </div>
+          <div class="pillar-actions">
+            <a href="https://ttttalk.com" target="_blank" rel="noopener noreferrer" class="btn-cta">
+              Visit TTT Talk Voice &rarr;
+            </a>
+            <a href="estimate.html" class="btn-outline-dark">
+              Estimate Voice &rarr;
+            </a>
+          </div>
+        </div>
+
+        <!-- 3. ENDPOINT & IDENTITY SECURITY -->
+        <div class="pillar-card">
+          <div>
+            <div class="pillar-top">
+              <h3>Business Endpoint &amp; Identity Security</h3>
+              <a href="security.html" class="portal-pill">Security Overview &rarr;</a>
+            </div>
+            <p>Default-deny application whitelisting powered by PC Matic to block ransomware across company devices, paired with identity theft protection plans.</p>
+            <ul class="pillar-list">
+              <li>Commercial PC Matic endpoint protection ($8/device/mo) or $5/device bundled</li>
+              <li>24/7 zero-day malware &amp; ransomware isolation for workstations</li>
+              <li>Executive &amp; employee identity theft monitoring and protection</li>
+            </ul>
+          </div>
+          <div class="pillar-actions">
+            <a href="security.html" class="btn-cta">
+              Explore Security Plans &rarr;
+            </a>
+            <a href="estimate.html" class="btn-outline-dark">
+              Estimate Devices &rarr;
+            </a>
+          </div>
+        </div>
+
+        <!-- 4. SIMPLE WEBSITES & GOOGLE BUSINESS PROFILE -->
+        <div class="pillar-card">
+          <div>
+            <div class="pillar-top">
+              <h3>Commercial Websites &amp; Google Business Profile</h3>
+              <a href="ttt-pages.html" class="portal-pill">Web Packages &rarr;</a>
+            </div>
+            <p>Fast, mobile-ready static HTML sites and verified Google Business Profile setups built for businesses to drive local phone calls and customer reviews.</p>
+            <ul class="pillar-list">
+              <li>1–3 page business sites ($150/page build + $120/yr non-refundable hosting)</li>
+              <li>Google Business Profile setup + direct review link/QR workflow ($100 flat)</li>
+              <li>At-cost domain renewals ($20/yr) &amp; custom DNS setup ($75 flat)</li>
+            </ul>
+          </div>
+          <div class="pillar-actions">
+            <a href="ttt-pages.html" class="btn-cta">
+              Explore TTT Pages &rarr;
+            </a>
+            <a href="estimate.html" class="btn-outline-dark">
+              Price Web &amp; GBP &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPACT TTT NET WIRELESS CALLOUT BANNER -->
+    <section class="ttt-pages-banner-wrapper">
+      <div class="ttt-pages-banner">
+        <div class="ttt-pages-banner-content">
+          <span class="ttt-pages-pill">B2B Wireless &bull; TTT Net</span>
+          <h3>Commercial Wireless Internet &amp; Automated Failover</h3>
+          <p>Rapid-deployment wireless connectivity and outage failover for offices, retail storefronts, and field sites—scoped by site qualification rather than generic retail promos.</p>
+        </div>
+        <div>
+          <a href="https://ttt-net.com" target="_blank" rel="noopener noreferrer" class="btn-cta">
+            Explore TTT Net &rarr;
           </a>
         </div>
       </div>
+    </section>
 
-      <!-- 2. TTT TALK VOICE SERVICES -->
-      <div class="pillar-card">
+    <!-- COMPACT TTT PAGES CALLOUT BANNER -->
+    <section class="ttt-pages-banner-wrapper">
+      <div class="ttt-pages-banner">
+        <div class="ttt-pages-banner-content">
+          <span class="ttt-pages-pill">B2B Web Presence &bull; TTT Pages</span>
+          <h3>Fast, Custom Business Websites — $150 Per Page</h3>
+          <p>Need a clean, mobile-ready commercial website (1 to 3 pages) with direct inbox contact forms and secure links to your client portals—without bloated monthly website builders?</p>
+        </div>
         <div>
-          <div class="pillar-top">
-            <h3>TTT Talk Business Voice</h3>
-            <a href="https://ttttalk.com" target="_blank" rel="noopener" class="portal-pill">Voice Portal &rarr;</a>
-          </div>
-          <p>Cloud business VoIP for teams with desktop and mobile apps, SMS/chat, call recording, and mandatory per-DID E911 emergency routing.</p>
-          <ul class="pillar-list">
-            <li>Business voice portal at <strong>ttttalk.com</strong></li>
-            <li>Standard UC ($12.50/ext/mo) or UC + Call Recording ($22.50/ext/mo)</li>
-            <li>Local &amp; Toll-Free DIDs with per-DID E911 compliance</li>
-          </ul>
-        </div>
-        <div class="pillar-actions">
-          <a href="https://ttttalk.com" target="_blank" rel="noopener" class="btn-cta">
-            Visit TTT Talk Voice &rarr;
-          </a>
-          <a href="estimate.html" class="btn-outline-dark">
-            Estimate Voice &rarr;
-          </a>
-        </div>
-      </div>
-
-      <!-- 3. ENDPOINT & IDENTITY SECURITY -->
-      <div class="pillar-card">
-        <div>
-          <div class="pillar-top">
-            <h3>Business Endpoint &amp; Identity Security</h3>
-            <a href="security.html" class="portal-pill">Security Overview &rarr;</a>
-          </div>
-          <p>Default-deny application whitelisting powered by PC Matic to block ransomware across company devices, paired with identity theft protection plans.</p>
-          <ul class="pillar-list">
-            <li>Commercial PC Matic endpoint protection ($8/device/mo) or $5/device bundled</li>
-            <li>24/7 zero-day malware &amp; ransomware isolation for workstations</li>
-            <li>Executive &amp; employee identity theft monitoring and protection</li>
-          </ul>
-        </div>
-        <div class="pillar-actions">
-          <a href="security.html" class="btn-cta">
-            Explore Security Plans &rarr;
-          </a>
-          <a href="estimate.html" class="btn-outline-dark">
-            Estimate Devices &rarr;
-          </a>
-        </div>
-      </div>
-
-      <!-- 4. SIMPLE WEBSITES & GOOGLE BUSINESS PROFILE -->
-      <div class="pillar-card">
-        <div>
-          <div class="pillar-top">
-            <h3>Commercial Websites &amp; Google Business Profile</h3>
-            <a href="ttt-pages.html" class="portal-pill">Web Packages &rarr;</a>
-          </div>
-          <p>Fast, mobile-ready static HTML sites and verified Google Business Profile setups built for businesses to drive local phone calls and customer reviews.</p>
-          <ul class="pillar-list">
-            <li>1–3 page business sites ($150/page build + $120/yr non-refundable hosting)</li>
-            <li>Google Business Profile setup + direct review link/QR workflow ($100 flat)</li>
-            <li>At-cost domain renewals ($20/yr) &amp; custom DNS setup ($75 flat)</li>
-          </ul>
-        </div>
-        <div class="pillar-actions">
           <a href="ttt-pages.html" class="btn-cta">
             Explore TTT Pages &rarr;
           </a>
-          <a href="estimate.html" class="btn-outline-dark">
-            Price Web &amp; GBP &rarr;
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPACT SECURITY & FRAUD NEWS CALLOUT BANNER -->
+    <section class="ttt-pages-banner-wrapper" style="margin-bottom: 3.5rem;">
+      <div class="ttt-pages-banner news-accent">
+        <div class="ttt-pages-banner-content">
+          <span class="ttt-pages-pill teal">Live Threat &amp; Scam Feed &bull; Updated Automatically</span>
+          <h3>Business Telecom Fraud, Scam &amp; Cybersecurity News</h3>
+          <p>Keep your organization ahead of phone/SMS scams, phishing waves, and critical software vulnerabilities aggregated from FTC, FCC, CISA, Microsoft Security, Commsrisk, and The Record.</p>
+        </div>
+        <div>
+          <a href="news.html" class="btn-cta">
+            View Live Security Feed &rarr;
           </a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- COMPACT TTT PAGES CALLOUT BANNER -->
-  <section class="ttt-pages-banner-wrapper">
-    <div class="ttt-pages-banner">
-      <div class="ttt-pages-banner-content">
-        <span class="ttt-pages-pill">B2B Web Presence &bull; TTT Pages</span>
-        <h3>Fast, Custom Business Websites — $150 Per Page</h3>
-        <p>Need a clean, mobile-ready commercial website (1 to 3 pages) with direct inbox contact forms and secure links to your client portals—without bloated monthly website builders? See live client sites and price yours in minutes.</p>
+    <!-- VERIFIED INTAKE / CONTACT SECTION -->
+    <section class="contact-section">
+      <div class="contact-card">
+        <h2>Ready to Partner With Us? Call or Submit a Business Estimate</h2>
+        <p>We work exclusively with commercial businesses and organizations. Call our office directly or submit an itemized estimate for account verification prior to follow-up.</p>
+        <div class="contact-buttons">
+          <a href="estimate.html" class="btn-white">
+            Open Business Service Estimator &rarr;
+          </a>
+          <a href="tel:+16788272832" class="btn-hero-phone">
+            &#128222; Call +1 (678) 827-2832
+          </a>
+        </div>
       </div>
-      <div>
-        <a href="ttt-pages.html" class="btn-cta">
-          Explore TTT Pages &rarr;
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- COMPACT SECURITY & FRAUD NEWS CALLOUT BANNER -->
-  <section class="ttt-pages-banner-wrapper" style="margin-bottom: 3.5rem;">
-    <div class="ttt-pages-banner news-accent">
-      <div class="ttt-pages-banner-content">
-        <span class="ttt-pages-pill teal">Live Threat &amp; Scam Feed &bull; Updated Automatically</span>
-        <h3>Business Telecom Fraud, Scam &amp; Cybersecurity News</h3>
-        <p>Keep your organization ahead of phone/SMS scams, phishing waves, and critical software vulnerabilities. Our live security feed aggregates real-time advisories from the FTC, FCC, CISA, Microsoft Security, Commsrisk, and The Record—all in one place.</p>
-      </div>
-      <div>
-        <a href="news.html" class="btn-cta">
-          View Live Security Feed &rarr;
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- VERIFIED INTAKE / CONTACT SECTION (NO CALENDAR BOOKING) -->
-  <section class="contact-section">
-    <div class="contact-card">
-      <h2>Ready to Partner With Us? Call or Submit a Business Estimate</h2>
-      <p>We work exclusively with commercial businesses and organizations. Call our office directly or submit an itemized estimate for account verification prior to follow-up.</p>
-      <div class="contact-buttons">
-        <a href="estimate.html" class="btn-white">
-          Open Business Service Estimator &rarr;
-        </a>
-        <a href="tel:+16788272832" class="btn-hero-phone">
-          &#128222; Call +1 (678) 827-2832
-        </a>
-      </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <!-- FOOTER -->
   <footer>
-    <p>&copy; 2026 TTT Enterprises LLC. All rights reserved. | Forest Park, GA 30297 | Microsoft Certified Partner</p>
-    <p style="margin-top: 6px; font-size: 0.82rem; color: #e2e8f0; font-weight: 600;">Strictly B2B: Managed IT, help desk, voice, and technical support services are provided exclusively to commercial businesses. No consumer or residential computer repair services are offered.</p>
+    <p>&copy; 2026 TTT Enterprises LLC. All rights reserved. | Forest Park / Metro Atlanta, GA 30297 | Microsoft Certified Partner</p>
+    <p style="margin-top: 6px; font-size: 0.82rem; color: #e2e8f0; font-weight: 600;">Strictly B2B: Managed IT, help desk, voice, wireless, and technical support services are provided exclusively to commercial businesses. No consumer or residential computer repair services are offered.</p>
     <p style="margin-top: 10px;">
-      <a href="https://support.ttthelpdesk.com" target="_blank" rel="noopener">support.ttthelpdesk.com</a> &bull;
-      <a href="https://ttttalk.com" target="_blank" rel="noopener">ttttalk.com</a> &bull;
+      <a href="https://support.ttthelpdesk.com" target="_blank" rel="noopener noreferrer">support.ttthelpdesk.com</a> &bull;
+      <a href="https://ttttalk.com" target="_blank" rel="noopener noreferrer">ttttalk.com</a> &bull;
+      <a href="https://ttt-net.com" target="_blank" rel="noopener noreferrer">ttt-net.com</a> &bull;
       <a href="security.html">Endpoint &amp; ID Security</a> &bull;
       <a href="news.html">Security News</a> &bull;
       <a href="ttt-pages.html">TTT Pages</a> &bull;
       <a href="estimate.html">Service Estimator</a> &bull;
-      <a href="https://billing.ttt-enterprises-llc.com" target="_blank" rel="noopener">Billing</a>
+      <a href="https://billing.ttt-enterprises-llc.com" target="_blank" rel="noopener noreferrer">Billing</a> &bull;
+      <a href="privacy.html">Privacy Policy</a> &bull;
+      <a href="terms.html">Terms of Service</a>
     </p>
   </footer>
 
   <!-- COOKIE CONSENT BANNER -->
-  <div id="cookie-banner" style="display:none;position:fixed;bottom:16px;left:16px;right:16px;max-width:720px;margin:0 auto;background:#0f172a;color:#f8fafc;padding:14px 18px;border-radius:10px;border:1px solid #334155;box-shadow:0 10px 25px rgba(0,0,0,.25);z-index:2000;font-size:.9rem;">
+  <div id="cookie-banner" role="region" aria-label="Cookie consent" style="display:none;position:fixed;bottom:16px;left:16px;right:16px;max-width:740px;margin:0 auto;background:#0f172a;color:#f8fafc;padding:14px 18px;border-radius:10px;border:1px solid #334155;box-shadow:0 10px 25px rgba(0,0,0,.25);z-index:2000;font-size:.9rem;">
     <div style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;">
-      <p style="margin:0;flex:1 1 320px;">We use cookies and ad-measurement tags to understand site traffic and improve B2B services.</p>
+      <p style="margin:0;flex:1 1 320px;">We use cookies and ad-measurement tags to understand site traffic and improve B2B services. See our <a href="privacy.html" style="color:#38bdf8;text-decoration:underline;">Privacy Policy</a> and <a href="terms.html" style="color:#38bdf8;text-decoration:underline;">Terms</a>.</p>
       <div style="display:flex;gap:8px;">
         <button id="cookie-decline" type="button" style="padding:8px 14px;border-radius:6px;border:1px solid #64748b;background:transparent;color:#e2e8f0;font-weight:600;cursor:pointer;">Decline</button>
         <button id="cookie-accept" type="button" style="padding:8px 14px;border-radius:6px;border:0;background:#38bdf8;color:#0f172a;font-weight:700;cursor:pointer;">Accept</button>
@@ -953,20 +1078,20 @@
       var banner = document.getElementById('cookie-banner');
 
       if (saved === 'granted' || saved === 'denied') {
-        if (typeof window.setUetAdConsent === 'function') window.setUetAdConsent(saved);
+        if (typeof window.applyAllConsent === 'function') window.applyAllConsent(saved);
       } else if (banner) {
         banner.style.display = 'block';
       }
 
       document.getElementById('cookie-accept').addEventListener('click', function () {
         localStorage.setItem(key, 'granted');
-        if (typeof window.setUetAdConsent === 'function') window.setUetAdConsent('granted');
+        if (typeof window.applyAllConsent === 'function') window.applyAllConsent('granted');
         banner.style.display = 'none';
       });
 
       document.getElementById('cookie-decline').addEventListener('click', function () {
         localStorage.setItem(key, 'denied');
-        if (typeof window.setUetAdConsent === 'function') window.setUetAdConsent('denied');
+        if (typeof window.applyAllConsent === 'function') window.applyAllConsent('denied');
         banner.style.display = 'none';
       });
     })();

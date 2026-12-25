@@ -3,28 +3,154 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google Consent Mode v2 (Default Denied Before Tag Load) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'denied',
+      'wait_for_update': 500
+    });
+  </script>
+
+  <!-- Google tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CJG1QW8JLT"></script>
+  <script>
+    gtag('js', new Date());
+    gtag('config', 'G-CJG1QW8JLT');
+  </script>
+
+  <!-- Microsoft UET Base Tag & Consent Mode -->
+  <script>
+    (function(w, d, t, u, o) {
+      w[u] = w[u] || [], o.ts = (new Date).getTime();
+      var n = d.createElement(t);
+      n.src = "https://bat.bing.net/bat.js?ti=" + o.ti + ("uetq" != u ? "&q=" + u : ""),
+      n.async = 1, n.onload = n.onreadystatechange = function() {
+        var s = this.readyState;
+        s && "loaded" !== s && "complete" !== s ||
+        (o.q = w[u], w[u] = new UET(o), w[u].push("pageLoad"),
+        n.onload = n.onreadystatechange = null);
+      };
+      var i = d.getElementsByTagName(t)[0];
+      i.parentNode.insertBefore(n, i);
+    })(window, document, "script", "uetq", {
+      ti: "295031964",
+      enableAutoSpaTracking: true
+    });
+  </script>
+  <script>
+    window.uetq = window.uetq || [];
+    window.uetq.push('consent', 'default', { 'ad_storage': 'denied' });
+    window.setUetAdConsent = function(state) {
+      if (state !== 'granted' && state !== 'denied') return;
+      window.uetq = window.uetq || [];
+      window.uetq.push('consent', 'update', { 'ad_storage': state });
+    };
+    window.applyAllConsent = function(state) {
+      if (state !== 'granted' && state !== 'denied') return;
+      window.setUetAdConsent(state);
+      if (typeof gtag === 'function') {
+        gtag('consent', 'update', {
+          'ad_storage': state,
+          'ad_user_data': state,
+          'ad_personalization': state,
+          'analytics_storage': state
+        });
+      }
+    };
+  </script>
+
+  <!-- Favicon Icons -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <!-- Search Engine & Social Meta Tags -->
   <title>Page Not Found | TTT Enterprises LLC</title>
+  <meta name="description" content="The requested page on TTT Enterprises LLC could not be found. Return to the commercial portal, build an estimate, or contact support." />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="canonical" href="https://ttt-enterprises-llc.com/404.html" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ttt-enterprises-llc.com/404.html" />
+  <meta property="og:title" content="Page Not Found | TTT Enterprises LLC" />
+  <meta property="og:description" content="The requested page on TTT Enterprises LLC could not be found." />
+  <meta property="og:image" content="https://ttt-enterprises-llc.com/og-ttt-enterprises.jpg" />
+  <meta property="og:image:alt" content="TTT Enterprises LLC commercial B2B IT, voice, and endpoint security" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Page Not Found | TTT Enterprises LLC" />
+  <meta name="twitter:description" content="The requested page on TTT Enterprises LLC could not be found." />
+  <meta name="twitter:image" content="https://ttt-enterprises-llc.com/og-ttt-enterprises.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
   <style>
+    *, *::before, *::after { box-sizing: border-box; }
     body { margin:0; font-family:'Inter',sans-serif; background:#f1f5f9; color:#0f172a; display:grid; place-items:center; min-height:100vh; padding:1.5rem; }
-    .box { max-width:540px; background:#fff; border:1px solid #cbd5e1; border-radius:16px; padding:2.5rem; text-align:center; box-shadow:0 10px 25px rgba(15,23,42,.08); }
+    .box { max-width:540px; width:100%; background:#fff; border:1px solid #cbd5e1; border-radius:16px; padding:2.5rem; text-align:center; box-shadow:0 10px 25px rgba(15,23,42,.08); }
+    .brand { display:inline-flex; align-items:center; gap:10px; margin-bottom:1.25rem; color:#1a365d; font-weight:800; font-size:.95rem; text-decoration:none; }
+    .brand img { width:36px; height:36px; object-fit:contain; }
     h1 { color:#1a365d; font-size:2rem; margin-bottom:.5rem; }
     p { color:#475569; margin-bottom:1.5rem; }
     .actions { display:flex; gap:.75rem; justify-content:center; flex-wrap:wrap; }
-    a { padding:.75rem 1.25rem; border-radius:8px; font-weight:700; text-decoration:none; }
+    a.btn { padding:.75rem 1.25rem; border-radius:8px; font-weight:700; text-decoration:none; }
     .primary { background:#1a365d; color:#fff; }
     .secondary { border:1px solid #cbd5e1; color:#1a365d; background:#f8fafc; }
   </style>
 </head>
 <body>
   <div class="box">
+    <a class="brand" href="/">
+      <img src="TTTNewLogo.png" alt="TTT Enterprises LLC Logo" width="36" height="36" />
+      <span>TTT Enterprises LLC</span>
+    </a>
     <h1>404 — Page Not Found</h1>
     <p>That URL isn't on TTT Enterprises LLC. Return to the commercial portal, build a quote, or call (678) 827-2832.</p>
     <div class="actions">
-      <a class="primary" href="/">Go Home</a>
-      <a class="secondary" href="/estimate.html">Service Estimator</a>
-      <a class="secondary" href="https://support.ttthelpdesk.com">Help Desk</a>
+      <a class="btn primary" href="/">Go Home</a>
+      <a class="btn secondary" href="/estimate.html">Service Estimator</a>
+      <a class="btn secondary" href="https://support.ttthelpdesk.com" target="_blank" rel="noopener noreferrer">Help Desk</a>
     </div>
   </div>
+
+  <!-- COOKIE CONSENT BANNER -->
+  <div id="cookie-banner" role="region" aria-label="Cookie consent" style="display:none;position:fixed;bottom:16px;left:16px;right:16px;max-width:740px;margin:0 auto;background:#0f172a;color:#f8fafc;padding:14px 18px;border-radius:10px;border:1px solid #334155;box-shadow:0 10px 25px rgba(0,0,0,.25);z-index:2000;font-size:.9rem;">
+    <div style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;">
+      <p style="margin:0;flex:1 1 320px;">We use cookies and ad-measurement tags to understand site traffic and improve B2B services. See our <a href="privacy.html" style="color:#38bdf8;text-decoration:underline;">Privacy Policy</a> and <a href="terms.html" style="color:#38bdf8;text-decoration:underline;">Terms</a>.</p>
+      <div style="display:flex;gap:8px;">
+        <button id="cookie-decline" type="button" style="padding:8px 14px;border-radius:6px;border:1px solid #64748b;background:transparent;color:#e2e8f0;font-weight:600;cursor:pointer;">Decline</button>
+        <button id="cookie-accept" type="button" style="padding:8px 14px;border-radius:6px;border:0;background:#38bdf8;color:#0f172a;font-weight:700;cursor:pointer;">Accept</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var key = 'ttt_uet_consent';
+      var saved = localStorage.getItem(key);
+      var banner = document.getElementById('cookie-banner');
+      if (saved === 'granted' || saved === 'denied') {
+        if (typeof window.applyAllConsent === 'function') window.applyAllConsent(saved);
+      } else if (banner) {
+        banner.style.display = 'block';
+      }
+      document.getElementById('cookie-accept').addEventListener('click', function () {
+        localStorage.setItem(key, 'granted');
+        if (typeof window.applyAllConsent === 'function') window.applyAllConsent('granted');
+        banner.style.display = 'none';
+      });
+      document.getElementById('cookie-decline').addEventListener('click', function () {
+        localStorage.setItem(key, 'denied');
+        if (typeof window.applyAllConsent === 'function') window.applyAllConsent('denied');
+        banner.style.display = 'none';
+      });
+    })();
+  </script>
 </body>
 </html>

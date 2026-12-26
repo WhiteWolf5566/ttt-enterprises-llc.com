@@ -213,14 +213,14 @@
       <div class="feed-controls-bar">
         <div class="filter-bar" id="filters">
           <button type="button" class="filter-btn active" data-source="ALL">All Sources</button>
-          <button type="button" class="filter-btn" data-source="TTT Knowledgebase">TTT Knowledgebase</button>
+          <button type="button" class="filter-btn" data-source="FBI Cyber">FBI Cyber</button>
           <button type="button" class="filter-btn" data-source="FTC Scam Alerts">FTC Scam Alerts</button>
           <button type="button" class="filter-btn" data-source="Microsoft Security">Microsoft Security</button>
-          <button type="button" class="filter-btn" data-source="Commsrisk">Commsrisk (Voice Fraud)</button>
+          <button type="button" class="filter-btn" data-source="CISA">CISA Alerts</button>
           <button type="button" class="filter-btn" data-source="FCC Blog">FCC Blog</button>
           <button type="button" class="filter-btn" data-source="The Record">The Record</button>
-          <button type="button" class="filter-btn" data-source="CISA">CISA Alerts</button>
-          <button type="button" class="filter-btn" data-source="FBI Cyber">FBI Cyber Crime</button>
+          <button type="button" class="filter-btn" data-source="Commsrisk">Commsrisk</button>
+          <button type="button" class="filter-btn" data-source="TTT Guides">TTT Guides</button>
         </div>
         <div id="feed-count" style="font-size:.82rem;font-weight:700;color:var(--muted);"></div>
       </div>
@@ -288,14 +288,25 @@
       });
     })();
 
+    const SOURCE_ORDER = [
+      "FBI Cyber",
+      "FTC Scam Alerts",
+      "Microsoft Security",
+      "CISA",
+      "FCC Blog",
+      "The Record",
+      "Commsrisk",
+      "TTT Guides"
+    ];
+
     const FEEDS = [
+      { name: "FBI Cyber", url: "https://news.google.com/rss/search?q=FBI+(scam+OR+scammers+OR+fraud+OR+ransomware)+(takedown+OR+arrests+OR+seized+OR+crackdown+OR+dismantled)&hl=en-US&gl=US&ceid=US:en" },
       { name: "FTC Scam Alerts", url: "https://consumer.ftc.gov/blog/gd-rss.xml" },
       { name: "Microsoft Security", url: "https://www.microsoft.com/en-us/security/blog/feed/" },
-      { name: "Commsrisk", url: "https://commsrisk.com/category/risk-fraud-security/feed/" },
+      { name: "CISA", url: "https://www.cisa.gov/cybersecurity-advisories/all.xml" },
       { name: "FCC Blog", url: "https://www.fcc.gov/blog/feed" },
       { name: "The Record", url: "https://therecord.media/feed/" },
-      { name: "CISA", url: "https://www.cisa.gov/cybersecurity-advisories/all.xml" },
-      { name: "FBI Cyber", url: "https://news.google.com/rss/search?q=FBI+(scam+OR+scammers+OR+fraud+OR+ransomware)+(takedown+OR+arrests+OR+seized+OR+crackdown+OR+dismantled)&hl=en-US&gl=US&ceid=US:en" }
+      { name: "Commsrisk", url: "https://commsrisk.com/category/risk-fraud-security/feed/" }
     ];
 
     const PORTAL_FALLBACK_URL = "https://support.ttthelpdesk.com/default.aspx?cid=35005";
@@ -387,7 +398,7 @@
           const dt = parseDateSafe(entry.updated || data.updated);
           const summary = (entry.summary || "").trim();
           return {
-            source: "TTT Knowledgebase",
+            source: "TTT Guides",
             title: (entry.title || "").trim(),
             link: entry.url || PORTAL_FALLBACK_URL,
             pubDate: dt ? dt.getTime() : 0,
@@ -429,7 +440,14 @@
     async function loadFeeds() {
       const statusEl = document.getElementById("status");
       const [kbItems, rssItems] = await Promise.all([loadLocalKb(), loadRssFeeds()]);
-      allArticles = [...kbItems, ...rssItems].sort((a, b) => b.pubDate - a.pubDate);
+      allArticles = [...kbItems, ...rssItems].sort((a, b) => {
+        const orderA = SOURCE_ORDER.indexOf(a.source);
+        const orderB = SOURCE_ORDER.indexOf(b.source);
+        const rankA = orderA === -1 ? SOURCE_ORDER.length : orderA;
+        const rankB = orderB === -1 ? SOURCE_ORDER.length : orderB;
+        if (rankA !== rankB) return rankA - rankB;
+        return b.pubDate - a.pubDate;
+      });
 
       if (!allArticles.length) {
         statusEl.textContent = "No articles could be loaded right now. Please check back shortly.";

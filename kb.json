@@ -1,0 +1,46 @@
+{
+  "source": "TTT Support Portal",
+  "updated": "2026-12-26",
+  "items": [
+    {
+      "id": "13",
+      "title": "Permanent RAT Removal",
+      "category": "General Question",
+      "updated": "2026-10-17",
+      "summary": "Remediation steps for removing persistent remote access trojans from business endpoints.",
+      "url": "https://support.ttthelpdesk.com/default.aspx?cid=35005"
+    },
+    {
+      "id": "12",
+      "title": "Device Compromise Protocol",
+      "category": "General Question",
+      "updated": "2026-10-17",
+      "summary": "Immediate containment, isolation, and recovery steps after a suspected device breach.",
+      "url": "https://support.ttthelpdesk.com/default.aspx?cid=35005"
+    },
+    {
+      "id": "11",
+      "title": "Zero Exceptions: Why Every Single Account Needs MFA in 2026",
+      "category": "General Question",
+      "updated": "2026-10-17",
+      "summary": "Why phishing-resistant MFA is mandatory across email, portals, and admin accounts.",
+      "url": "https://support.ttthelpdesk.com/default.aspx?cid=35005"
+    },
+    {
+      "id": "10",
+      "title": "The 2026 RAT Trap: How Scammers Hijack Your PC to Drain Your Bank Account",
+      "category": "General Question",
+      "updated": "2026-10-17",
+      "summary": "How fake support/invoice lures deploy remote access tools and what to watch for.",
+      "url": "https://support.ttthelpdesk.com/default.aspx?cid=35005"
+    },
+    {
+      "id": "8",
+      "title": "WordPress Vulnerabilities vs. GitHub Static HTML Hosting",
+      "category": "General Question",
+      "updated": "2026-10-04",
+      "summary": "Why static HTML reduces plugin attack surface and maintenance overhead for small sites.",
+      "url": "https://support.ttthelpdesk.com/default.aspx?cid=35005"
+    }
+  ]
+}

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMS Opt-In &amp; Opt-Out | TTT Enterprises LLC</title>
+  <meta name="description" content="Manage SMS notifications for TTT Enterprises LLC. Opt in to B2B alerts or opt out at any time." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://ttt-enterprises-llc.com/sms.html" />
+
+  <style>
+    :root {
+      --primary: #1a365d;
+      --primary-light: #2b6cb0;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --ok-bg: #ecfdf5;
+      --ok-text: #065f46;
+      --err-bg: #fef2f2;
+      --err-text: #991b1b;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    a { color: var(--primary-light); }
+
+    header { background: #0f172a; color: #fff; padding: 1rem 1.5rem; }
+    .nav { max-width: 960px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+    .brand { font-weight: 800; color: #fff; text-decoration: none; font-size: 1.05rem; }
+    .nav-links { display: flex; gap: 1rem; font-size: 0.9rem; }
+    .nav-links a { color: #cbd5e1; text-decoration: none; }
+    .nav-links a:hover { color: #fff; }
+
+    .hero { background: linear-gradient(135deg, #1a365d 0%, #2b6cb0 100%); color: #fff; padding: 2.5rem 1.5rem; text-align: center; }
+    .hero h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+    .hero p { color: #e2e8f0; max-width: 680px; margin: 0 auto; font-size: 0.98rem; }
+
+    main { max-width: 760px; margin: 2rem auto 3.5rem; padding: 0 1.25rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 1.75rem; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05); }
+
+    .tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem; }
+    .tab-btn { padding: 0.55rem 1.1rem; border-radius: 8px; border: 1px solid var(--border); background: #f8fafc; color: var(--muted); font-weight: 700; cursor: pointer; font-size: 0.92rem; }
+    .tab-btn.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .field { margin-bottom: 1rem; }
+    label { display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 0.35rem; color: var(--primary); }
+    input[type="text"], input[type="tel"], input[type="email"] {
+      width: 100%; padding: 0.7rem 0.85rem; border: 1px solid var(--border); border-radius: 8px; font-size: 0.96rem;
+    }
+
+    .consent-box {
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 10px;
+      padding: 0.95rem 1rem; margin: 1rem 0 1.25rem; font-size: 0.86rem; color: var(--muted);
+    }
+    .checkbox-label { display: flex; gap: 0.65rem; align-items: flex-start; cursor: pointer; font-weight: 500; color: var(--text); }
+    .checkbox-label input { margin-top: 0.22rem; width: 18px; height: 18px; flex: 0 0 auto; }
+
+    .btn-submit {
+      width: 100%; padding: 0.85rem 1.2rem; border: 0; border-radius: 8px;
+      background: var(--primary); color: #fff; font-weight: 800; font-size: 0.98rem; cursor: pointer;
+    }
+    .btn-submit:hover { background: var(--primary-light); }
+    .btn-submit.opt-out { background: #991b1b; }
+    .btn-submit.opt-out:hover { background: #b91c1c; }
+
+    .status { margin-top: 1rem; padding: 0.85rem 1rem; border-radius: 8px; display: none; font-weight: 600; font-size: 0.9rem; }
+    .status.ok { display: block; background: var(--ok-bg); color: var(--ok-text); border: 1px solid #a7f3d0; }
+    .status.err { display: block; background: var(--err-bg); color: var(--err-text); border: 1px solid #fecaca; }
+
+    .hp { position: absolute; left: -9999px; }
+
+    footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 0 1.25rem 2.5rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="index.html">TTT Enterprises LLC</a>
+      <nav class="nav-links" aria-label="Site navigation">
+        <a href="index.html">Home</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>SMS Preferences</h1>
+    <p>Opt in to commercial service and security alerts, or opt out of SMS messages from TTT Enterprises LLC at any time.</p>
+  </section>
+
+  <main>
+    <div class="card">
+      <div class="tabs" role="tablist" aria-label="SMS Opt-In or Opt-Out">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-target="opt-in-panel">Opt In to SMS</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-target="opt-out-panel">Opt Out of SMS</button>
+      </div>
+
+      <!-- OPT-IN FORM -->
+      <form id="opt-in-panel" class="panel active" action="https://api.web3forms.com/submit" method="POST" data-sms-form>
+        <input type="hidden" name="access_key" value="ccb81313-2147-4a0f-adef-290d701350d3" />
+        <input type="hidden" name="subject" value="SMS OPT-IN | TTT Enterprises LLC" />
+        <input type="hidden" name="from_name" value="TTT SMS Preference Page" />
+        <input type="hidden" name="action_type" value="OPT_IN" />
+        <input type="hidden" name="page_url" value="" />
+        <input type="hidden" name="submitted_at" value="" />
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" />
+
+        <div class="field">
+          <label for="in-name">Full Name *</label>
+          <input id="in-name" name="name" type="text" required autocomplete="name" />
+        </div>
+
+        <div class="field">
+          <label for="in-phone">Mobile Phone Number *</label>
+          <input id="in-phone" name="phone" type="tel" required autocomplete="tel" placeholder="+1 (678) 555-0199" />
+        </div>
+
+        <div class="field">
+          <label for="in-email">Email (Optional, for confirmation)</label>
+          <input id="in-email" name="email" type="email" autocomplete="email" />
+        </div>
+
+        <div class="consent-box">
+          <label class="checkbox-label" for="in-consent">
+            <input id="in-consent" name="sms_consent" type="checkbox" value="agreed" required />
+            <span>
+              I agree to receive SMS text messages from <strong>TTT Enterprises LLC</strong> at the mobile number provided.
+              Message frequency varies. Msg &amp; data rates may apply. Consent is not a condition of purchase.
+              Reply <strong>STOP</strong> to opt out, <strong>HELP</strong> for help. See our
+              <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms of Service</a>.
+            </span>
+          </label>
+        </div>
+
+        <button type="submit" class="btn-submit">Opt In to SMS Alerts</button>
+        <div class="status" role="status" aria-live="polite"></div>
+      </form>
+
+      <!-- OPT-OUT FORM -->
+      <form id="opt-out-panel" class="panel" action="https://api.web3forms.com/submit" method="POST" data-sms-form>
+        <input type="hidden" name="access_key" value="ccb81313-2147-4a0f-adef-290d701350d3" />
+        <input type="hidden" name="subject" value="SMS OPT-OUT | TTT Enterprises LLC" />
+        <input type="hidden" name="from_name" value="TTT SMS Preference Page" />
+        <input type="hidden" name="action_type" value="OPT_OUT" />
+        <input type="hidden" name="page_url" value="" />
+        <input type="hidden" name="submitted_at" value="" />
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" />
+
+        <div class="field">
+          <label for="out-phone">Mobile Phone Number to Unsubscribe *</label>
+          <input id="out-phone" name="phone" type="tel" required autocomplete="tel" placeholder="+1 (678) 555-0199" />
+        </div>
+
+        <div class="field">
+          <label for="out-name">Name or Company (Optional)</label>
+          <input id="out-name" name="name" type="text" autocomplete="name" />
+        </div>
+
+        <div class="consent-box">
+          <p>
+            Submitting this form requests removal from TTT Enterprises LLC SMS lists (notifications sent to <strong>sms@ttt-enterprises-llc.com</strong>).
+            You can also reply <strong>STOP</strong> directly to any text message to opt out immediately.
+          </p>
+        </div>
+
+        <button type="submit" class="btn-submit opt-out">Opt Out of SMS Alerts</button>
+        <div class="status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    Notifications routed to sms@ttt-enterprises-llc.com &bull; <a href="privacy.html">Privacy Policy</a> &bull; <a href="terms.html">Terms of Service</a>
+  </footer>
+
+  <script>
+    (function () {
+      const tabButtons = document.querySelectorAll(".tab-btn");
+      const panels = document.querySelectorAll(".panel");
+
+      tabButtons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.dataset.target;
+          tabButtons.forEach(b => {
+            const active = b === btn;
+            b.classList.toggle("active", active);
+            b.setAttribute("aria-selected", String(active));
+          });
+          panels.forEach(p => p.classList.toggle("active", p.id === targetId));
+        });
+      });
+
+      document.querySelectorAll("form[data-sms-form]").forEach(form => {
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const statusEl = form.querySelector(".status");
+          const submitBtn = form.querySelector("button[type='submit']");
+
+          form.querySelector("input[name='page_url']").value = window.location.href;
+          form.querySelector("input[name='submitted_at']").value = new Date().toISOString();
+
+          submitBtn.disabled = true;
+          statusEl.className = "status";
+          statusEl.textContent = "Submitting...";
+          statusEl.style.display = "block";
+
+          try {
+            const formData = new FormData(form);
+            const res = await fetch(form.action, {
+              method: "POST",
+              body: formData,
+              headers: { "Accept": "application/json" }
+            });
+            const data = await res.json();
+
+            if (res.ok && data.success) {
+              const isOptOut = form.id === "opt-out-panel";
+              statusEl.className = "status ok";
+              statusEl.textContent = isOptOut
+                ? "Opt-out request received. We will remove this number from SMS notifications."
+                : "Opt-in recorded. You can reply STOP at any time to unsubscribe.";
+              form.reset();
+            } else {
+              statusEl.className = "status err";
+              statusEl.textContent = data.message || "Could not submit request. Please try again.";
+            }
+          } catch {
+            statusEl.className = "status err";
+            statusEl.textContent = "Network error while submitting. Please try again.";
+          } finally {
+            submitBtn.disabled = false;
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SMS Opt-In &amp; Opt-Out | TTT Enterprises LLC</title>
-  <meta name="description" content="Manage SMS notifications for TTT Enterprises LLC. Opt in with separate consent for alerts or promotions, or opt out at any time." />
+  <meta name="description" content="Manage SMS account and service alerts for TTT Enterprises LLC, or opt out at any time." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://ttt-enterprises-llc.com/sms.html" />
 
@@ -57,8 +57,7 @@
       background: #f8fafc; border: 1px solid var(--border); border-radius: 10px;
       padding: 0.95rem 1rem; margin: 1rem 0 1.25rem; font-size: 0.86rem; color: var(--muted);
     }
-    .checkbox-label { display: flex; gap: 0.65rem; align-items: flex-start; cursor: pointer; font-weight: 500; color: var(--text); margin-bottom: 0.85rem; }
-    .checkbox-label:last-of-type { margin-bottom: 0.5rem; }
+    .checkbox-label { display: flex; gap: 0.65rem; align-items: flex-start; cursor: pointer; font-weight: 500; color: var(--text); margin-bottom: 0.5rem; }
     .checkbox-label input { margin-top: 0.22rem; width: 18px; height: 18px; flex: 0 0 auto; }
 
     .legal-note { font-size: 0.83rem; color: var(--muted); margin-top: 0.35rem; }
@@ -83,18 +82,18 @@
 <body>
   <header>
     <div class="nav">
-      <a class="brand" href="index.html">TTT Enterprises LLC</a>
+      <a class="brand" href="https://ttt-enterprises-llc.com/">TTT Enterprises LLC</a>
       <nav class="nav-links" aria-label="Site navigation">
-        <a href="index.html">Home</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="terms.html">Terms</a>
+        <a href="https://ttt-enterprises-llc.com/">Home</a>
+        <a href="https://ttt-enterprises-llc.com/privacy.html">Privacy</a>
+        <a href="https://ttt-enterprises-llc.com/terms.html">Terms</a>
       </nav>
     </div>
   </header>
 
   <section class="hero">
     <h1>SMS Preferences</h1>
-    <p>Choose which SMS message categories you want from TTT Enterprises LLC, or opt out at any time.</p>
+    <p>Opt in to account and service SMS alerts from TTT Enterprises LLC, or opt out at any time.</p>
   </section>
 
   <main>
@@ -110,7 +109,7 @@
         <input type="hidden" name="subject" value="SMS OPT-IN | TTT Enterprises LLC" />
         <input type="hidden" name="from_name" value="TTT SMS Preference Page" />
         <input type="hidden" name="action_type" value="OPT_IN" />
-        <input type="hidden" name="categories_selected" value="" />
+        <input type="hidden" name="category" value="account_service_alerts" />
         <input type="hidden" name="page_url" value="" />
         <input type="hidden" name="submitted_at" value="" />
         <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" />
@@ -132,28 +131,18 @@
 
         <div class="consent-box">
           <label class="checkbox-label" for="consent-service">
-            <input id="consent-service" name="consent_service_alerts" type="checkbox" value="agreed" />
+            <input id="consent-service" name="consent_service_alerts" type="checkbox" value="agreed" required />
             <span>
               <strong>Account &amp; Service Alerts:</strong> By checking this box and submitting, you consent to receive
-              account notification, appointment reminder, and customer support SMS messages from <strong>TTT Enterprises LLC</strong>.
-              Message frequency varies. Message and data rates may apply. Consent is not a condition of purchase.
-              Reply <strong>STOP</strong> to <strong>+1 (678) 827-2832</strong> to opt out or <strong>HELP</strong> for assistance.
-            </span>
-          </label>
-
-          <label class="checkbox-label" for="consent-promo">
-            <input id="consent-promo" name="consent_promotional" type="checkbox" value="agreed" />
-            <span>
-              <strong>Promotional Messages (Separate Consent):</strong> By checking this box and submitting, you separately
-              consent to receive marketing and promotional SMS offers from <strong>TTT Enterprises LLC</strong>.
+              recurring account notification, appointment reminder, and customer support SMS messages from <strong>TTT Enterprises LLC</strong>.
               Message frequency varies. Message and data rates may apply. Consent is not a condition of purchase.
               Reply <strong>STOP</strong> to <strong>+1 (678) 827-2832</strong> to opt out or <strong>HELP</strong> for assistance.
             </span>
           </label>
 
           <p class="legal-note">
-            Review our <a href="https://ttt-enterprises-llc.com/terms.html#sms-terms">SMS Terms &amp; Conditions</a> and
-            <a href="https://ttt-enterprises-llc.com/privacy.html#sms">Privacy Policy</a> before consenting.
+            Review our <a href="https://ttt-enterprises-llc.com/terms.html">Terms &amp; Conditions</a> and
+            <a href="https://ttt-enterprises-llc.com/privacy.html">Privacy Policy</a> before consenting.
             SMS opt-in data is not sold, rented, or shared with third parties or affiliates for marketing.
           </p>
         </div>
@@ -184,21 +173,22 @@
 
         <div class="consent-box">
           <p>
-            Submitting this form requests removal from TTT Enterprises LLC SMS lists (notifications sent to <strong>sms@ttt-enterprises-llc.com</strong>).
-            You can also text <strong>STOP</strong> to <strong>+1 (678) 827-2832</strong> for a single confirmation message, or text <strong>HELP</strong> / email <strong>terms@ttt-enterprises-llc.com</strong> for assistance.
+            For immediate carrier-level opt-out, text <strong>STOP</strong> to <strong>+1 (678) 827-2832</strong> for a single confirmation message.
+            Submitting this form sends a manual removal request to <strong>sms@ttt-enterprises-llc.com</strong>.
+            For help, text <strong>HELP</strong> to <strong>+1 (678) 827-2832</strong> or email <strong>terms@ttt-enterprises-llc.com</strong>.
           </p>
         </div>
 
-        <button type="submit" class="btn-submit opt-out">Opt Out of SMS Alerts</button>
+        <button type="submit" class="btn-submit opt-out">Submit Manual Removal Request</button>
         <div class="status" role="status" aria-live="polite"></div>
       </form>
     </div>
   </main>
 
   <footer>
-    Notifications routed to sms@ttt-enterprises-llc.com &bull;
+    Manual requests routed to sms@ttt-enterprises-llc.com &bull;
     <a href="https://ttt-enterprises-llc.com/privacy.html">Privacy Policy</a> &bull;
-    <a href="https://ttt-enterprises-llc.com/terms.html">Terms of Service</a>
+    <a href="https://ttt-enterprises-llc.com/terms.html">Terms &amp; Conditions</a>
   </footer>
 
   <script>
@@ -224,21 +214,6 @@
           const statusEl = form.querySelector(".status");
           const submitBtn = form.querySelector("button[type='submit']");
 
-          if (form.id === "opt-in-panel") {
-            const svc = form.querySelector("#consent-service").checked;
-            const promo = form.querySelector("#consent-promo").checked;
-            if (!svc && !promo) {
-              statusEl.className = "status err";
-              statusEl.textContent = "Please check at least one SMS consent box above before submitting.";
-              statusEl.style.display = "block";
-              return;
-            }
-            const chosen = [];
-            if (svc) chosen.push("service_alerts");
-            if (promo) chosen.push("promotional");
-            form.querySelector("input[name='categories_selected']").value = chosen.join(", ");
-          }
-
           form.querySelector("input[name='page_url']").value = window.location.href;
           form.querySelector("input[name='submitted_at']").value = new Date().toISOString();
 
@@ -260,8 +235,8 @@
               const isOptOut = form.id === "opt-out-panel";
               statusEl.className = "status ok";
               statusEl.textContent = isOptOut
-                ? "Opt-out request received. We will remove this number from SMS notifications."
-                : "Opt-in recorded for your selected category. You can reply STOP at any time to unsubscribe.";
+                ? "Manual removal request recorded. For immediate opt-out, also reply STOP to +1 (678) 827-2832."
+                : "Opt-in recorded for Account & Service Alerts. Reply STOP to +1 (678) 827-2832 at any time to opt out.";
               form.reset();
             } else {
               statusEl.className = "status err";

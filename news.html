@@ -310,7 +310,10 @@
     ];
 
     const PORTAL_FALLBACK_URL = "https://support.ttthelpdesk.com/default.aspx?cid=35005";
+    const REFRESH_INTERVAL_MS = 15 * 60 * 1000;
     let allArticles = [];
+    let activeFilter = "ALL";
+    let isRefreshing = false;
 
     function safeUrl(raw) {
       try {
@@ -336,7 +339,8 @@
       return (doc.body.textContent || "").replace(/\s+/g, " ").trim();
     }
 
-    function renderArticles(filterSource = "ALL") {
+    function renderArticles(filterSource = activeFilter) {
+      activeFilter = filterSource;
       const grid = document.getElementById("feed-grid");
       const countEl = document.getElementById("feed-count");
       const items = filterSource === "ALL"
@@ -390,7 +394,7 @@
 
     async function loadLocalKb() {
       try {
-        const res = await fetch("./kb.json", { cache: "no-store" });
+        const res = await fetch(`./kb.json?t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) return [];
         const data = await res.json();
         const items = Array.isArray(data.items) ? data.items : [];
@@ -414,7 +418,7 @@
     async function loadRssFeeds() {
       const results = await Promise.all(FEEDS.map(async feed => {
         try {
-          const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feed.url)}`);
+          const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feed.url)}`, { cache: "no-store" });
           const data = await res.json();
           if (data.status !== "ok" || !Array.isArray(data.items)) return [];
           return data.items.map(entry => {
@@ -437,23 +441,31 @@
       return results.flat();
     }
 
-    async function loadFeeds() {
-      const statusEl = document.getElementById("status");
-      const [kbItems, rssItems] = await Promise.all([loadLocalKb(), loadRssFeeds()]);
-      allArticles = [...kbItems, ...rssItems].sort((a, b) => {
-        const orderA = SOURCE_ORDER.indexOf(a.source);
-        const orderB = SOURCE_ORDER.indexOf(b.source);
-        const rankA = orderA === -1 ? SOURCE_ORDER.length : orderA;
-        const rankB = orderB === -1 ? SOURCE_ORDER.length : orderB;
-        if (rankA !== rankB) return rankA - rankB;
-        return b.pubDate - a.pubDate;
-      });
+    async function loadFeeds(isBackground = false) {
+      if (isRefreshing) return;
+      isRefreshing = true;
 
-      if (!allArticles.length) {
-        statusEl.textContent = "No articles could be loaded right now. Please check back shortly.";
-      } else {
-        statusEl.style.display = "none";
-        renderArticles("ALL");
+      const statusEl = document.getElementById("status");
+      try {
+        const [kbItems, rssItems] = await Promise.all([loadLocalKb(), loadRssFeeds()]);
+        const merged = [...kbItems, ...rssItems].sort((a, b) => {
+          if (b.pubDate !== a.pubDate) return b.pubDate - a.pubDate;
+          const orderA = SOURCE_ORDER.indexOf(a.source);
+          const orderB = SOURCE_ORDER.indexOf(b.source);
+          const rankA = orderA === -1 ? SOURCE_ORDER.length : orderA;
+          const rankB = orderB === -1 ? SOURCE_ORDER.length : orderB;
+          return rankA - rankB;
+        });
+
+        if (merged.length) {
+          allArticles = merged;
+          statusEl.style.display = "none";
+          renderArticles(activeFilter);
+        } else if (!isBackground && !allArticles.length) {
+          statusEl.textContent = "No articles could be loaded right now. Please check back shortly.";
+        }
+      } finally {
+        isRefreshing = false;
       }
     }
 
@@ -474,7 +486,16 @@
       tip.textContent = `Link copied! Press ${shortcut} to bookmark this page.`;
     });
 
-    loadFeeds();
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && allArticles.length) {
+        loadFeeds(true);
+      }
+    });
+
+    loadFeeds(false);
+    setInterval(() => {
+      if (!document.hidden) loadFeeds(true);
+    }, REFRESH_INTERVAL_MS);
   </script>
 </body>
 </html>

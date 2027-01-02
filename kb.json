@@ -6,7 +6,7 @@
       "id": "14",
       "title": "Why Saving Passwords in Your Default Browser Is a Risk You Can't Afford",
       "category": "General Question",
-      "updated": "2027-01-01",
+      "updated": "Jan 1, 2027",
       "author": "Timothy Walker, Owner, Senior Engineer",
       "company": "TTT Enterprises LLC",
       "summary": "Why browser-stored passwords and persistent logins create a single point of failure during RAT scams and MFA gaps, and how session-timeout vaults like RoboForm help.",

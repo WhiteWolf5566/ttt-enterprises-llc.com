@@ -1,7 +1,17 @@
 {
   "source": "TTT Support Portal",
-  "updated": "2026-12-26",
+  "updated": "2027-01-01",
   "items": [
+    {
+      "id": "14",
+      "title": "Why Saving Passwords in Your Default Browser Is a Risk You Can't Afford",
+      "category": "General Question",
+      "updated": "2027-01-01",
+      "author": "Timothy Walker, Owner, Senior Engineer",
+      "company": "TTT Enterprises LLC",
+      "summary": "Why browser-stored passwords and persistent logins create a single point of failure during RAT scams and MFA gaps, and how session-timeout vaults like RoboForm help.",
+      "url": "https://support.ttthelpdesk.com/article/kwmy2n/browser-password-managers-vs-dedicated-vaults-with-auto-lock"
+    },
     {
       "id": "13",
       "title": "Permanent RAT Removal",
